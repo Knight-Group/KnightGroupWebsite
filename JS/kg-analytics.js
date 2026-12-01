@@ -374,7 +374,7 @@
             window.addEventListener(ev, bootNow, { passive: true, once: true });
         });
         function afterLoad() {
-            window.setTimeout(bootNow, 1500);
+            window.setTimeout(bootNow, 4000);
         }
         if (document.readyState === 'complete') {
             afterLoad();

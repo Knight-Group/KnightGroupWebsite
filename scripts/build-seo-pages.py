@@ -853,7 +853,33 @@ def generate_gallery_project(
     service_link = group.get("serviceLink", "/services")
     licensed_trade_gallery = is_regulated_gallery_group(group)
     display_title = f"Historical project: {group['title']}" if licensed_trade_gallery else group["title"]
-    title = clip_title(f"{display_title} | Knight Group")
+    page_title_base = display_title
+    same_title_siblings = [
+        g for g in (siblings or [])
+        if (
+            f"Historical project: {g['title']}" if is_regulated_gallery_group(g) else g["title"]
+        ) == display_title
+    ]
+    if len(same_title_siblings) > 1:
+        sibling_idx = next((i for i, g in enumerate(same_title_siblings) if g.get("id") == slug), 0)
+        city_name = str(group.get("cityName") or "").strip()
+        month_raw = str(group.get("completedMonth") or "").strip()
+        suffix = ""
+        if city_name and (sibling_idx > 0 or not all(str(g.get("cityName") or "").strip() == city_name for g in same_title_siblings)):
+            suffix = f" in {city_name}"
+        elif sibling_idx > 0 and month_raw:
+            parts = month_raw.split()
+            mon_short = parts[0][:3] if parts else month_raw
+            year_part = f" {parts[1]}" if len(parts) > 1 else ""
+            suffix = f" ({mon_short}{year_part})"
+        elif sibling_idx > 0:
+            suffix = f" #{sibling_idx + 1}"
+        if suffix:
+            if " — before & after" in page_title_base:
+                page_title_base = page_title_base.replace(" — before & after", f"{suffix} — before & after", 1)
+            else:
+                page_title_base = f"{page_title_base}{suffix}"
+    title = clip_title(f"{page_title_base} | Knight Group")
     longform = build_gallery_longform(
         group,
         siblings=siblings or [],

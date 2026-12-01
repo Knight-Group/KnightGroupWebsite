@@ -511,13 +511,18 @@ html.kg-js .kg-page-hero [data-kg-enter] {
     display: block !important;
     min-height: 0;
     height: 100%;
+    opacity: 1;
+    transform: none;
+    animation: none !important;
   }
 
   .kg-home .kg-hero.kg-hero-panels-ready .kg-hero-panel--from-left,
   .kg-home .kg-hero.kg-hero-panels-ready .kg-hero-panel--from-top,
   .kg-home .kg-hero.kg-hero-panels-ready .kg-hero-panel--from-bottom,
   .kg-home .kg-hero.kg-hero-panels-ready .kg-hero-panel--from-right {
-    animation-duration: 0.85s;
+    opacity: 1;
+    transform: none;
+    animation: none !important;
   }
 
   .kg-home .kg-hero__overlay {
@@ -556,10 +561,14 @@ html.kg-js .kg-page-hero [data-kg-enter] {
 
   .kg-home .kg-hero-cutout-wrap--mobile-flow .kg-hero-cutout {
     object-position: center bottom;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .kg-home .kg-hero.kg-hero-panels-ready .kg-hero-cutout-wrap--mobile-flow .kg-hero-cutout {
-    animation: kgHeroCutoutEnterMobile 0.72s var(--kg-ease-out) 0.12s forwards;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   @keyframes kgHeroCutoutEnterMobile {
