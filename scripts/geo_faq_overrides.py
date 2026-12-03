@@ -217,4 +217,84 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "A Knight Group tech such as Vince, Gavin, Sergey, or Nick. Completed work is documented with before-and-after photos and credited to the tech on site.",
         ),
     ],
+    "st-petersburg-handyman": [
+        (
+            "Do you provide handyman services in St. Petersburg?",
+            "Yes. Knight Group serves St. Petersburg as part of our regular Pinellas County routes from Safety Harbor. Share photos or a short description and we will confirm fit before scheduling.",
+        ),
+        (
+            "Which St. Petersburg neighborhoods do you cover?",
+            "We work throughout St. Petersburg including Kenwood, Old Northeast, Shore Acres, Greater Pinellas Point, and western St. Pete near Tyrone, plus Gulfport and Tierra Verde on the same route days. If you are near the city limits, mention your address when booking so we confirm the route.",
+        ),
+        (
+            "How much does a typical handyman visit cost in St. Petersburg?",
+            "Standard visits are $150 for the first hour and $75 each additional hour, with no two-hour minimum. Defined St. Petersburg scopes can be quoted as a flat rate after photos.",
+        ),
+        (
+            "Can Knight Group do plumbing or electrical work in St. Petersburg?",
+            "Yes. Ceiling fans, light fixtures, switches, outlets, and basic plumbing (faucets, toilets, sinks, shutoffs) on existing connections are Knight Group work in St. Petersburg. Opening walls, sewer mains, new circuits, and panel work are referred. We are not a licensed plumber or electrician.",
+        ),
+        (
+            "How soon can you reach St. Petersburg?",
+            "Most St. Petersburg requests schedule within one to two business days on existing Pinellas County routes. Active leaks should be called in at (813) 649-3341 so we can triage and involve a licensed plumber when needed.",
+        ),
+        (
+            "Are you a handyman company serving St. Petersburg, FL?",
+            "Yes. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company based in Safety Harbor, and St. Petersburg is one of our busiest Pinellas routes. Our core techs handle most visits, a crew bench covers larger punch lists and turnovers, and work that needs a licensed trade is coordinated through licensed partners.",
+        ),
+        (
+            "What home repairs do you handle in St. Petersburg?",
+            "Typical St. Pete jobs include drywall and ceiling patches, water-stain priming and interior painting, door rehangs and lockset replacement, fence post and gate repairs, cabinet and drawer repairs, window screens, and closet doors. Send photos so we can confirm the scope.",
+        ),
+        (
+            "Do you work with property managers and rental owners in St. Petersburg?",
+            "Yes. Many of our St. Pete visits are rental repairs and turnovers for property managers and owners. Every job is photographed before and after so you have a closeout to show the owner. HOA and commercial requests are quoted the same way, from photos and a written scope.",
+        ),
+        (
+            "Do you give free estimates in St. Petersburg?",
+            "Yes, from photos. Send a description and photos and we send a free written quote. We do not do free in-person estimate visits. If the scope changes once we are on site, we revise the quote with you before doing extra work, and you sign the agreement before work starts.",
+        ),
+    ],
+    "safety-harbor-handyman": [
+        (
+            "Do you provide handyman services in Safety Harbor?",
+            "Yes. Knight Group serves Safety Harbor as part of our regular Pinellas County routes from Safety Harbor. Share photos or a short description and we will confirm fit before scheduling.",
+        ),
+        (
+            "Which Safety Harbor neighborhoods do you cover?",
+            "We work throughout Safety Harbor including downtown, Philippe Park corridor, Garrard Avenue, and Harbor Oaks. If you are near the city limits, mention your address when booking so we confirm the route.",
+        ),
+        (
+            "How much does a typical handyman visit cost in Safety Harbor?",
+            "Standard visits are $150 for the first hour and $75 each additional hour, with no two-hour minimum. Defined Safety Harbor scopes can be quoted as a flat rate after photos.",
+        ),
+        (
+            "Can Knight Group do plumbing or electrical work in Safety Harbor?",
+            "Yes. Ceiling fans, light fixtures, switches, outlets, and basic plumbing (faucets, toilets, sinks, shutoffs) on existing connections are Knight Group work in Safety Harbor. Opening walls, sewer mains, new circuits, and panel work are referred. We are not a licensed plumber or electrician.",
+        ),
+        (
+            "How soon can you reach Safety Harbor?",
+            "Most Safety Harbor requests schedule within one to two business days on existing Pinellas County routes. Active leaks should be called in at (813) 649-3341 so we can triage and involve a licensed plumber when needed.",
+        ),
+        (
+            "Are you a handyman company based in Safety Harbor?",
+            "Yes. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company based in Safety Harbor. Vince and our other core techs handle most visits, a crew bench covers larger punch lists and turnovers, and work that needs a licensed trade is coordinated through licensed partners.",
+        ),
+        (
+            "Do you handle interior painting in Safety Harbor?",
+            "Yes. Typical Safety Harbor painting work includes interior walls, trim, ceiling touch-ups, garage interiors, and enclosed lanais. Send photos for a free written quote. We are a handyman company, not a general remodeling contractor; larger renovations are scoped only when they fit a written handyman punch list.",
+        ),
+        (
+            "Do you repair window screens and lanais in Safety Harbor?",
+            "Yes. We rescreen window screens, rebuild damaged screen frames, and rescreen lanai panels. Share photos so we can confirm the frame condition and the scope.",
+        ),
+        (
+            "Do you work with property managers and rental owners in Safety Harbor?",
+            "Yes. Safety Harbor visits include rental repairs and turnovers for property managers and owners. Every job is photographed before and after so you have a closeout to show the owner. HOA and commercial requests are quoted the same way, from photos and a written scope.",
+        ),
+        (
+            "Do you give free estimates in Safety Harbor?",
+            "Yes, from photos. Send a description and photos and we send a free written quote. We do not do free in-person estimate visits. If the scope changes once we are on site, we revise the quote with you before doing extra work, and you sign the agreement before work starts.",
+        ),
+    ],
 }

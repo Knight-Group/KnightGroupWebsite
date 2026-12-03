@@ -921,6 +921,9 @@ def build_graph_for_page(
         "pinellas-park-handyman",
         "tampa-drywall-repair",
         "largo-handyman",
+        "st-petersburg-handyman",
+        "safety-harbor-handyman",
+        "contact",
     }
     slug = url.replace(f"{BASE}/", "").strip("/")
     if slug in FAQ_SCHEMA_SLUGS and faq_entities:

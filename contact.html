@@ -365,6 +365,47 @@
                     "urlTemplate": "https://www.knightgroup.com/contact"
                 }
             }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://www.knightgroup.com/contact#faq",
+            "isPartOf": {
+                "@id": "https://www.knightgroup.com/contact#webpage"
+            },
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "When should I use contact instead of booking?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Use contact for service-area checks, schedule questions, photo follow-ups, and lighter first messages. Use booking when you already know the scope and want to send the address, timing, and full project details in one estimate request."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does Knight Group serve all of Pinellas County?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. We serve Safety Harbor, Clearwater, Dunedin, Palm Harbor, Largo, Oldsmar, Seminole, St. Petersburg, and nearby Pinellas County communities."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How fast will you respond?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Standard contact messages are answered within 24 hours on business days. For urgent leaks, security issues, or active damage, call or text (813) 649-3341."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Can I text photos with my question?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. Text photos to (813) 649-3341 or mention in your message that you have photos to share. That helps confirm fit and send a free written quote before scheduling a visit."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -398,8 +439,8 @@
     <link rel="preload" as="font" href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKeiunDXbtM.woff2" crossorigin>
     <style>@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:optional;src:url('https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKeiunDXbtM.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 
-    <link rel="stylesheet" href="/CSS/header.min.css?v=20260611-wave-a11y">
-    <link rel="stylesheet" href="/CSS/kg-redesign.css?v=20260701-perf">
+    <link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
+    <link rel="stylesheet" href="/CSS/kg-redesign.css?v=20261202-contact-grid">
     <script src="/JS/kg-site-config.js?v=20260610-contact"></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
     <script src="/JS/kg-form-guard.js?v=20260610-contact" defer></script>
@@ -424,7 +465,7 @@
             </div>
             <div class="kg-shell kg-page-hero__grid">
                 <div class="kg-page-hero__copy">
-                    <span class="kg-eyebrow">Contact ? Pinellas County</span>
+                    <span class="kg-eyebrow">Contact · Pinellas County</span>
                     <h1 id="contact-hero-heading">Quick questions from a local handyman company in Pinellas County</h1>
                     <p class="kg-page-hero__lead">Use this page for service-area checks, schedule questions, photo follow-ups, and lighter first messages. Need the full estimate form with address and timing? Use <a href="booking" style="color:#f5d6d6;font-weight:700;">booking</a> instead.</p>
                 </div>
@@ -435,7 +476,7 @@
             <section class="kg-section" aria-labelledby="contact-main-heading">
                 <div class="kg-shell">
                     <div class="kg-contact-main-grid">
-                        <div class="kg-contact-prose" data-kg-enter="left">
+                        <div class="kg-contact-prose">
                             <div class="kg-heading-block">
                                 <span class="kg-section-tag">Lighter contact route</span>
                                 <h2 id="contact-main-heading">Ask before you book the full estimate form</h2>
@@ -458,7 +499,7 @@
                                                 <span class="kg-header-call__number">(813) 649-3341</span>
                                             </span>
                                         </a>
-                                        <p>Fastest for urgent questions</p>
+                                        <p>Fastest for urgent questions · <a href="sms:+18136493341?body=Photos%20for%20a%20written%20estimate">Text photos for a free written quote</a></p>
                                     </div>
                                 </div>
                                 <div class="kg-contact-method">
@@ -492,9 +533,9 @@
                             </div>
                         </div>
 
-                        <div class="kg-contact-form-panel" data-kg-enter="right">
+                        <div class="kg-contact-form-panel">
                             <h2>Send a quick message</h2>
-                            <p>Three fields ? name, phone, and your question. We will call or text back with the next step.</p>
+                            <p>Three fields — name, phone, and your question. We will call or text back with the next step.</p>
 
                             <form class="kg-contact-form" action="https://formspree.io/f/xzzvnpne" method="POST" data-kg-guard>
                                 <div class="kg-field">
@@ -509,7 +550,7 @@
 
                                 <div class="kg-field">
                                     <label for="contact-message">What do you need help with?</label>
-                                    <textarea id="contact-message" name="message" rows="4" placeholder="City, job type, or your question ? a sentence or two is enough." required></textarea>
+                                    <textarea id="contact-message" name="message" rows="4" placeholder="City, job type, or your question — a sentence or two is enough." required></textarea>
                                 </div>
 
                                 <div class="kg-field kg-field--optional">
@@ -542,7 +583,7 @@
                                 <div class="kg-turnstile" data-theme="light" data-size="flexible" aria-label="Security check"></div>
 
                                 <div class="kg-contact-form__actions">
-                                    <button type="submit" class="kg-contact-form__submit" data-kg-sending="Sending?">Send message</button>
+                                    <button type="submit" class="kg-contact-form__submit" data-kg-sending="Sending…">Send message</button>
                                     <p class="kg-contact-form__note">Need a full estimate with address and timing? Use the <a href="booking">booking page</a>.</p>
                                 </div>
                             </form>
@@ -556,7 +597,7 @@
                     <div class="kg-heading-block">
                         <span class="kg-section-tag">Popular routes</span>
                         <h2>Not sure which page fits yet?</h2>
-                        <p>These links match the local searches homeowners use before they reach out ? handyman coverage, small jobs, and common repair categories across Pinellas County.</p>
+                        <p>These links match the local searches homeowners use before they reach out — handyman coverage, small jobs, and common repair categories across Pinellas County.</p>
                     </div>
                     <div class="kg-contact-routes">
                         <a class="kg-contact-route" href="Services/handyman">
@@ -602,7 +643,7 @@
                         </details>
                         <details class="kg-faq-item">
                             <summary>Can I text photos with my question?</summary>
-                            <p>Yes. Text photos to <a href="tel:+18136493341">(813) 649-3341</a> or mention in your message that you have photos to share. That helps confirm fit before scheduling a visit.</p>
+                            <p>Yes. <a href="sms:+18136493341?body=Photos%20for%20a%20written%20estimate">Text photos to (813) 649-3341</a> or mention in your message that you have photos to share. That helps confirm fit and send a free written quote before scheduling a visit.</p>
                         </details>
                     </div>
                 </div>
@@ -619,12 +660,12 @@
                     <div class="kg-contact-hours-grid">
                         <article class="kg-contact-hours-card">
                             <h3>Phone &amp; email</h3>
-                            <p><strong>Monday?Friday:</strong> 8:00 AM ? 5:00 PM</p>
+                            <p><strong>Monday–Friday:</strong> 8:00 AM – 5:00 PM</p>
                             <p><strong>Weekends &amp; after hours:</strong> emergency calls only</p>
                         </article>
                         <article class="kg-contact-hours-card">
                             <h3>Service calls</h3>
-                            <p><strong>Monday?Friday:</strong> 8:00 AM ? 5:00 PM</p>
+                            <p><strong>Monday–Friday:</strong> 8:00 AM – 5:00 PM</p>
                             <p><strong>Weekends &amp; after hours:</strong> <a href="Services/emergency-services" style="color:#f5d6d6;font-weight:700;">emergency services</a> only</p>
                         </article>
                         <article class="kg-contact-hours-card">

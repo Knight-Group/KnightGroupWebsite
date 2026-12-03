@@ -586,13 +586,10 @@
       });
     }, { rootMargin: '480px 0px', threshold: 0.01 });
 
-    cards.forEach(function (img, index) {
-      if (index < 2) {
-        img.loading = 'eager';
-        img.fetchPriority = 'high';
-      } else {
-        img.loading = 'lazy';
-      }
+    // Perf (2026-12-02): the service mosaic sits below the fold, so every card
+    // image stays lazy; native lazy-loading still fetches them before they scroll in.
+    cards.forEach(function (img) {
+      img.loading = 'lazy';
       observer.observe(img);
     });
   }

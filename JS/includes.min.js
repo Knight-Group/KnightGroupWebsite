@@ -60,7 +60,21 @@ class HTMLInclude {
         const existing = document.getElementById('kg-header-css') || document.querySelector('link[href*="header.min.css"]');
         if (existing) {
             if (existing.getAttribute('href') !== desiredHref) {
-                existing.setAttribute('href', desiredHref);
+                // Never mutate an already-loaded stylesheet href in-place; tearing down
+                // header.min.css mid-paint lets injected mega-menu markup render unstyled
+                // and spike mobile CLS (e.g. 1.905 on /services). Load in parallel and swap on load.
+                if (!document.querySelector(`link[href="${desiredHref}"]`)) {
+                    const nextLink = document.createElement('link');
+                    nextLink.rel = 'stylesheet';
+                    nextLink.href = desiredHref;
+                    nextLink.addEventListener('load', () => {
+                        if (existing.parentNode && existing !== nextLink) {
+                            existing.remove();
+                        }
+                        nextLink.id = 'kg-header-css';
+                    }, { once: true });
+                    document.head.appendChild(nextLink);
+                }
             }
         } else {
             const link = document.createElement('link');

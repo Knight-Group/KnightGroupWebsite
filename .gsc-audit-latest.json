@@ -1,14 +1,14 @@
 {
   "domain": "knightgroup.com",
-  "date": "2026-07-29",
-  "generatedAt": "2026-07-29T12:44:30.353Z",
-  "sourceOfTruth": "E:/Website Audit/GSC",
-  "canonicalRunDir": "E:\\Website Audit\\GSC\\runs\\2026-07-29\\knightgroup.com",
-  "report": "gsc-audit/2026-07-29/report.md",
-  "analysis": "gsc-audit/2026-07-29/analysis.json",
-  "manifest": "gsc-audit/2026-07-29/manifest.json",
-  "apiDir": "gsc-audit/2026-07-29/api",
-  "uiDir": "gsc-audit/2026-07-29/ui",
-  "nextStep": "Read gsc-audit/<date>/report.md and analysis.json, then implement SEO fixes in this workspace. After fixes, run submit-indexing.mjs.",
-  "workspaceCopy": "E:\\All Client Websites\\KnightGroupWebsite\\gsc-audit\\2026-07-29"
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T04:52:21.207Z",
+  "sourceOfTruth": "C:/KnightApps/Website Audit/GSC",
+  "canonicalRunDir": "C:\\KnightApps\\Website Audit\\GSC\\runs\\2026-12-02\\knightgroup.com",
+  "report": "gsc-audit/2026-12-02/report.md",
+  "analysis": "gsc-audit/2026-12-02/analysis.json",
+  "manifest": "gsc-audit/2026-12-02/manifest.json",
+  "apiDir": "gsc-audit/2026-12-02/api",
+  "uiDir": null,
+  "nextStep": "Read gsc-audit/<date>/report.md. If snippetPolicy.action is request-indexing, run submit-indexing.mjs --stale-crawl. Do not rewrite titles/metas until Google recrawls live HTML and 7 complete GSC days exist.",
+  "workspaceCopy": "C:\\KnightApps\\All Client Websites\\KnightGroupWebsite\\gsc-audit\\2026-12-02"
 }

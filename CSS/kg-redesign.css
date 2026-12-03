@@ -6954,6 +6954,14 @@ html.kg-js .kg-page-hero__cutout-wrap.is-visible .kg-page-hero-cutout {
   gap: 16px;
 }
 
+@media (max-width: 900px) {
+  .kg-contact-main-grid,
+  .kg-contact-hours-grid,
+  .kg-contact-routes {
+    grid-template-columns: 1fr;
+  }
+}
+
 .kg-contact-hours-card {
   padding: 22px 20px;
   border-radius: 16px;
@@ -7383,4 +7391,12 @@ body.kg-page.kg-policy-page {
     white-space: normal;
     overflow-wrap: break-word;
   }
+}
+
+/* Perf (2026-12-02, Claude): hold below-fold photo backgrounds until the band
+   is near the viewport (index.html adds .kg-bg-in). html.kg-defer-bg is only set
+   when IntersectionObserver exists, so older browsers keep the original images. */
+html.kg-defer-bg .kg-home-watch-band:not(.kg-bg-in) .kg-home-watch-band__bg,
+html.kg-defer-bg .kg-process-band:not(.kg-bg-in) .kg-process-band__bg {
+  background-image: none !important;
 }
