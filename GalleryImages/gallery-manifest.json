@@ -6464,6 +6464,38 @@
       "photoAfter": 2
     },
     {
+      "id": "shower-cold-handle-and-exposed-stem-repa-c8351a3-before-after",
+      "title": "Shower cold handle and exposed stem repair \u2014 before & after",
+      "description": "Before-and-after proof from a shower cold handle and exposed stem repair job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-shower-cold-handle-and-exposed-stem-repa-c8351a3.webp",
+          "filename": "before-after-shower-cold-handle-and-exposed-stem-repa-c8351a3.webp",
+          "step": 1,
+          "title": "Shower cold handle and exposed stem repair before and after",
+          "seoAlt": "Shower cold handle and exposed stem repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a shower cold handle and exposed stem repair job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Shower cold handle and exposed stem repair: Shower handle falling off due to improper installed. Removed handle and made corrections no parts needed; Weather stripping on front door: Went to Home Depot and purchased corner weatherstripping. Prepped area and installed. No light/draft come through anymore Shower cold handle and exposed stem repair: Shower handle falling off due to improper installed. Removed handle\u2026",
+      "photoBefore": 3,
+      "photoProcess": 1,
+      "photoAfter": 1
+    },
+    {
       "id": "shower-2cf7af0-before-after",
       "title": "Shower \u2014 before & after",
       "description": "Before-and-after proof from a shower job completed by Knight Group in St. Petersburg.",
@@ -14142,6 +14174,32 @@
       "photoBefore": 1,
       "photoProcess": 2,
       "photoAfter": 2
+    },
+    {
+      "src": "GalleryImages/before-after-shower-cold-handle-and-exposed-stem-repa-c8351a3.webp",
+      "filename": "before-after-shower-cold-handle-and-exposed-stem-repa-c8351a3.webp",
+      "group": "shower-cold-handle-and-exposed-stem-repa-c8351a3-before-after",
+      "step": 1,
+      "title": "Shower cold handle and exposed stem repair before and after",
+      "seoAlt": "Shower cold handle and exposed stem repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a shower cold handle and exposed stem repair job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Shower cold handle and exposed stem repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a shower cold handle and exposed stem repair job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Shower cold handle and exposed stem repair: Shower handle falling off due to improper installed. Removed handle and made corrections no parts needed; Weather stripping on front door: Went to Home Depot and purchased corner weatherstripping. Prepped area and installed. No light/draft come through anymore Shower cold handle and exposed stem repair: Shower handle falling off due to improper installed. Removed handle\u2026",
+      "photoBefore": 3,
+      "photoProcess": 1,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-side-yard-gate-repair-18bb381.webp",
