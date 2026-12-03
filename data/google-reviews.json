@@ -1,7 +1,7 @@
 {
   "ratingValue": 5,
   "reviewCount": 22,
-  "fetchedAt": "2026-11-26T12:15:15.679Z",
+  "fetchedAt": "2026-12-02T12:15:03.814Z",
   "source": {
     "account": "accounts/114830235101160247472",
     "location": "locations/15551195498878135337",
@@ -15,7 +15,12 @@
       "text": "Great communication.\nExcellent service.\nVery fair price.\nHighly recommend!",
       "stars": 5,
       "avatarColor": "#1d4ed8",
-      "replied": false
+      "replied": true,
+      "ownerReply": {
+        "name": "Knight Group Handyman Services",
+        "date": "2026-12-02",
+        "text": "Thank you, Brett! We appreciate the kind words and are glad the communication, pricing, and work all hit the mark. Reach out anytime you need a hand with another project around the house — we're always happy to help! — The Knight Group Team"
+      }
     },
     {
       "name": "Sarah Fulton",
@@ -24,7 +29,12 @@
       "text": "amazing job!! he was very kind, prompt and efficient. they squeezed me in last minute too!",
       "stars": 5,
       "avatarColor": "#b42318",
-      "replied": false
+      "replied": true,
+      "ownerReply": {
+        "name": "Knight Group Handyman Services",
+        "date": "2026-12-02",
+        "text": "Thank you so much, Sarah! We are glad we could fit you in quickly and get everything taken care of smoothly. Anytime you have another repair or punch-list item come up, just give us a call or text — we appreciate your business! — The Knight Group Team"
+      }
     },
     {
       "name": "Debi Allen",
