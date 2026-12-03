@@ -1417,6 +1417,98 @@
         });
     })();
     </script>
+    <script>
+    /* WebMCP agent tools (2026-12-02, Claude). Browsers that expose navigator.modelContext
+       get two tools: read-only business facts (taken from this page's JSON-LD, so they stay
+       in sync) and a quote helper that only fills the visible homepage form. The visitor
+       still reviews and presses "Send estimate request"; nothing is sent by the agent. */
+    (function () {
+        var mc = document.modelContext || navigator.modelContext;
+        if (!mc || !mc.registerTool) return;
+        function business() {
+            var out = null;
+            document.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
+                if (out) return;
+                try {
+                    var data = JSON.parse(el.textContent);
+                    (data['@graph'] || [data]).forEach(function (node) {
+                        if (!out && node['@type'] === 'HomeAndConstructionBusiness') out = node;
+                    });
+                } catch (e) {}
+            });
+            return out || {};
+        }
+        function abs(path) { return new URL(path, location.href).href; }
+        var tools = [
+            {
+                name: 'get_knight_group_info',
+                description: 'Facts about Knight Group Handyman Services LLC, a registered and insured handyman company in Safety Harbor, Florida: phone, email, hours, service areas, services and the pages for pricing, booking and Home Watch.',
+                inputSchema: { type: 'object', properties: {} },
+                annotations: { readOnlyHint: true },
+                execute: async function () {
+                    var b = business();
+                    var hours = (b.openingHoursSpecification || []).map(function (h) {
+                        return [].concat(h.dayOfWeek).join(', ') + ' ' + h.opens + '-' + h.closes;
+                    });
+                    return JSON.stringify({
+                        name: b.name,
+                        description: b.description,
+                        phone: '(813) 649-3341',
+                        callOrText: 'tel:+18136493341',
+                        email: b.email,
+                        address: b.address,
+                        hours: hours,
+                        serviceAreas: (b.areaServed || []).map(function (a) { return a.name; }),
+                        services: b.knowsAbout || [],
+                        payment: b.paymentAccepted || [],
+                        quotes: 'Free written quotes from photos; replies within 24 hours. No 2-hour minimum.',
+                        pages: {
+                            requestQuote: abs('/booking'),
+                            pricing: abs('/pricing'),
+                            services: abs('/services'),
+                            serviceAreas: abs('/service-areas'),
+                            homeWatch: abs('/home-watch-pinellas'),
+                            contact: abs('/contact')
+                        }
+                    });
+                }
+            },
+            {
+                name: 'start_quote_request',
+                description: 'Fill in the free written quote form on the Knight Group homepage for the visitor. It does not send anything: the visitor reviews the details and presses "Send estimate request" themselves.',
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        name: { type: 'string', description: 'Full name of the person asking for the quote.' },
+                        phone: { type: 'string', description: 'Phone number Knight Group should call or text back.' },
+                        details: { type: 'string', description: 'City, the repair or project, timeline, and anything urgent.' }
+                    },
+                    required: ['details']
+                },
+                execute: async function (args) {
+                    var form = document.getElementById('heroEstimateForm');
+                    if (!form) return JSON.stringify({ ok: false, error: 'Quote form not found.', requestQuote: abs('/booking') });
+                    function set(id, value) {
+                        var el = document.getElementById(id);
+                        if (!el || value == null || value === '') return;
+                        el.value = String(value);
+                        el.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                    set('hero-name', args && args.name);
+                    set('hero-phone', args && args.phone);
+                    set('hero-message', args && args.details);
+                    form.scrollIntoView({ block: 'center' });
+                    var submit = form.querySelector('.kg-hero-form-submit');
+                    if (submit) submit.focus({ preventScroll: true });
+                    return JSON.stringify({ ok: true, message: 'The quote form is filled in. The visitor must review it and press "Send estimate request" to send it.' });
+                }
+            }
+        ];
+        tools.forEach(function (tool) {
+            try { Promise.resolve(mc.registerTool(tool)).catch(function () {}); } catch (e) {}
+        });
+    })();
+    </script>
 </body>
 </html>
 
