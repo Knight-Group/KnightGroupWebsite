@@ -6114,5 +6114,30 @@
     "photoBefore": 3,
     "photoProcess": 1,
     "photoAfter": 1
+  },
+  "before-after-stucco-patch-above-garage-gable-5fef641.webp": {
+    "group": "stucco-patch-above-garage-gable-5fef641-before-after",
+    "groupTitle": "Stucco patch above garage gable \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a stucco patch above garage gable job completed by Knight Group in Safety Harbor.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Stucco patch above garage gable before and after",
+    "description": "Before-and-after comparison from a stucco patch above garage gable job completed in a Safety Harbor home.",
+    "beforeAfter": true,
+    "scope_slug": "stucco-patch-above-garage-gable-5fef641",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "Safety Harbor",
+    "citySlug": "safety-harbor",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Stucco patch above garage gable: Cleaned area, added mesh and 1/2\u201d casing. Finished stucco texture to match existing wall. Homeowner said he will paint the area Allow for one stucco patch of up to 1 sq ft where the upper wall meets the garage roof. Protect the shingles and confirm which edges are damaged stucco, leaving exposed flashing and its drainage path clear. Remove loose finish back to a sound edge, patch\u2026",
+    "photoBefore": 6,
+    "photoProcess": 2,
+    "photoAfter": 4
   }
 }
