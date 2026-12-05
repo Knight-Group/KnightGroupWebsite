@@ -169,7 +169,8 @@ def render_service_sidebar(
                             <h3>Quick contact</h3>
                             <div class="pricing-highlights">
 {PHONE_CTA}
-                                <p style="margin-top:16px;"><strong>Email:</strong> <a href="mailto:nknight@knightgroup.com">nknight@knightgroup.com</a></p>
+                                <p style="margin-top:14px;"><strong>Text photos:</strong> <a href="sms:+18136493341?body=Photos%20for%20a%20written%20estimate">(813) 649-3341</a></p>
+                                <p style="margin-top:12px;"><strong>Email:</strong> <a href="mailto:nknight@knightgroup.com">nknight@knightgroup.com</a></p>
                                 <p><strong>Hours:</strong> Mon&ndash;Fri 8 AM&ndash;5 PM<br>After-hours callback when available; no guaranteed response time</p>
                                 <p style="margin-top:16px;"><a href="/booking">Prefer the full booking form?</a></p>
                             </div>

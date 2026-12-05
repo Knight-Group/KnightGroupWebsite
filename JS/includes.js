@@ -89,6 +89,7 @@ class HTMLInclude {
     }
 
     prefetchPartial(url, marker) {
+        if (window.__kgPartialCache && window.__kgPartialCache[url]) return;
         if (document.querySelector(`link[data-${marker}]`)) return;
         const link = document.createElement('link');
         link.rel = 'preload';

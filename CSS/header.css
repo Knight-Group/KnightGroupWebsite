@@ -856,3 +856,10 @@ a.fw-services-mega__emphasis {
 .fw-mm-emphasis {
     color: #ffd4d4 !important;
 }
+@media (max-width: 1200px) {
+    #header-include .header-actions a.header-btn-primary.kg-header-call {
+        min-height: 44px;
+        min-width: 44px;
+        padding-block: 4px;
+    }
+}

@@ -6960,6 +6960,10 @@ html.kg-js .kg-page-hero__cutout-wrap.is-visible .kg-page-hero-cutout {
   .kg-contact-routes {
     grid-template-columns: 1fr;
   }
+
+  .kg-booking .kg-contact-form-panel {
+    order: -1;
+  }
 }
 
 .kg-contact-hours-card {
@@ -7399,4 +7403,31 @@ body.kg-page.kg-policy-page {
 html.kg-defer-bg .kg-home-watch-band:not(.kg-bg-in) .kg-home-watch-band__bg,
 html.kg-defer-bg .kg-process-band:not(.kg-bg-in) .kg-process-band__bg {
   background-image: none !important;
+}
+
+/* Tier 0 Mobile CRO (2026-12-05): ensure primary above-fold mobile tap targets >= 44x44px */
+@media (max-width: 768px) {
+  :root {
+    --kg-btn-min-height: 2.75rem;
+  }
+  .kg-btn,
+  a.kg-btn,
+  .kg-hero__actions .kg-btn,
+  .kg-service-cta__actions .kg-btn,
+  .pricing-hero__cta-primary,
+  .pricing-hero__actions .kg-btn,
+  .kg-hero__actions a.header-btn-primary.kg-header-call,
+  .kg-service-cta__actions a.header-btn-primary.kg-header-call,
+  .pricing-hero__actions a.header-btn-primary.kg-header-call,
+  #header-include .header-actions a.header-btn-primary.kg-header-call {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  #header-include .header-actions a.header-btn-primary.kg-header-call {
+    padding-block: 4px;
+  }
+  #header-include .header-actions .kg-header-call__icon {
+    width: 40px;
+    height: 40px;
+  }
 }

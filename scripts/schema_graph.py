@@ -915,15 +915,26 @@ def build_graph_for_page(
     # An explicit allowlist keeps restored Q&A graph nodes on selected pages
     # so gallery republishes that run this builder do not strip them again.
     FAQ_SCHEMA_SLUGS = {
+        "",
         "tampa-handyman",
         "clearwater-handyman",
         "pinellas-handyman",
         "pinellas-park-handyman",
         "tampa-drywall-repair",
+        "clearwater-drywall-repair",
         "largo-handyman",
         "st-petersburg-handyman",
         "safety-harbor-handyman",
         "contact",
+        "booking",
+        "property-manager-handyman",
+        "pricing",
+        "about",
+        "Services/handyman",
+        "Services/home-repair-near-me",
+        "Services/cabinet-repair",
+        "Services/drywall-repair",
+        "Services/small-jobs",
     }
     slug = url.replace(f"{BASE}/", "").strip("/")
     if slug in FAQ_SCHEMA_SLUGS and faq_entities:

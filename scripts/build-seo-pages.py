@@ -300,11 +300,11 @@ def build_pricing_prose(defn: dict) -> str:
 
 
 def vince_cutout_hero_wrap() -> str:
-    return f"""
-            <div class="kg-page-hero__cutout-wrap" aria-hidden="true" data-kg-enter="right">
+    return """
+            <div class="kg-page-hero__cutout-wrap" aria-hidden="true">
                 <picture>
-                    <source srcset="/Images/knight-hero-cutout.webp?v={VERSION}" type="image/webp">
-                    <img class="kg-page-hero-cutout" src="/Images/knight-hero-cutout.png" alt="Vince Knight, co-owner and Field Operations Lead of Knight Group Handyman Services" width="1200" height="800" decoding="async" loading="eager">
+                    <source type="image/webp" srcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w, /Images/knight-hero-cutout-960w.webp 960w" sizes="(max-width: 760px) 72vw, 340px">
+                    <img class="kg-page-hero-cutout" src="/Images/knight-hero-cutout-680w.webp" alt="Vince Knight, co-owner and Field Operations Lead of Knight Group Handyman Services" width="680" height="454" decoding="async" loading="eager" fetchpriority="high">
                 </picture>
             </div>"""
 
@@ -368,6 +368,14 @@ def page_shell(
         if indexable
         else "noindex, follow"
     )
+    sidebar_token = re.sub(r"[^a-z0-9-]+", "-", slug.lower()).strip("-") or "service"
+    hero_actions_html = hero_extra_html or (
+        f'<div class="kg-service-cta__actions" style="margin-top:20px;justify-content:flex-start;">'
+        f'<a href="#{sidebar_token}-sidebar-heading" class="kg-btn kg-btn--solid">Get a free written quote</a>'
+        f'<a href="tel:+18136493341" class="kg-btn kg-btn--ghost">Call (813) 649-3341</a>'
+        f'<a href="sms:+18136493341?body=Photos%20for%20a%20written%20estimate" class="kg-btn kg-btn--ghost">Text photos</a>'
+        f"</div>"
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en" class="kg-js">
@@ -375,7 +383,7 @@ def page_shell(
     <script>window.dataLayer = window.dataLayer || [];</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/JS/canonical-redirect.js"></script>
+    <script src="/JS/canonical-redirect.js" defer></script>
     <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png">
     <meta name="theme-color" content="#9a2f2f">
@@ -388,9 +396,11 @@ def page_shell(
     <script type="application/ld+json">
 {graph_json}
     </script>
-    <link rel="stylesheet" href="/CSS/header.min.css?v={VERSION}">
+    <link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
     <link rel="stylesheet" href="/CSS/kg-redesign.css?v={VERSION}">
     <script src="/JS/kg-redesign.js?v={VERSION}" defer></script>
+    <script src="/JS/kg-site-config.js" defer></script>
+    <script src="/JS/kg-form-guard.js" defer></script>
 </head>
 <body class="kg-page kg-service">
     <div id="header-include"></div>
@@ -405,7 +415,7 @@ def page_shell(
                     <span class="kg-eyebrow">{esc(eyebrow)}</span>
                     <h1 id="{slug}-hero-heading">{esc(h1)}</h1>
                     <p class="kg-page-hero__lead">{esc(lead)}</p>
-                    {hero_extra_html}
+                    {hero_actions_html}
                 </div>
             </div>
         </section>

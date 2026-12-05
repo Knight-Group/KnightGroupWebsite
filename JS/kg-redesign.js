@@ -709,16 +709,26 @@
     ensureScrollObserver();
   }
 
+  function scheduleDeferredInit(fn) {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(fn, { timeout: 600 });
+    } else {
+      setTimeout(fn, 0);
+    }
+  }
+
   function boot() {
     initHeaderLogoCoins();
     initHeroPanels();
-    initEnterAnimations();
-    initServiceMosaicImages();
-    initHeroParallax();
     initHeroForm();
     initStickyHeader();
     initHeaderNavFit();
-    initHeroColumnHeightSync();
+    scheduleDeferredInit(function () {
+      initEnterAnimations();
+      initServiceMosaicImages();
+      initHeroParallax();
+      initHeroColumnHeightSync();
+    });
   }
 
   window.kgInitEnterAnimations = initEnterAnimations;
@@ -732,14 +742,10 @@
 
   document.addEventListener('kg-includes-ready', function () {
     initHeaderLogoCoins();
-    initHeroPanels();
-    initEnterAnimations();
-    initServiceMosaicImages();
     initStickyHeader();
     fitHeaderNav();
     if (typeof window.kgInitNavMegaMenus === 'function') {
       window.kgInitNavMegaMenus();
     }
-    initHeroColumnHeightSync();
   });
 })();

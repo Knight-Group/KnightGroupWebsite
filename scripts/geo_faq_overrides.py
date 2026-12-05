@@ -297,4 +297,38 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Yes, from photos. Send a description and photos and we send a free written quote. We do not do free in-person estimate visits. If the scope changes once we are on site, we revise the quote with you before doing extra work, and you sign the agreement before work starts.",
         ),
     ],
+    "clearwater-drywall-repair": [
+        (
+            "Do you offer drywall repair in Clearwater?",
+            "Yes. Knight Group performs drywall repair in Clearwater within handyman scope. Photos help us confirm access, parts, and whether a licensed trade referral is needed.",
+        ),
+        (
+            "How much does drywall repair cost in Clearwater?",
+            "Pricing depends on access, parts, and finish work. Defined scopes can be flat-rate after photos; complex jobs may be hourly. See our pricing hub or request a written estimate.",
+        ),
+        (
+            "Can you handle drywall or paint after the repair?",
+            "Often yes — we sequence drying and finishing so patches do not flash under paint. Mention related rooms when you book.",
+        ),
+        (
+            "Are you licensed and insured?",
+            "Knight Group is registered and insured in Florida for handyman-scope work and refers licensed trades when required.",
+        ),
+        (
+            "How do I schedule?",
+            "Book online with photos or call (813) 649-3341. Active leaks get priority routing.",
+        ),
+        (
+            "Do you give free estimates for Clearwater drywall work?",
+            "Yes, from photos. Send a short description and photos and we send a free written quote. Standard published rates are $150 for the first hour and $75 each additional hour with no two-hour minimum, or flat-rate on defined scopes. We do not do free in-person estimate visits.",
+        ),
+        (
+            "What Clearwater drywall jobs have you actually completed?",
+            "Recent photographed Clearwater visits include ceiling sprinkler cuts and lower-wall drywall patches with skim coating by Kevin, corner drywall patches and closed wall openings by Kevin, and a kicked-in living room wall patched, texture-matched, and painted by Vince. Each job is linked from this page to the before and after gallery.",
+        ),
+        (
+            "Who will do the Clearwater drywall work?",
+            "A Knight Group technician such as Vince, Kevin, Gavin, Sergey, or Nick dispatched from Safety Harbor. Each completed job is photographed before and after and credited to the technician who ran the visit.",
+        ),
+    ],
 }
