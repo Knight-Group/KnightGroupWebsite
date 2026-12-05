@@ -10,6 +10,24 @@ Live HTML ships from `E:\Handyman Ticket Manager\state\deploy\KnightGroupWebsite
 
 ---
 
+## 2026-12-05 (LIVE DEPLOY — approved `"push"` by Nick 18:10 ET): `/contact` Mobile CRO `100/100` + `/` & `/services` Hero LCP Wave 2 (Neon / `[KG] Website - Knight Group`)
+
+- **Scope (4 files pushed to `origin/main` above `e2c7f26c`):** `contact.html`, `index.html`, `services.html`, `docs/SEO-CHANGE-LOG.md` (backups saved locally as `*.bak-20261205b-neon`). **Recrawl Gate strictly honored:** `0` diffs on `<title>`, `<meta description>`, `<h1>`, `<link rel="canonical">`, or parsed JSON-LD `@graph`.
+- **`/contact` Mobile CRO (`99 -> 100/100`) & Speed:** Replaced the inline `59×20px` hero `<a href="booking">booking</a>` link with `>= 44×44px` `.kg-service-cta__actions` hero CTAs (`Send a quick message` -> `#contact-form-panel`, `Call or Text (813) 649-3341`, `Full estimate form` -> `/booking`, `Text photos` `sms:`), upgraded to minified/deferred `kg-redesign.min.css` (`id="kg-redesign-css"`), `kg-redesign.min.js`, `kg-analytics.min.js`, interaction+4s GTM, `includes.min.js?v=20261005-nav`, early preloads/CSS before JSON-LD, and `fetchpriority="low"` on mobile cutout `<img>`.
+- **`/` Mobile Hero LCP & CLS (`3.04s` live PSI -> `2.41s` local gzip LH, `CLS 0.089 -> 0.000`, `0` render-blocking):** Moved preloads/CSS to top of `<head>` (`kg-redesign.min.css` discovery byte `49,454 -> 2,069`), inlined critical hero-panel & mobile grid CSS, switched mobile preload & `fetchpriority="high"` to the true LCP panel (`fixed-400w.webp`), fixed panel #4 `400w` srcset descriptor, and made `header.min.css` non-render-blocking.
+- **`/services` Mobile Hero LCP (`2.86s` live PSI -> `2.03s` local gzip LH, Perf `99`, `CLS 0.000`):** Moved preloads/CSS/deferred scripts above JSON-LD (byte `21,004 -> 1,191`) and set mobile cutout `<img>` to `fetchpriority="low"`.
+- **Verification:** `validate-static-site.py` PASS (`363/363` HTML), Recrawl Gate + JSON-LD parity `0` diffs, Playwright `6/6` mobile routes `smallTapTargets = 0` / `0px` overflow / `0` errors + `390px`/`1440px` visual checks clean, local gzip Lighthouse Mobile: `/` Perf `98` / LCP `2.41s` / CLS `0.000`, `/services` Perf `99` / LCP `2.03s` / CLS `0.000`, `/contact` Perf `97` / LCP `2.46s` / CLS `0.000`.
+
+## 2026-12-05 (LIVE DEPLOY `e2c7f26c`): Tier 0 Speed/CRO/Canonical + Dec 3–4 Full-Funnel Growth Wave pushed to `origin/main` (Neon / `[KG] Website - Knight Group`)
+
+- **Approved & Deployed:** Merged `origin/main` (`7c060f85`, preserving all 3 recent gallery publishes and our upgraded `property-manager-handyman.html`), rebuilt `sitemap.xml` (`363` URLs, `validate-static-site.py` PASS), fast-forwarded `main`, and pushed **`e2c7f26c`** (`7c060f85..e2c7f26c`) to `origin/main`.
+- **GitHub Actions:** `static-site` PASS, `pages-build-deployment` PASS, `Submit IndexNow URLs` PASS.
+- **Live Verification (100% PASS — zero rollback needed):**
+  - **HTTP & `Last-Modified`:** `9/9` routes (`/`, `/services`, `/about`, `/pricing`, `/booking`, `/property-manager-handyman`, `/Services/handyman`, `/home-watch-pinellas`, `/clearwater-drywall-repair`) returned HTTP `200`, updated `Last-Modified: Sat, 05 Dec 2026 20:59:16–17 GMT`, and `0` frozen-tag (`<title>`, `<meta description>`, `<h1>`, `<link rel="canonical">`) diffs.
+  - **Live Playwright (`390×844` & `1440×900`):** `18/18` checks PASS — `0px` horizontal overflow, `0` broken hero images, `0` console/page errors, `smallTapTargets = 0` on all 9 routes, `trustCueNearFold = true` on `/pricing`, and `0` critical/serious Axe violations.
+  - **Live GA4 Key Events (Formspree & `/g/collect` intercepted — zero test leads sent):** Confirmed `phone_click`, `sms_click`, `form_submit`, and `generate_lead` fire cleanly on live `/`, `/pricing`, and `/Services/handyman`.
+- **GSC Indexing (`submit-indexing.mjs --site knightgroup.com --stale-crawl`):** Sitemap re-submitted via API (`1/1`); GSC UI daily URL inspection quota was already exhausted today (`0` requested, `18` `STALE_CRAWL` URLs queued for next daily quota window).
+
 ## 2026-12-05: Tier 0 Speed (Pillar 7), Mobile CRO (Pillar 6), & UTM/Canonical Hygiene (Pillar 2) on local PR branch `feat/tier0-speed-cro-canonical-20261205` (Neon / `[KG] Website - Knight Group`)
 
 **Staged & committed locally on branch `feat/tier0-speed-cro-canonical-20261205` — NOT pushed to `origin/main`.** Backups written beside every modified file as `*.bak-20261205-neon`. **Zero `<title>`, `<meta description>`, `<h1>`, `<link rel="canonical">`, or hero-lead edits** (Recrawl Gate strictly honored for all 18 `STALE_CRAWL` URLs).
