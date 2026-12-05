@@ -1,11 +1,11 @@
 {
  "https://www.knightgroup.com/": {
-  "lastmod": "2026-12-02",
-  "sha256": "f4c2b191381d315e0f7cfab172f235cf023968ea0551f4fbd2fd7e8628c4ac49"
+  "lastmod": "2026-12-05",
+  "sha256": "35875d9db62354da59aea23dd86721a0704a12076fd22db83f85966785072217"
  },
  "https://www.knightgroup.com/Services/cabinet-repair": {
-  "lastmod": "2026-10-23",
-  "sha256": "ce4b9a74c5c0f1eefd72a5b75a7c5009d464a736dd4aa3ef43d8bca01a1c0668"
+  "lastmod": "2026-12-05",
+  "sha256": "85af512ffd1eaf52e1febea5db87140cd6a9598651d305fe45bc0b9b15e68fdd"
  },
  "https://www.knightgroup.com/Services/carpentry-framing": {
   "lastmod": "2026-11-24",
@@ -44,8 +44,8 @@
   "sha256": "9a30bb36d76074b3e46a2b61219c67832949c98ff846e9281a6d27626b329a2f"
  },
  "https://www.knightgroup.com/Services/drywall-repair": {
-  "lastmod": "2026-11-16",
-  "sha256": "dae0724e19aa2f4f4a5dea193472adf391ae434005cd33050cf2559d73dc336d"
+  "lastmod": "2026-12-05",
+  "sha256": "eae454c8fa7b474f2aa3399341d9f9e78856cc6e17cc0f9b04b57f997376e165"
  },
  "https://www.knightgroup.com/Services/electrical-work": {
   "lastmod": "2026-11-24",
@@ -68,8 +68,8 @@
   "sha256": "1c7d363c0feb8d4f2e925d2d8447ed69a08c8971237fe1d66453df00b14d807e"
  },
  "https://www.knightgroup.com/Services/handyman": {
-  "lastmod": "2026-11-24",
-  "sha256": "0fe497abdea94885f293c9e42cd6170aefec397a60e8c3d1a10d4ae4c6c84f0e"
+  "lastmod": "2026-12-05",
+  "sha256": "e05e8781f9f9955ad95f7b97d6a591c1a58e43fd599a9c8f8640716d9cf5d5b2"
  },
  "https://www.knightgroup.com/Services/hole-in-wall-repair": {
   "lastmod": "2026-10-23",
@@ -80,8 +80,8 @@
   "sha256": "34206e7968b543ae8af601f3e32951f159a51ab956b0930c0b28638e0cd265ac"
  },
  "https://www.knightgroup.com/Services/home-repair-near-me": {
-  "lastmod": "2026-10-23",
-  "sha256": "646e0c766a007a9118acec6ade7924a2f188a2aaac0f1bf5c19fa1d5f6555a5d"
+  "lastmod": "2026-12-05",
+  "sha256": "9a77e67de843edb2af5ff96b342ce44fe3c9672a8b4acbaebba8be1d3b32b2b7"
  },
  "https://www.knightgroup.com/Services/interior-painting": {
   "lastmod": "2026-10-23",
@@ -120,8 +120,8 @@
   "sha256": "36aef3a1f7f5813a77abb264f753bcde48b10ed3506bc754fc68494b12e5c40b"
  },
  "https://www.knightgroup.com/Services/small-jobs": {
-  "lastmod": "2026-10-23",
-  "sha256": "9b00f94d134ce15c540c4e97599d35b31c306f992b06c5971823bd7602a2608a"
+  "lastmod": "2026-12-05",
+  "sha256": "d60b10ddea0e79f1051b7f41116ae442a0eabe7c51e55e86486497e8c80ae074"
  },
  "https://www.knightgroup.com/Services/texture-matching": {
   "lastmod": "2026-10-23",
@@ -152,16 +152,16 @@
   "sha256": "696f7f2aa5e06add60567ea635630e85e6778cf5fd3a5312ba9fc43da1885cee"
  },
  "https://www.knightgroup.com/about": {
-  "lastmod": "2026-11-27",
-  "sha256": "8b03d376ae603c83b0d9a3fdde2ddb3d4690f8d3d2ae54e796fb6db0a2854612"
+  "lastmod": "2026-12-05",
+  "sha256": "620fc0ad40ab227023685860dd2800d6b3dc99e81ab689337d4ae7ef8176f48a"
  },
  "https://www.knightgroup.com/beacon-square-handyman": {
   "lastmod": "2026-10-23",
   "sha256": "69b6027407c64aa9da9e871d38edb5dd1fca4df2c91161a43aa3a87f15878c7c"
  },
  "https://www.knightgroup.com/booking": {
-  "lastmod": "2026-11-24",
-  "sha256": "0716f8e5d2a1d819f64c0cb24dae6ac3e3ce04a63fd22a7b1c5b1095a9d9aa9e"
+  "lastmod": "2026-12-05",
+  "sha256": "293806e742c25769dccf9f5041ca7fcc58741d5b6f9f19984b5cb74514c9cc16"
  },
  "https://www.knightgroup.com/carrollwood-handyman": {
   "lastmod": "2026-10-23",
@@ -172,8 +172,8 @@
   "sha256": "27a5ce7eb2f65525dfebcbb8652c76c6aca1a3927543b5033e3ead457ec32973"
  },
  "https://www.knightgroup.com/clearwater-drywall-repair": {
-  "lastmod": "2026-10-23",
-  "sha256": "98ea95d2bb265764c1d73a89b1af64b4b5eefbe79bbc3e11f9f1153eda0b8dae"
+  "lastmod": "2026-12-05",
+  "sha256": "f844c414640c58cf724e0a4f029ff9fa926d948c0e77b0354f5559bb10d6147c"
  },
  "https://www.knightgroup.com/clearwater-handyman": {
   "lastmod": "2026-11-16",
@@ -204,8 +204,8 @@
   "sha256": "0196842ae796ec1cad802fccb1deffb6a6f3ee7f461f9223425fc6f565d0cd0e"
  },
  "https://www.knightgroup.com/florida-snowbird-departure-checklist": {
-  "lastmod": "2026-10-23",
-  "sha256": "c7b527c1e92bb914cac19d8dbe494ab80749dedfbf4b3b46da2d22f221d481d3"
+  "lastmod": "2026-12-05",
+  "sha256": "ffd60d10822d3932b5120505cb4f1008513c062109ce371774dea141007d506a"
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2026-11-27",
@@ -1276,20 +1276,20 @@
   "sha256": "31f5f5147b02b84f309b4d03b6b777ecdcab7de407ab73887cde290edca655ea"
  },
  "https://www.knightgroup.com/home-watch-checklist": {
-  "lastmod": "2026-10-23",
-  "sha256": "60207580af452a855593beb7034904299c726e9a123865ffe5ca9087ff243200"
+  "lastmod": "2026-12-05",
+  "sha256": "9f685d0cdfabf947c20caf2534f5612542edf7c459ebdbd8a0e64470cdafb09c"
  },
  "https://www.knightgroup.com/home-watch-pinellas": {
-  "lastmod": "2026-10-23",
-  "sha256": "450cd26baac77a4cf342f258ce8ccfdc87ad4e31dfaf44a06d3585925884c290"
+  "lastmod": "2026-12-05",
+  "sha256": "2514e7d246609f2ac7c29eafafaccdb0e048cddbb92a70dd06043e5fd3337486"
  },
  "https://www.knightgroup.com/home-watch-pricing": {
-  "lastmod": "2026-10-23",
-  "sha256": "d444f1eef20bd0aed426d247085759a9dc857de80948bba3998a8c92bb41e4bf"
+  "lastmod": "2026-12-05",
+  "sha256": "d62dafef500f9f25f66caba17c2ed00b667e4c00c898b17f39c7e16bc0cde832"
  },
  "https://www.knightgroup.com/home-watch-sample-report": {
-  "lastmod": "2026-10-23",
-  "sha256": "275b482e3f52d10b278f2b61f8b29743fd4caf85ba159d5d4affd4708faa2898"
+  "lastmod": "2026-12-05",
+  "sha256": "8c24716d4d11fd9a9ca160e039e5f211eb9417d721e5f3246efb021ae1122642"
  },
  "https://www.knightgroup.com/hurricane-repair-handyman-pinellas": {
   "lastmod": "2026-10-23",
@@ -1364,8 +1364,8 @@
   "sha256": "b80d1bcb3c876dd7cfad4ea60ba18dab2eeab4d5f601e59501792cf2d2aeb3b2"
  },
  "https://www.knightgroup.com/pricing": {
-  "lastmod": "2026-12-02",
-  "sha256": "fd75f02780c4341b4077422027809fd4fd46ba8e80ce46c9ca7f6d1b7809976e"
+  "lastmod": "2026-12-05",
+  "sha256": "1d6a4d309a31268ece18c570459e7968b484b6b77a1a886057c8596c8432e642"
  },
  "https://www.knightgroup.com/pricing-flat-rate-handyman": {
   "lastmod": "2026-10-23",
@@ -1384,8 +1384,8 @@
   "sha256": "dcda3dacf92cb13225635c11933325257af7f53f27faf89131693409583fddce"
  },
  "https://www.knightgroup.com/property-manager-handyman": {
-  "lastmod": "2026-12-02",
-  "sha256": "c8bb462ee22470e032c2d0f6be1eabeaff44b64c62503ca0b1d53809bbc8107b"
+  "lastmod": "2026-12-05",
+  "sha256": "449f051aed63371161f6dba086e6953064843c43dee670a1fffbbf564e72e30a"
  },
  "https://www.knightgroup.com/rental-turnover-handyman": {
   "lastmod": "2026-10-23",
@@ -1412,8 +1412,8 @@
   "sha256": "f5404cb4da7c58afb3b931a8196f4ce7f101a530ddcae1b10ab52edea438ccca"
  },
  "https://www.knightgroup.com/services": {
-  "lastmod": "2026-12-02",
-  "sha256": "e8d0a58cc3314ac8f83bf44e50004a74bdf728a5801fc94c00005af89ad66351"
+  "lastmod": "2026-12-05",
+  "sha256": "8e9594e2325e2d9d8d62caac42741b737e7f958b804ca0319eb54b018ef6439e"
  },
  "https://www.knightgroup.com/seven-springs-handyman": {
   "lastmod": "2026-11-16",
