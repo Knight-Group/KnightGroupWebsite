@@ -6655,6 +6655,38 @@
       "photoAfter": 2
     },
     {
+      "id": "setup-debris-removal-and-completion-phot-3c324c6-before-after",
+      "title": "Setup, debris removal, and completion photos \u2014 before & after",
+      "description": "Before-and-after proof from a setup, debris removal, and completion photos job completed by Knight Group in Tampa.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-setup-debris-removal-and-completion-phot-3c324c6.webp",
+          "filename": "before-after-setup-debris-removal-and-completion-phot-3c324c6.webp",
+          "step": 1,
+          "title": "Setup, debris removal, and completion photos before and after",
+          "seoAlt": "Setup, debris removal, and completion photos before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a setup, debris removal, and completion photos job completed in a Tampa home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "shower-cold-handle-and-exposed-stem-repa-c8351a3-before-after",
       "title": "Shower cold handle and exposed stem repair \u2014 before & after",
       "description": "Before-and-after proof from a shower cold handle and exposed stem repair job completed by Knight Group in St. Petersburg.",
@@ -14526,6 +14558,32 @@
       "photoBefore": 2,
       "photoProcess": 0,
       "photoAfter": 2
+    },
+    {
+      "src": "GalleryImages/before-after-setup-debris-removal-and-completion-phot-3c324c6.webp",
+      "filename": "before-after-setup-debris-removal-and-completion-phot-3c324c6.webp",
+      "group": "setup-debris-removal-and-completion-phot-3c324c6-before-after",
+      "step": 1,
+      "title": "Setup, debris removal, and completion photos before and after",
+      "seoAlt": "Setup, debris removal, and completion photos before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a setup, debris removal, and completion photos job completed in a Tampa home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Setup, debris removal, and completion photos \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a setup, debris removal, and completion photos job completed by Knight Group in Tampa.",
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-shower-2cf7af0.webp",
