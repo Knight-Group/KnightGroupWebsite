@@ -1,13 +1,22 @@
 {
   "ratingValue": 5,
-  "reviewCount": 22,
-  "fetchedAt": "2026-12-02T12:15:03.814Z",
+  "reviewCount": 23,
+  "fetchedAt": "2026-12-07T12:15:03.726Z",
   "source": {
     "account": "accounts/114830235101160247472",
     "location": "locations/15551195498878135337",
     "locationTitle": "Knight Group"
   },
   "reviews": [
+    {
+      "name": "Brendan Oconnor",
+      "meta": "Google review",
+      "date": "2026-12-06",
+      "text": "Highly recommend!. 2nd time using them . A+ work!",
+      "stars": 5,
+      "avatarColor": "#8a5a00",
+      "replied": false
+    },
     {
       "name": "Brett Lesser",
       "meta": "Google review",
