@@ -6128,6 +6128,38 @@
       "photoAfter": 4
     },
     {
+      "id": "right-rear-roof-vent-58c651d-before-after",
+      "title": "Right-rear roof vent \u2014 before & after",
+      "description": "Before-and-after proof from a right-rear roof vent job completed by Knight Group in Tampa.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-right-rear-roof-vent-58c651d.webp",
+          "filename": "before-after-right-rear-roof-vent-58c651d.webp",
+          "step": 1,
+          "title": "Right-rear roof vent before and after",
+          "seoAlt": "Right-rear roof vent before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a right-rear roof vent job completed in a Tampa home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 5,
+      "photoProcess": 0,
+      "photoAfter": 2
+    },
+    {
       "id": "rodent-hole-sealing-a-b-1c2096d-before-after",
       "title": "Rodent Hole Sealing - A/B \u2014 before & after",
       "description": "Before-and-after proof from a rodent hole sealing - a/b job completed by Knight Group in Clearwater.",
@@ -14042,6 +14074,32 @@
       "photoBefore": 4,
       "photoProcess": 12,
       "photoAfter": 4
+    },
+    {
+      "src": "GalleryImages/before-after-right-rear-roof-vent-58c651d.webp",
+      "filename": "before-after-right-rear-roof-vent-58c651d.webp",
+      "group": "right-rear-roof-vent-58c651d-before-after",
+      "step": 1,
+      "title": "Right-rear roof vent before and after",
+      "seoAlt": "Right-rear roof vent before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a right-rear roof vent job completed in a Tampa home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Right-rear roof vent \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a right-rear roof vent job completed by Knight Group in Tampa.",
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 5,
+      "photoProcess": 0,
+      "photoAfter": 2
     },
     {
       "src": "GalleryImages/before-after-rodent-hole-sealing-a-b-1c2096d.webp",
