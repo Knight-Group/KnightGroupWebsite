@@ -4156,6 +4156,38 @@
       "photoAfter": 3
     },
     {
+      "id": "left-rear-shingle-edge-fd8573d-before-after",
+      "title": "Left-rear shingle edge \u2014 before & after",
+      "description": "Before-and-after proof from a left-rear shingle edge job completed by Knight Group in Tampa.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-left-rear-shingle-edge-fd8573d.webp",
+          "filename": "before-after-left-rear-shingle-edge-fd8573d.webp",
+          "step": 1,
+          "title": "Left-rear shingle edge before and after",
+          "seoAlt": "Left-rear shingle edge before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a left-rear shingle edge job completed in a Tampa home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 2,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "localized-subfloor-leveling-repairs-bac45da-before-after",
       "title": "Localized subfloor leveling repairs \u2014 before & after",
       "description": "Before-and-after proof from a localized subfloor leveling repairs job completed by Knight Group in Safety Harbor.",
@@ -12374,6 +12406,32 @@
       "photoBefore": 3,
       "photoProcess": 3,
       "photoAfter": 3
+    },
+    {
+      "src": "GalleryImages/before-after-left-rear-shingle-edge-fd8573d.webp",
+      "filename": "before-after-left-rear-shingle-edge-fd8573d.webp",
+      "group": "left-rear-shingle-edge-fd8573d-before-after",
+      "step": 1,
+      "title": "Left-rear shingle edge before and after",
+      "seoAlt": "Left-rear shingle edge before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a left-rear shingle edge job completed in a Tampa home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Left-rear shingle edge \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a left-rear shingle edge job completed by Knight Group in Tampa.",
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 2,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-localized-subfloor-leveling-repairs-bac45da.webp",
