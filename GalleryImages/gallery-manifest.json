@@ -2613,6 +2613,38 @@
       "photoAfter": 5
     },
     {
+      "id": "front-carport-roof-leak-8b912ce-before-after",
+      "title": "Front carport roof leak \u2014 before & after",
+      "description": "Before-and-after proof from a front carport roof leak job completed by Knight Group in Tampa.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-front-carport-roof-leak-8b912ce.webp",
+          "filename": "before-after-front-carport-roof-leak-8b912ce.webp",
+          "step": 1,
+          "title": "Front carport roof leak before and after",
+          "seoAlt": "Front carport roof leak before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a front carport roof leak job completed in a Tampa home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 18,
+      "photoProcess": 0,
+      "photoAfter": 3
+    },
+    {
       "id": "front-fence-repair-08fc100-before-after",
       "title": "Front fence repair \u2014 before & after",
       "description": "Before-and-after proof from a front fence repair job completed by Knight Group in St. Petersburg.",
@@ -10998,6 +11030,32 @@
       "beforeAfter": true,
       "groupTitle": "Refrigerator door alignment \u2014 before & after",
       "groupDescription": "Refrigerator that would not close properly corrected so the door seals and operates normally again."
+    },
+    {
+      "src": "GalleryImages/before-after-front-carport-roof-leak-8b912ce.webp",
+      "filename": "before-after-front-carport-roof-leak-8b912ce.webp",
+      "group": "front-carport-roof-leak-8b912ce-before-after",
+      "step": 1,
+      "title": "Front carport roof leak before and after",
+      "seoAlt": "Front carport roof leak before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a front carport roof leak job completed in a Tampa home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Front carport roof leak \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a front carport roof leak job completed by Knight Group in Tampa.",
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 18,
+      "photoProcess": 0,
+      "photoAfter": 3
     },
     {
       "src": "GalleryImages/before-after-front-fence-repair-08fc100.webp",
