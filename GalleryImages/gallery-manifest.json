@@ -5080,6 +5080,38 @@
       "photoAfter": 2
     },
     {
+      "id": "rear-flat-roof-patch-5bf1a2f-before-after",
+      "title": "Rear flat-roof patch \u2014 before & after",
+      "description": "Before-and-after proof from a rear flat-roof patch job completed by Knight Group in Tampa.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-rear-flat-roof-patch-5bf1a2f.webp",
+          "filename": "before-after-rear-flat-roof-patch-5bf1a2f.webp",
+          "step": 1,
+          "title": "Rear flat-roof patch before and after",
+          "seoAlt": "Rear flat-roof patch before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a rear flat-roof patch job completed in a Tampa home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 9,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "rebuild-and-rescreen-second-story-screen-8e4ac97-before-after",
       "title": "Rebuild and rescreen second-story screens \u2014 before & after",
       "description": "Before-and-after proof from a rebuild and rescreen second-story screens job completed by Knight Group in Safety Harbor.",
@@ -13152,6 +13184,32 @@
       "photoBefore": 1,
       "photoProcess": 1,
       "photoAfter": 2
+    },
+    {
+      "src": "GalleryImages/before-after-rear-flat-roof-patch-5bf1a2f.webp",
+      "filename": "before-after-rear-flat-roof-patch-5bf1a2f.webp",
+      "group": "rear-flat-roof-patch-5bf1a2f-before-after",
+      "step": 1,
+      "title": "Rear flat-roof patch before and after",
+      "seoAlt": "Rear flat-roof patch before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a rear flat-roof patch job completed in a Tampa home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Rear flat-roof patch \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a rear flat-roof patch job completed by Knight Group in Tampa.",
+      "cluster": "general",
+      "workerName": "Kevin Harrison",
+      "workerRole": "Knight Group technician",
+      "workerKey": "tech",
+      "cityName": "Tampa",
+      "citySlug": "tampa",
+      "countyName": "Hillsborough County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front carport roof leak: Cleaned the front carport flat-roof area and patched the identified low-lying and vulnerable leak section using double layers of roll roofing material set over a generous layer of Henry roofing sealant beneath the newly installed roll roofing to improve adhesion and prevent water infiltration. Targeted leak repair and preventative waterproofing (not a carport reroof or complete roof\u2026",
+      "photoBefore": 9,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-rebuild-and-rescreen-second-story-screen-8e4ac97.webp",
