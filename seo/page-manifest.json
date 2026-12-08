@@ -1264,6 +1264,13 @@
     },
     {
       "pageType": "gallery-project",
+      "slug": "guest-pull-chain-repair-60cf097-before-after",
+      "path": "gallery/guest-pull-chain-repair-60cf097-before-after.html",
+      "canonical": "https://www.knightgroup.com/gallery/guest-pull-chain-repair-60cf097-before-after",
+      "priority": "0.64"
+    },
+    {
+      "pageType": "gallery-project",
       "slug": "gutter-downspout-appears-to-be-clogged-8c068d4-before-after",
       "path": "gallery/gutter-downspout-appears-to-be-clogged-8c068d4-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/gutter-downspout-appears-to-be-clogged-8c068d4-before-after",
@@ -2416,76 +2423,6 @@
       "path": "pre-listing-punch-list.html",
       "canonical": "https://www.knightgroup.com/pre-listing-punch-list",
       "priority": "0.74"
-    },
-    {
-      "pageType": "gallery-project",
-      "slug": "6-locksets-and-2-fake-3b657bc-before-after",
-      "path": "gallery/6-locksets-and-2-fake-3b657bc-before-after.html",
-      "canonical": "https://www.knightgroup.com/gallery/6-locksets-and-2-fake-3b657bc-before-after",
-      "priority": "0.64"
-    },
-    {
-      "pageType": "gallery-project",
-      "slug": "change-3-521baf7-before-after",
-      "path": "gallery/change-3-521baf7-before-after.html",
-      "canonical": "https://www.knightgroup.com/gallery/change-3-521baf7-before-after",
-      "priority": "0.64"
-    },
-    {
-      "pageType": "gallery-project",
-      "slug": "change-lock-set-on-2-with-4-matching-key-03d49fa-before-after",
-      "path": "gallery/change-lock-set-on-2-with-4-matching-key-03d49fa-before-after.html",
-      "canonical": "https://www.knightgroup.com/gallery/change-lock-set-on-2-with-4-matching-key-03d49fa-before-after",
-      "priority": "0.64"
-    },
-    {
-      "pageType": "gallery-project",
-      "slug": "handyman-repair-669cf03-before-after",
-      "path": "gallery/handyman-repair-669cf03-before-after.html",
-      "canonical": "https://www.knightgroup.com/gallery/handyman-repair-669cf03-before-after",
-      "priority": "0.64"
-    },
-    {
-      "pageType": "gallery-project",
-      "slug": "replace-battery-7750705-before-after",
-      "path": "gallery/replace-battery-7750705-before-after.html",
-      "canonical": "https://www.knightgroup.com/gallery/replace-battery-7750705-before-after",
-      "priority": "0.64"
-    },
-    {
-      "pageType": "gallery-project",
-      "slug": "work-scope-33fc78f-before-after",
-      "path": "gallery/work-scope-33fc78f-before-after.html",
-      "canonical": "https://www.knightgroup.com/gallery/work-scope-33fc78f-before-after",
-      "priority": "0.64"
-    },
-    {
-      "pageType": "guide",
-      "slug": "handyman-cost-pinellas-county",
-      "path": "handyman-cost-pinellas-county.html",
-      "canonical": "https://www.knightgroup.com/handyman-cost-pinellas-county",
-      "priority": "0.82"
-    },
-    {
-      "pageType": "guide",
-      "slug": "florida-humidity-drywall-cracks-guide",
-      "path": "florida-humidity-drywall-cracks-guide.html",
-      "canonical": "https://www.knightgroup.com/florida-humidity-drywall-cracks-guide",
-      "priority": "0.82"
-    },
-    {
-      "pageType": "guide",
-      "slug": "what-can-a-handyman-do-in-florida",
-      "path": "what-can-a-handyman-do-in-florida.html",
-      "canonical": "https://www.knightgroup.com/what-can-a-handyman-do-in-florida",
-      "priority": "0.82"
-    },
-    {
-      "pageType": "guide",
-      "slug": "florida-vacant-home-humidity-thermostat-guide",
-      "path": "florida-vacant-home-humidity-thermostat-guide.html",
-      "canonical": "https://www.knightgroup.com/florida-vacant-home-humidity-thermostat-guide",
-      "priority": "0.82"
     }
   ]
 }

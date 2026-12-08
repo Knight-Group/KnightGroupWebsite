@@ -2921,6 +2921,38 @@
       "photoAfter": 4
     },
     {
+      "id": "guest-pull-chain-repair-60cf097-before-after",
+      "title": "Guest pull-chain repair \u2014 before & after",
+      "description": "Before-and-after proof from a guest pull-chain repair job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-guest-pull-chain-repair-60cf097.webp",
+          "filename": "before-after-guest-pull-chain-repair-60cf097.webp",
+          "step": 1,
+          "title": "Guest pull-chain repair before and after",
+          "seoAlt": "Guest pull-chain repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a guest pull-chain repair job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Guest room fan pull-chain repair: Disassembled and diagnosed the zing ear (pull chain) mechanism broken, inside spring won\u2019t latch or reverse from pulling chain hard and eventually causing it to break off. Replace chain pull assembly and properly. Had to locate one off the internet, order it, and reschedule to come back to install it. inspected and was happy Test the guest-room wall switch, then inspect the\u2026",
+      "photoBefore": 1,
+      "photoProcess": 1,
+      "photoAfter": 1
+    },
+    {
       "id": "gutter-downspout-appears-to-be-clogged-8c068d4-before-after",
       "title": "Gutter downspout appears to be clogged \u2014 before & after",
       "description": "Before-and-after proof from a gutter downspout appears to be clogged job completed by Knight Group in Clearwater.",
@@ -11450,6 +11482,32 @@
       "photoBefore": 4,
       "photoProcess": 0,
       "photoAfter": 4
+    },
+    {
+      "src": "GalleryImages/before-after-guest-pull-chain-repair-60cf097.webp",
+      "filename": "before-after-guest-pull-chain-repair-60cf097.webp",
+      "group": "guest-pull-chain-repair-60cf097-before-after",
+      "step": 1,
+      "title": "Guest pull-chain repair before and after",
+      "seoAlt": "Guest pull-chain repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a guest pull-chain repair job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Guest pull-chain repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a guest pull-chain repair job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Guest room fan pull-chain repair: Disassembled and diagnosed the zing ear (pull chain) mechanism broken, inside spring won\u2019t latch or reverse from pulling chain hard and eventually causing it to break off. Replace chain pull assembly and properly. Had to locate one off the internet, order it, and reschedule to come back to install it. inspected and was happy Test the guest-room wall switch, then inspect the\u2026",
+      "photoBefore": 1,
+      "photoProcess": 1,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-gutter-downspout-appears-to-be-clogged-8c068d4.webp",
