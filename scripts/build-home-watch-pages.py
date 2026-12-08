@@ -267,8 +267,47 @@ def page(
     form_html: str,
     extra_css: str = "",
     main_entity_fragment: str = "service",
+    is_article: bool = False,
+    date_published: str = "2026-12-04",
+    date_modified: str = "2026-12-08",
 ) -> str:
     page_id = f"{BASE}/{slug}"
+    webpage_node = {
+        "@type": "WebPage",
+        "@id": f"{page_id}#webpage",
+        "url": page_id,
+        "name": title,
+        "description": description,
+        "isPartOf": {"@id": f"{BASE}/#website"},
+        "about": {"@id": f"{BASE}/#business"},
+        "breadcrumb": {"@id": f"{page_id}#breadcrumb"},
+        "inLanguage": "en-US",
+        "mainEntity": {"@id": f"{page_id}#{main_entity_fragment}"},
+        "primaryImageOfPage": {"@id": f"{page_id}#primary-image"},
+    }
+    if is_article:
+        webpage_node["datePublished"] = date_published
+        webpage_node["dateModified"] = date_modified
+    article_nodes = (
+        [
+            {
+                "@type": "Article",
+                "@id": f"{page_id}#article",
+                "headline": h1,
+                "description": description,
+                "url": page_id,
+                "mainEntityOfPage": {"@id": f"{page_id}#webpage"},
+                "author": {"@id": f"{BASE}/#organization"},
+                "publisher": {"@id": f"{BASE}/#organization"},
+                "image": {"@id": f"{page_id}#primary-image"},
+                "datePublished": date_published,
+                "dateModified": date_modified,
+                "inLanguage": "en-US",
+            }
+        ]
+        if is_article
+        else []
+    )
     graph = [
         ORG,
         FOUNDER,
@@ -283,19 +322,7 @@ def page(
                 {"@type": "ListItem", "position": 3, "name": crumb, "item": page_id},
             ],
         },
-        {
-            "@type": "WebPage",
-            "@id": f"{page_id}#webpage",
-            "url": page_id,
-            "name": title,
-            "description": description,
-            "isPartOf": {"@id": f"{BASE}/#website"},
-            "about": {"@id": f"{BASE}/#business"},
-            "breadcrumb": {"@id": f"{page_id}#breadcrumb"},
-            "inLanguage": "en-US",
-            "mainEntity": {"@id": f"{page_id}#{main_entity_fragment}"},
-            "primaryImageOfPage": {"@id": f"{page_id}#primary-image"},
-        },
+        webpage_node,
         {
             "@type": "ImageObject",
             "@id": f"{page_id}#primary-image",
@@ -304,11 +331,19 @@ def page(
             "caption": "Home Watch by Knight Group — scheduled visual property checks in Pinellas County, Florida",
         },
         *extra_graph,
+        *article_nodes,
         faq_schema(page_id, faqs),
     ]
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=4)
     related_html = related_grid(related)
     css = f"    <style>{extra_css}</style>\n" if extra_css else ""
+    og_type = "article" if is_article else "website"
+    article_meta = (
+        f'    <meta property="article:published_time" content="{date_published}T00:00:00-05:00">\n'
+        f'    <meta property="article:modified_time" content="{date_modified}T00:00:00-05:00">\n'
+        if is_article
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="en" class="kg-js">
 <head>
@@ -350,15 +385,15 @@ def page(
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Home Watch by Knight Group in Pinellas County, Florida">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:type" content="{og_type}">
+{article_meta}    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@KnightGroupSvcs">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{description}">
     <meta name="twitter:image" content="https://www.knightgroup.com/Images/knightgroup-twitter-card-1200x628-phone.png">
     <meta name="twitter:url" content="{page_id}">
 <link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
-    <link rel="stylesheet" href="/CSS/kg-redesign.css?v=20260912-sms">
+    <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">
     <script src="/JS/kg-redesign.js?v=20260912-lead" defer></script>
     <script src="/JS/kg-analytics.js?v=20260912-lead" defer></script>
     <script src="/JS/kg-site-config.js" defer></script>
@@ -925,6 +960,7 @@ def main() -> int:
             sidebar_p="Tell us the city and whether you need interior access. No alarm or gate codes.",
             form_html=SIMPLE_FORM.format(fid="hw-check", slug="home-watch-checklist"),
             extra_css=TABLE_CSS,
+            is_article=True,
         ),
         "home-watch-sample-report.html": page(
             slug="home-watch-sample-report",
@@ -979,6 +1015,7 @@ def main() -> int:
             form_html=SIMPLE_FORM.format(fid="hw-snow", slug="florida-snowbird-departure-checklist"),
             extra_css=TABLE_CSS,
             main_entity_fragment="howto",
+            is_article=True,
         ),
     }
     for name, html in pages.items():

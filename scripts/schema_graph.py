@@ -662,7 +662,7 @@ def build_graph_for_page(
         crumbs.append({"name": "Book Estimate", "item": f"{BASE}/booking"})
         page_type = "ContactPage"
         extra["potentialAction"] = {
-            "@type": "ContactAction",
+            "@type": "ReserveAction",
             "name": "Request a free handyman estimate",
             "target": {
                 "@type": "EntryPoint",
@@ -690,7 +690,7 @@ def build_graph_for_page(
         crumbs.append({"name": "Contact", "item": f"{BASE}/contact"})
         page_type = "ContactPage"
         extra["potentialAction"] = {
-            "@type": "ContactAction",
+            "@type": "CommunicateAction",
             "name": "Contact Knight Group Handyman Services",
             "target": {
                 "@type": "EntryPoint",
@@ -871,7 +871,26 @@ def build_graph_for_page(
             graph.append(image_node)
             project_node["image"] = {"@id": image_node["@id"]}
             extra["primaryImageOfPage"] = {"@id": image_node["@id"]}
+        pub_date = "2026-12-08"
+        extra["datePublished"] = pub_date
+        extra["dateModified"] = pub_date
+        article_node: dict[str, Any] = {
+            "@type": "Article",
+            "@id": f"{url}#article",
+            "headline": project_name,
+            "description": meta["description"],
+            "url": url,
+            "mainEntityOfPage": {"@id": f"{url}#webpage"},
+            "author": project_node.get("author", {"@id": ORG_ID}),
+            "publisher": {"@id": ORG_ID},
+            "datePublished": pub_date,
+            "dateModified": pub_date,
+            "inLanguage": "en-US",
+        }
+        if "image" in project_node:
+            article_node["image"] = project_node["image"]
         graph.append(project_node)
+        graph.append(article_node)
         main_entity_id = project_id
     elif page_key == "policy":
         label = meta["title"].split("|")[0].strip() if "|" in meta["title"] else "Policy"
