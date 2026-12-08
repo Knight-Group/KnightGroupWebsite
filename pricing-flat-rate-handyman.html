@@ -4,7 +4,7 @@
     <script>window.dataLayer = window.dataLayer || [];</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/JS/canonical-redirect.js"></script>
+    <script src="/JS/canonical-redirect.js" defer></script>
     <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png">
     <meta name="theme-color" content="#9a2f2f">
@@ -499,19 +499,21 @@
     <meta name="twitter:description" content="Pricing Flat Rate handyman from Safety Harbor: drywall, doors, caulk, screens, and punch-list repairs. Free written estimate.">
     <meta name="twitter:image" content="https://www.knightgroup.com/Images/knightgroup-twitter-card-1200x628-phone.png">
     <meta name="twitter:url" content="https://www.knightgroup.com/pricing-flat-rate-handyman">
-<link rel="stylesheet" href="/CSS/header.min.css?v=20260701-seo-audit-fix">
+<link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">
     <script src="/JS/kg-redesign.js?v=20260701-seo-audit-fix" defer></script>
+    <script src="/JS/kg-site-config.js" defer></script>
+    <script src="/JS/kg-form-guard.js" defer></script>
 </head>
 <body class="kg-page kg-service">
     <div id="header-include"></div>
     <main id="main-content">
         <section class="kg-page-hero kg-service-hero" aria-labelledby="pricing-flat-rate-handyman-hero-heading">
 
-            <div class="kg-page-hero__cutout-wrap" aria-hidden="true" data-kg-enter="right">
+            <div class="kg-page-hero__cutout-wrap" aria-hidden="true">
                 <picture>
-                    <source srcset="/Images/knight-hero-cutout.webp?v=20260701-seo-audit-fix" type="image/webp">
-                    <img class="kg-page-hero-cutout" src="/Images/knight-hero-cutout.png" alt="Vince Knight, co-owner and Field Operations Lead of Knight Group Handyman Services" width="1200" height="800" decoding="async" loading="eager">
+                    <source type="image/webp" srcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w, /Images/knight-hero-cutout-960w.webp 960w" sizes="(max-width: 760px) 72vw, 340px">
+                    <img class="kg-page-hero-cutout" src="/Images/knight-hero-cutout-680w.webp" alt="Vince Knight, co-owner and Field Operations Lead of Knight Group Handyman Services" width="680" height="454" decoding="async" loading="eager" fetchpriority="high">
                 </picture>
             </div>
             <div class="kg-shell kg-page-hero__grid">
@@ -522,7 +524,7 @@
                     <span class="kg-eyebrow">Safety Harbor · Pinellas County</span>
                     <h1 id="pricing-flat-rate-handyman-hero-heading">Flat rate handyman pricing</h1>
                     <p class="kg-page-hero__lead">Written flat-rate quotes for defined scopes so you know the number before work starts.</p>
-                    
+                    <div class="kg-service-cta__actions" style="margin-top:20px;justify-content:flex-start;"><a href="#pricing-flat-rate-handyman-sidebar-heading" class="kg-btn kg-btn--solid">Get a free written quote</a><a href="tel:+18136493341" class="kg-btn kg-btn--ghost">Call (813) 649-3341</a><a href="sms:+18136493341?body=Photos%20for%20a%20written%20estimate" class="kg-btn kg-btn--ghost">Text photos</a></div>
                 </div>
             </div>
         </section>
@@ -671,7 +673,8 @@
                                 <span class="kg-header-call__number">(813) 649-3341</span>
                             </span>
                         </a>
-                                <p style="margin-top:16px;"><strong>Email:</strong> <a href="mailto:nknight@knightgroup.com">nknight@knightgroup.com</a></p>
+                                <p style="margin-top:14px;"><strong>Text photos:</strong> <a href="sms:+18136493341?body=Photos%20for%20a%20written%20estimate">(813) 649-3341</a></p>
+                                <p style="margin-top:12px;"><strong>Email:</strong> <a href="mailto:nknight@knightgroup.com">nknight@knightgroup.com</a></p>
                                 <p><strong>Hours:</strong> Mon&ndash;Fri 8 AM&ndash;5 PM<br>After-hours callback when available; no guaranteed response time</p>
                                 <p style="margin-top:16px;"><a href="/booking">Prefer the full booking form?</a></p>
                             </div>

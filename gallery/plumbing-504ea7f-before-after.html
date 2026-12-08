@@ -4,7 +4,7 @@
     <script>window.dataLayer = window.dataLayer || [];</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/JS/canonical-redirect.js"></script>
+    <script src="/JS/canonical-redirect.js" defer></script>
     <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png">
     <meta name="theme-color" content="#9a2f2f">
@@ -452,19 +452,21 @@
     <meta name="twitter:description" content="Historical Knight Group project documentation in Gulfport · Pinellas County. Regulated trade work is routed to licensed providers.">
     <meta name="twitter:image" content="https://www.knightgroup.com/Images/knightgroup-twitter-card-1200x628-phone.png">
     <meta name="twitter:url" content="https://www.knightgroup.com/gallery/plumbing-504ea7f-before-after">
-<link rel="stylesheet" href="/CSS/header.min.css?v=20260701-seo-audit-fix">
+<link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">
     <script src="/JS/kg-redesign.js?v=20260701-seo-audit-fix" defer></script>
+    <script src="/JS/kg-site-config.js" defer></script>
+    <script src="/JS/kg-form-guard.js" defer></script>
 </head>
 <body class="kg-page kg-service">
     <div id="header-include"></div>
     <main id="main-content">
         <section class="kg-page-hero kg-service-hero" aria-labelledby="plumbing-504ea7f-before-after-hero-heading">
 
-            <div class="kg-page-hero__cutout-wrap" aria-hidden="true" data-kg-enter="right">
+            <div class="kg-page-hero__cutout-wrap" aria-hidden="true">
                 <picture>
-                    <source srcset="/Images/knight-hero-cutout.webp?v=20260701-seo-audit-fix" type="image/webp">
-                    <img class="kg-page-hero-cutout" src="/Images/knight-hero-cutout.png" alt="Vince Knight, co-owner and Field Operations Lead of Knight Group Handyman Services" width="1200" height="800" decoding="async" loading="eager">
+                    <source type="image/webp" srcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w, /Images/knight-hero-cutout-960w.webp 960w" sizes="(max-width: 760px) 72vw, 340px">
+                    <img class="kg-page-hero-cutout" src="/Images/knight-hero-cutout-680w.webp" alt="Vince Knight, co-owner and Field Operations Lead of Knight Group Handyman Services" width="680" height="454" decoding="async" loading="eager" fetchpriority="high">
                 </picture>
             </div>
             <div class="kg-shell kg-page-hero__grid">
@@ -510,12 +512,8 @@
                     </div>
                     <div class="kg-faq-list">
                         <details class="kg-faq-item">
-                            <summary>How should I request help with a similar condition?</summary>
-                            <p>Send photos of the condition in Gulfport, Pinellas County. We will identify the eligible handyman scope and route the regulated portion before scheduling. Call (813) 649-3341 for active water or a dead circuit.</p>
-                        </details>
-                        <details class="kg-faq-item">
-                            <summary>What can Knight Group quote around a licensed-trade project?</summary>
-                            <p>Knight Group can quote eligible documentation, access, cabinet, drywall, caulk, texture, paint, and finish closeout stated in its own written scope.</p>
+                            <summary>Are you registered and insured?</summary>
+                            <p>Knight Group Handyman Services LLC is registered and insured in Florida. We perform handyman-scope repairs and refer licensed trades when a permit or specialist is required.</p>
                         </details>
                         <details class="kg-faq-item">
                             <summary>What should I prepare before the visit?</summary>
@@ -524,6 +522,10 @@
                         <details class="kg-faq-item">
                             <summary>How do I get a price before anyone starts?</summary>
                             <p>Request a free written quote. Defined small scopes can often be flat-rate; mixed punch lists may be hourly depending on access and materials. Standard published rates are $150 first hour and $75 after, with specialty work at $200 and $100. This gallery page does not publish what this specific job billed.</p>
+                        </details>
+                        <details class="kg-faq-item">
+                            <summary>What can Knight Group quote around a licensed-trade project?</summary>
+                            <p>Knight Group can quote eligible documentation, access, cabinet, drywall, caulk, texture, paint, and finish closeout stated in its own written scope.</p>
                         </details>
                         <details class="kg-faq-item">
                             <summary>Does this historical page mean Knight Group currently offers regulated trade work?</summary>
@@ -550,25 +552,25 @@
                             <img src="/Images/cities/pinellas.webp?v=20260701-seo-audit-fix" alt="Pinellas County handyman" width="400" height="300" loading="lazy" decoding="async">
                             <span class="kg-service-related-card__label">Pinellas County handyman</span>
                         </a>
-                        <a class="kg-service-related-card" href="/gallery/clean-both-a-c-mini-splits-be28eee-before-after">
-                            <img src="/GalleryImages/before-after-clean-both-a-c-mini-splits-be28eee.webp?v=20260701-seo-audit-fix" alt="Clean Both A/C Mini-Splits" width="400" height="300" loading="lazy" decoding="async">
-                            <span class="kg-service-related-card__label">Clean Both A/C Mini-Splits</span>
+                        <a class="kg-service-related-card" href="/gallery/replace-five-wired-smoke-detectors-af5c992-before-after">
+                            <img src="/GalleryImages/before-after-replace-five-wired-smoke-detectors-af5c992.webp?v=20260701-seo-audit-fix" alt="Replace five wired smoke detectors" width="400" height="300" loading="lazy" decoding="async">
+                            <span class="kg-service-related-card__label">Replace five wired smoke detectors</span>
                         </a>
-                        <a class="kg-service-related-card" href="/gallery/shower-2cf7af0-before-after">
-                            <img src="/GalleryImages/after-shower-2cf7af0.webp?v=20260701-seo-audit-fix" alt="Shower" width="400" height="300" loading="lazy" decoding="async">
-                            <span class="kg-service-related-card__label">Shower</span>
-                        </a>
-                        <a class="kg-service-related-card" href="/pricing">
-                            <img src="/GalleryImages/after-transition-strip-98fcc0e.webp?v=20260701-seo-audit-fix" alt="Handyman pricing" width="400" height="300" loading="lazy" decoding="async">
-                            <span class="kg-service-related-card__label">Handyman pricing</span>
+                        <a class="kg-service-related-card" href="/gallery/left-rear-shingle-edge-fd8573d-before-after">
+                            <img src="/GalleryImages/before-after-left-rear-shingle-edge-fd8573d.webp?v=20260701-seo-audit-fix" alt="Left-rear shingle edge" width="400" height="300" loading="lazy" decoding="async">
+                            <span class="kg-service-related-card__label">Left-rear shingle edge</span>
                         </a>
                         <a class="kg-service-related-card" href="/about">
                             <img src="/Images/related/about-vince-face.webp?v=20260701-seo-audit-fix" alt="About Knight Group" width="400" height="300" loading="lazy" decoding="async">
                             <span class="kg-service-related-card__label">About Knight Group</span>
                         </a>
-                        <a class="kg-service-related-card" href="/booking">
-                            <img src="/Images/Knight-Hammer.webp?v=20260701-seo-audit-fix" alt="Request a free written quote" width="400" height="300" loading="lazy" decoding="async">
-                            <span class="kg-service-related-card__label">Request a free written quote</span>
+                        <a class="kg-service-related-card" href="/pricing">
+                            <img src="/GalleryImages/after-transition-strip-98fcc0e.webp?v=20260701-seo-audit-fix" alt="Handyman pricing" width="400" height="300" loading="lazy" decoding="async">
+                            <span class="kg-service-related-card__label">Handyman pricing</span>
+                        </a>
+                        <a class="kg-service-related-card" href="/hurricane-repair-handyman-pinellas">
+                            <img src="/GalleryImages/after-front-fence-repair-08fc100.webp?v=20260701-seo-audit-fix" alt="Storm repair notes" width="400" height="300" loading="lazy" decoding="async">
+                            <span class="kg-service-related-card__label">Storm repair notes</span>
                         </a>
                     </div>
             </section>
@@ -648,7 +650,8 @@
                                 <span class="kg-header-call__number">(813) 649-3341</span>
                             </span>
                         </a>
-                                <p style="margin-top:16px;"><strong>Email:</strong> <a href="mailto:nknight@knightgroup.com">nknight@knightgroup.com</a></p>
+                                <p style="margin-top:14px;"><strong>Text photos:</strong> <a href="sms:+18136493341?body=Photos%20for%20a%20written%20estimate">(813) 649-3341</a></p>
+                                <p style="margin-top:12px;"><strong>Email:</strong> <a href="mailto:nknight@knightgroup.com">nknight@knightgroup.com</a></p>
                                 <p><strong>Hours:</strong> Mon&ndash;Fri 8 AM&ndash;5 PM<br>After-hours callback when available; no guaranteed response time</p>
                                 <p style="margin-top:16px;"><a href="/booking">Prefer the full booking form?</a></p>
                             </div>
