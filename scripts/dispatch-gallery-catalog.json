@@ -6364,5 +6364,30 @@
     "photoBefore": 1,
     "photoProcess": 1,
     "photoAfter": 1
+  },
+  "before-after-half-bath-ceiling-drywall-patch-and-fini-7c3e391.webp": {
+    "group": "half-bath-ceiling-drywall-patch-and-fini-7c3e391-before-after",
+    "groupTitle": "Half-bath ceiling drywall patch and finish \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a half-bath ceiling drywall patch and finish job completed by Knight Group in St. Petersburg.",
+    "category": "painting",
+    "serviceLink": "/Services/drywall-repair",
+    "step": 1,
+    "title": "Half-bath ceiling drywall patch and finish before and after",
+    "description": "Before-and-after comparison from a half-bath ceiling drywall patch and finish job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "half-bath-ceiling-drywall-patch-and-fini-7c3e391",
+    "source": "dispatch",
+    "cluster": "drywall",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Dining room bent window screen repair: Removed old screen. Purchased a screening kit and made new screen for window; Half-bath ceiling drywall patch and finish: Tried to locate source of water I did not see any moisture. 4\u201d vent is right there said only leaks when raining if continuous get vent flashing checked. Found large feces in attic and rodent tunnels in insulation. Cut plaster square and knocked out.\u2026",
+    "photoBefore": 6,
+    "photoProcess": 9,
+    "photoAfter": 3
   }
 }

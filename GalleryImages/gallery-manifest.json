@@ -3088,6 +3088,38 @@
       ]
     },
     {
+      "id": "half-bath-ceiling-drywall-patch-and-fini-7c3e391-before-after",
+      "title": "Half-bath ceiling drywall patch and finish \u2014 before & after",
+      "description": "Before-and-after proof from a half-bath ceiling drywall patch and finish job completed by Knight Group in St. Petersburg.",
+      "category": "painting",
+      "serviceLink": "/Services/drywall-repair",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-half-bath-ceiling-drywall-patch-and-fini-7c3e391.webp",
+          "filename": "before-after-half-bath-ceiling-drywall-patch-and-fini-7c3e391.webp",
+          "step": 1,
+          "title": "Half-bath ceiling drywall patch and finish before and after",
+          "seoAlt": "Half-bath ceiling drywall patch and finish before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a half-bath ceiling drywall patch and finish job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "drywall",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Dining room bent window screen repair: Removed old screen. Purchased a screening kit and made new screen for window; Half-bath ceiling drywall patch and finish: Tried to locate source of water I did not see any moisture. 4\u201d vent is right there said only leaks when raining if continuous get vent flashing checked. Found large feces in attic and rodent tunnels in insulation. Cut plaster square and knocked out.\u2026",
+      "photoBefore": 6,
+      "photoProcess": 9,
+      "photoAfter": 3
+    },
+    {
       "id": "hallway-2-laminate-installation-bb50fbd-before-after",
       "title": "Hallway #2 laminate installation \u2014 before & after",
       "description": "Before-and-after proof from a hallway #2 laminate installation job completed by Knight Group in Safety Harbor.",
@@ -11592,6 +11624,32 @@
       "photoBefore": 7,
       "photoProcess": 2,
       "photoAfter": 1
+    },
+    {
+      "src": "GalleryImages/before-after-half-bath-ceiling-drywall-patch-and-fini-7c3e391.webp",
+      "filename": "before-after-half-bath-ceiling-drywall-patch-and-fini-7c3e391.webp",
+      "group": "half-bath-ceiling-drywall-patch-and-fini-7c3e391-before-after",
+      "step": 1,
+      "title": "Half-bath ceiling drywall patch and finish before and after",
+      "seoAlt": "Half-bath ceiling drywall patch and finish before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a half-bath ceiling drywall patch and finish job completed in a St. Petersburg home.",
+      "category": "painting",
+      "serviceLink": "/Services/drywall-repair",
+      "beforeAfter": true,
+      "groupTitle": "Half-bath ceiling drywall patch and finish \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a half-bath ceiling drywall patch and finish job completed by Knight Group in St. Petersburg.",
+      "cluster": "drywall",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Dining room bent window screen repair: Removed old screen. Purchased a screening kit and made new screen for window; Half-bath ceiling drywall patch and finish: Tried to locate source of water I did not see any moisture. 4\u201d vent is right there said only leaks when raining if continuous get vent flashing checked. Found large feces in attic and rodent tunnels in insulation. Cut plaster square and knocked out.\u2026",
+      "photoBefore": 6,
+      "photoProcess": 9,
+      "photoAfter": 3
     },
     {
       "src": "GalleryImages/before-after-hallway-2-laminate-installation-bb50fbd.webp",
