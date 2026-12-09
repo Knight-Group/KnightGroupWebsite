@@ -1570,6 +1570,38 @@
       "photoAfter": 2
     },
     {
+      "id": "dining-window-screen-repair-5ea2610-before-after",
+      "title": "Dining window screen repair \u2014 before & after",
+      "description": "Before-and-after proof from a dining window screen repair job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-dining-window-screen-repair-5ea2610.webp",
+          "filename": "before-after-dining-window-screen-repair-5ea2610.webp",
+          "step": 1,
+          "title": "Dining window screen repair before and after",
+          "seoAlt": "Dining window screen repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a dining window screen repair job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Dining room bent window screen repair: Removed old screen. Purchased a screening kit and made new screen for window; Half-bath ceiling drywall patch and finish: Tried to locate source of water I did not see any moisture. 4\u201d vent is right there said only leaks when raining if continuous get vent flashing checked. Found large feces in attic and rodent tunnels in insulation. Cut plaster square and knocked out.\u2026",
+      "photoBefore": 1,
+      "photoProcess": 1,
+      "photoAfter": 1
+    },
+    {
       "id": "dishwasher-removal-and-replacement-2756308-before-after",
       "title": "Dishwasher removal and replacement \u2014 before & after",
       "description": "Before-and-after proof from a dishwasher removal and replacement job completed by Knight Group in St. Petersburg.",
@@ -10319,6 +10351,32 @@
       "photoBefore": 3,
       "photoProcess": 0,
       "photoAfter": 2
+    },
+    {
+      "src": "GalleryImages/before-after-dining-window-screen-repair-5ea2610.webp",
+      "filename": "before-after-dining-window-screen-repair-5ea2610.webp",
+      "group": "dining-window-screen-repair-5ea2610-before-after",
+      "step": 1,
+      "title": "Dining window screen repair before and after",
+      "seoAlt": "Dining window screen repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a dining window screen repair job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Dining window screen repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a dining window screen repair job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Dining room bent window screen repair: Removed old screen. Purchased a screening kit and made new screen for window; Half-bath ceiling drywall patch and finish: Tried to locate source of water I did not see any moisture. 4\u201d vent is right there said only leaks when raining if continuous get vent flashing checked. Found large feces in attic and rodent tunnels in insulation. Cut plaster square and knocked out.\u2026",
+      "photoBefore": 1,
+      "photoProcess": 1,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-dishwasher-removal-and-replacement-2756308.webp",
