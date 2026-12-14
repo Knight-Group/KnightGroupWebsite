@@ -387,7 +387,7 @@ def page(
     <meta property="og:image:alt" content="Home Watch by Knight Group in Pinellas County, Florida">
     <meta property="og:type" content="{og_type}">
 {article_meta}    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@KnightGroupSvcs">
+    <meta name="twitter:site" content="@_Knight_Group">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{description}">
     <meta name="twitter:image" content="https://www.knightgroup.com/Images/knightgroup-twitter-card-1200x628-phone.png">

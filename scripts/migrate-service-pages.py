@@ -358,7 +358,7 @@ def render_page(slug: str, page_html: str) -> str:
     <meta property="og:site_name" content="Knight Group Handyman Services">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@KnightGroupSvcs">
+    <meta name="twitter:site" content="@_Knight_Group">
     <meta name="twitter:title" content="{esc(title)}">
     <meta name="twitter:description" content="{esc(description)}">
     <meta name="twitter:image" content="https://www.knightgroup.com/Images/handyman.jpg">

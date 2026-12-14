@@ -32,14 +32,18 @@
   "socialProfiles": [
     "https://www.facebook.com/KnightGroupServices/",
     "https://www.instagram.com/knight_group_services/",
-    "https://x.com/KnightGroupSvcs",
+    "https://x.com/_Knight_Group",
     "https://www.tiktok.com/@knightgroupservices",
-    "https://www.pinterest.com/KnightGroupService/"
+    "https://www.pinterest.com/KnightGroupService/",
+    "https://www.linkedin.com/company/107092923/",
+    "https://www.youtube.com/@KnightGroupFL",
+    "https://nextdoor.com/page/knight-group-handyman-services-safety-harbor-fl/",
+    "https://www.yelp.com/biz/HwaU3i9SvovFBX9eWoq3lw"
   ],
   "reviews": {
     "source": "data/google-reviews.json",
     "ratingValue": "5.0",
-    "reviewCount": "12",
+    "reviewCount": "23",
     "bestRating": "5",
     "worstRating": "1"
   },

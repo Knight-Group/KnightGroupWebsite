@@ -109,7 +109,7 @@ def social_tags(*, title: str, description: str, canonical: str, twitter_title: 
     <meta property="og:image:alt" content="Knight Group handyman services in Pinellas County, Florida">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@KnightGroupSvcs">
+    <meta name="twitter:site" content="@_Knight_Group">
     <meta name="twitter:title" content="{esc(tw_title)}">
     <meta name="twitter:description" content="{esc(description)}">
     <meta name="twitter:image" content="{TWITTER_IMAGE}">
