@@ -98,19 +98,19 @@
   </url>
   <url>
     <loc>https://www.knightgroup.com/Services/general-repairs</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.knightgroup.com/Services/plumbing-services</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.knightgroup.com/Services/electrical-work</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.86</priority>
   </url>
@@ -326,7 +326,7 @@
   </url>
   <url>
     <loc>https://www.knightgroup.com/clearwater-handyman</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.82</priority>
   </url>
@@ -752,13 +752,13 @@
   </url>
   <url>
     <loc>https://www.knightgroup.com/gallery/ac-filter-replacement-and-cleaning-e220546-before-after</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.knightgroup.com/gallery/ac-filter-and-airflow-service-3b3c0e8-before-after</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.64</priority>
   </url>
@@ -902,13 +902,13 @@
   </url>
   <url>
     <loc>https://www.knightgroup.com/gallery/clean-both-ac-filters-46965b4-before-after</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.knightgroup.com/gallery/clean-ceiling-fan-walls-and-ac-vent-03c193c-before-after</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.64</priority>
   </url>
@@ -1737,6 +1737,12 @@
   <url>
     <loc>https://www.knightgroup.com/gallery/replace-7-window-screens-c2796ec-before-after</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://www.knightgroup.com/gallery/replace-air-filters-return-8a1a34c-before-after</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.64</priority>
   </url>

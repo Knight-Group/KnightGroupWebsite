@@ -48,8 +48,8 @@
   "sha256": "2acad2b5e2b94b13d0797e2ab00a1b5014a7e7062324e7e42dd2b09f42b0f387"
  },
  "https://www.knightgroup.com/Services/electrical-work": {
-  "lastmod": "2026-12-08",
-  "sha256": "2f7721f9908a0f2f3059cae56d2c2e37a2b67b6f0d9a53270b926329bd6bb14c"
+  "lastmod": "2026-12-14",
+  "sha256": "ff4aaa57b24c0322df6e18db607e357e5150b3ef38dea39d73449e75c02307c1"
  },
  "https://www.knightgroup.com/Services/emergency-services": {
   "lastmod": "2026-12-08",
@@ -64,8 +64,8 @@
   "sha256": "ac9763e6821091c8df8ab5f9a3802629530ba211302368e56b49118a55595d1a"
  },
  "https://www.knightgroup.com/Services/general-repairs": {
-  "lastmod": "2026-12-08",
-  "sha256": "f9720d05e2021defe1967d9b9015ec4fee190c9f813f17ddf9f6ab007717ab56"
+  "lastmod": "2026-12-14",
+  "sha256": "4724921affa9301c99132810d0a59c804071cd9c2dca6b66fada66858ad02659"
  },
  "https://www.knightgroup.com/Services/handyman": {
   "lastmod": "2026-12-08",
@@ -96,8 +96,8 @@
   "sha256": "fe5805c14616250049669a5e6f321bfa68c3884f9a8eaaba4fe0a2aad79a57b4"
  },
  "https://www.knightgroup.com/Services/plumbing-services": {
-  "lastmod": "2026-12-08",
-  "sha256": "929b767e9f895509b5d54772b3bda7f0526cc5220e2a729ae2f0a0a7653a4e9a"
+  "lastmod": "2026-12-14",
+  "sha256": "403465e760f2740ed1fc3ac192c6ed244d388de8f8a04ffbbb521d0eaf9da876"
  },
  "https://www.knightgroup.com/Services/screen-door-repair": {
   "lastmod": "2026-12-08",
@@ -176,8 +176,8 @@
   "sha256": "ceda5163dd382e743a884e138dfe25b1038fc5335b64a3850fd5bd94bec622c9"
  },
  "https://www.knightgroup.com/clearwater-handyman": {
-  "lastmod": "2026-12-08",
-  "sha256": "6cce109b9b4d3562c97b57cc731d15285971a9e5dcb8b47db826dc11997317b5"
+  "lastmod": "2026-12-14",
+  "sha256": "2ea4b209396fb2d410d885cc6e9290917f7d7bf38e3d79bf20e7d74451cd6864"
  },
  "https://www.knightgroup.com/clearwater-sink-repair": {
   "lastmod": "2026-12-08",
@@ -240,12 +240,12 @@
   "sha256": "556c8d558b6e49ecc79e2b5be942babf262c98544de9fdb7754e1d00491a6900"
  },
  "https://www.knightgroup.com/gallery/ac-filter-and-airflow-service-3b3c0e8-before-after": {
-  "lastmod": "2026-12-08",
-  "sha256": "a50ea99c48af14cc7162b825b1798cdcf50fcd4112544f15fa2171f6432b7ff6"
+  "lastmod": "2026-12-14",
+  "sha256": "ebcfb2ab374224306c8d141c1074a254f0f5c8baf46ca7334878327e69e8679f"
  },
  "https://www.knightgroup.com/gallery/ac-filter-replacement-and-cleaning-e220546-before-after": {
-  "lastmod": "2026-12-08",
-  "sha256": "33d2c55a8abbd7c91a5d9def7c0f0a6fc27851e9cea3c61785c81366c7406928"
+  "lastmod": "2026-12-14",
+  "sha256": "e5f924e0030a7f8048e2ab50fb4d4d363e64af444e07746fd09ac3073b13291e"
  },
  "https://www.knightgroup.com/gallery/ac-vent-filter-change-before-after": {
   "lastmod": "2026-12-08",
@@ -380,12 +380,12 @@
   "sha256": "64e0828888f1449619b7ee9e5203d306cbeddf25fb959b6cbe9e7f2886fc114e"
  },
  "https://www.knightgroup.com/gallery/clean-both-ac-filters-46965b4-before-after": {
-  "lastmod": "2026-12-08",
-  "sha256": "dc6584582b492107bc1a12a20ecbc3671612680db62cd36684bc02296e9df0a8"
+  "lastmod": "2026-12-14",
+  "sha256": "ddeb909a957ac5242336dad6069232bdd68cec452c04f4621ca7b69209a937e6"
  },
  "https://www.knightgroup.com/gallery/clean-ceiling-fan-walls-and-ac-vent-03c193c-before-after": {
-  "lastmod": "2026-12-08",
-  "sha256": "af12fa95844e6d75357353a394ebebad8b01d840c95edc0c1365f59b1e585f40"
+  "lastmod": "2026-12-14",
+  "sha256": "50456d27e565315a5a7da07a3974df213589e4f171a24aaecf47da7946ec25f9"
  },
  "https://www.knightgroup.com/gallery/clean-exterior-front-of-house-70a4580-before-after": {
   "lastmod": "2026-12-09",
@@ -1030,6 +1030,10 @@
  "https://www.knightgroup.com/gallery/replace-7-window-screens-c2796ec-before-after": {
   "lastmod": "2026-12-09",
   "sha256": "1e5df5bc9f7494a277429b664b47ce0bd75dbd4a612df0adc695517761ee5252"
+ },
+ "https://www.knightgroup.com/gallery/replace-air-filters-return-8a1a34c-before-after": {
+  "lastmod": "2026-12-14",
+  "sha256": "bc16681fb6fdc987ea54d28c0adeff4a6f06268639587f448379c41d375847df"
  },
  "https://www.knightgroup.com/gallery/replace-batteries-for-back-door-a39e712-before-after": {
   "lastmod": "2026-12-08",

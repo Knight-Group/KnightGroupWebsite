@@ -6389,5 +6389,30 @@
     "photoBefore": 6,
     "photoProcess": 9,
     "photoAfter": 3
+  },
+  "before-after-replace-air-filters-return-8a1a34c.webp": {
+    "group": "replace-air-filters-return-8a1a34c-before-after",
+    "groupTitle": "Replace air filters/ return \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a replace air filters/ return job completed by Knight Group in St. Petersburg.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Replace air filters/ return before and after",
+    "description": "Before-and-after comparison from a replace air filters/ return job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "replace-air-filters-return-8a1a34c",
+    "source": "dispatch",
+    "cluster": "filter_hvac",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Replace air filters/ return: Replace all return air filters 3 different sizes 18x24 for 3 14x18 in 4 and 16x20 in 1",
+    "photoBefore": 8,
+    "photoProcess": 0,
+    "photoAfter": 5
   }
 }
