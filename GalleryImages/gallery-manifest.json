@@ -1308,6 +1308,38 @@
       "photoAfter": 4
     },
     {
+      "id": "clear-clogged-tiki-bar-urinal-drain-4e192a4-before-after",
+      "title": "Clear clogged tiki bar urinal drain \u2014 before & after",
+      "description": "Before-and-after proof from a clear clogged tiki bar urinal drain job completed by Knight Group in Safety Harbor.",
+      "category": "plumbing",
+      "serviceLink": "/Services/plumbing-services",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-clear-clogged-tiki-bar-urinal-drain-4e192a4.webp",
+          "filename": "before-after-clear-clogged-tiki-bar-urinal-drain-4e192a4.webp",
+          "step": 1,
+          "title": "Clear clogged tiki bar urinal drain before and after",
+          "seoAlt": "Clear clogged tiki bar urinal drain before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a clear clogged tiki bar urinal drain job completed in a Safety Harbor home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "sink_drain",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Trustworthy Tradesmen scope to clear the clogged tiki bar urinal; awaiting Gavin's flat price Clear this clogged tiki bar urinal drain. Auger the trapway, flush clean water, and verify smooth flow. Deeper sewer blockages or wall pipe repairs require a separate revision",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "bathroom-remodel-cobblestone",
       "title": "Complete bathroom remodel",
       "description": "Full bathroom remodel with cobblestone flooring laid in the space and tile installed in the shower.",
@@ -5859,38 +5891,6 @@
       "photoAfter": 6
     },
     {
-      "id": "replace-air-filters-return-8a1a34c-before-after",
-      "title": "Replace air filters/ return \u2014 before & after",
-      "description": "Before-and-after proof from a replace air filters/ return job completed by Knight Group in St. Petersburg.",
-      "category": "general-repairs",
-      "serviceLink": "/Services/general-repairs",
-      "beforeAfter": true,
-      "progression": false,
-      "images": [
-        {
-          "src": "GalleryImages/before-after-replace-air-filters-return-8a1a34c.webp",
-          "filename": "before-after-replace-air-filters-return-8a1a34c.webp",
-          "step": 1,
-          "title": "Replace air filters/ return before and after",
-          "seoAlt": "Replace air filters/ return before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
-          "description": "Before-and-after comparison from a replace air filters/ return job completed in a St. Petersburg home.",
-          "beforeAfter": true
-        }
-      ],
-      "cluster": "filter_hvac",
-      "workerName": "Vince Knight",
-      "workerRole": "co-owner and Field Operations Lead",
-      "workerKey": "vince",
-      "cityName": "St. Petersburg",
-      "citySlug": "st-petersburg",
-      "countyName": "Pinellas County",
-      "completedMonth": "December 2026",
-      "workNotes": "Replace air filters/ return: Replace all return air filters 3 different sizes 18x24 for 3 14x18 in 4 and 16x20 in 1",
-      "photoBefore": 8,
-      "photoProcess": 0,
-      "photoAfter": 5
-    },
-    {
       "id": "replace-batteries-for-back-door-a39e712-before-after",
       "title": "Replace batteries for back door \u2014 before & after",
       "description": "Before-and-after proof from a replace batteries for back door job completed by Knight Group in St. Petersburg.",
@@ -10197,6 +10197,32 @@
       "photoAfter": 2
     },
     {
+      "src": "GalleryImages/before-after-clear-clogged-tiki-bar-urinal-drain-4e192a4.webp",
+      "filename": "before-after-clear-clogged-tiki-bar-urinal-drain-4e192a4.webp",
+      "group": "clear-clogged-tiki-bar-urinal-drain-4e192a4-before-after",
+      "step": 1,
+      "title": "Clear clogged tiki bar urinal drain before and after",
+      "seoAlt": "Clear clogged tiki bar urinal drain before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a clear clogged tiki bar urinal drain job completed in a Safety Harbor home.",
+      "category": "plumbing",
+      "serviceLink": "/Services/plumbing-services",
+      "beforeAfter": true,
+      "groupTitle": "Clear clogged tiki bar urinal drain \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a clear clogged tiki bar urinal drain job completed by Knight Group in Safety Harbor.",
+      "cluster": "sink_drain",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Trustworthy Tradesmen scope to clear the clogged tiki bar urinal; awaiting Gavin's flat price Clear this clogged tiki bar urinal drain. Auger the trapway, flush clean water, and verify smooth flow. Deeper sewer blockages or wall pipe repairs require a separate revision",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "src": "GalleryImages/before-after-corner-cabinet-shelf-repair-bc5b1e2.webp",
       "filename": "before-after-corner-cabinet-shelf-repair-bc5b1e2.webp",
       "group": "corner-cabinet-shelf-repair-bc5b1e2-before-after",
@@ -14043,32 +14069,6 @@
       "photoBefore": 7,
       "photoProcess": 0,
       "photoAfter": 6
-    },
-    {
-      "src": "GalleryImages/before-after-replace-air-filters-return-8a1a34c.webp",
-      "filename": "before-after-replace-air-filters-return-8a1a34c.webp",
-      "group": "replace-air-filters-return-8a1a34c-before-after",
-      "step": 1,
-      "title": "Replace air filters/ return before and after",
-      "seoAlt": "Replace air filters/ return before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
-      "description": "Before-and-after comparison from a replace air filters/ return job completed in a St. Petersburg home.",
-      "category": "general-repairs",
-      "serviceLink": "/Services/general-repairs",
-      "beforeAfter": true,
-      "groupTitle": "Replace air filters/ return \u2014 before & after",
-      "groupDescription": "Before-and-after proof from a replace air filters/ return job completed by Knight Group in St. Petersburg.",
-      "cluster": "filter_hvac",
-      "workerName": "Vince Knight",
-      "workerRole": "co-owner and Field Operations Lead",
-      "workerKey": "vince",
-      "cityName": "St. Petersburg",
-      "citySlug": "st-petersburg",
-      "countyName": "Pinellas County",
-      "completedMonth": "December 2026",
-      "workNotes": "Replace air filters/ return: Replace all return air filters 3 different sizes 18x24 for 3 14x18 in 4 and 16x20 in 1",
-      "photoBefore": 8,
-      "photoProcess": 0,
-      "photoAfter": 5
     },
     {
       "src": "GalleryImages/before-after-replace-batteries-for-back-door-a39e712.webp",
