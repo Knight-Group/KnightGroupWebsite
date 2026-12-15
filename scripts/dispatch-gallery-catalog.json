@@ -6414,5 +6414,30 @@
     "photoBefore": 1,
     "photoProcess": 0,
     "photoAfter": 1
+  },
+  "before-after-re-caulk-around-3-toilets-ecc0afd.webp": {
+    "group": "re-caulk-around-3-toilets-ecc0afd-before-after",
+    "groupTitle": "Re-caulk around 3 toilets \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a re-caulk around 3 toilets job completed by Knight Group in Clearwater.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/caulking-repair",
+    "step": 1,
+    "title": "Re-caulk around 3 toilets before and after",
+    "description": "Before-and-after comparison from a re-caulk around 3 toilets job completed in a Clearwater home.",
+    "beforeAfter": true,
+    "scope_slug": "re-caulk-around-3-toilets-ecc0afd",
+    "source": "dispatch",
+    "cluster": "caulk",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "Clearwater",
+    "citySlug": "clearwater",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Re-caulk around 3 toilets: Pulled all 3 toilets and scraped and scrubbed clean. 2 flanges were cracked had to install repair flange kits. New wax rings on all 3. Kohler toilet got new flush valve gasket. Tested all toilets then caulked base leaving back open in case of clogs/ blowouts Remove old deteriorated caulk, clean base edges, and apply fresh 100% silicone bath sealant around the base of 3 toilets (leaving\u2026",
+    "photoBefore": 2,
+    "photoProcess": 4,
+    "photoAfter": 4
   }
 }
