@@ -6389,5 +6389,30 @@
     "photoBefore": 6,
     "photoProcess": 9,
     "photoAfter": 3
+  },
+  "before-after-clear-clogged-tiki-bar-urinal-drain-4e192a4.webp": {
+    "group": "clear-clogged-tiki-bar-urinal-drain-4e192a4-before-after",
+    "groupTitle": "Clear clogged tiki bar urinal drain \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a clear clogged tiki bar urinal drain job completed by Knight Group in Safety Harbor.",
+    "category": "plumbing",
+    "serviceLink": "/Services/plumbing-services",
+    "step": 1,
+    "title": "Clear clogged tiki bar urinal drain before and after",
+    "description": "Before-and-after comparison from a clear clogged tiki bar urinal drain job completed in a Safety Harbor home.",
+    "beforeAfter": true,
+    "scope_slug": "clear-clogged-tiki-bar-urinal-drain-4e192a4",
+    "source": "dispatch",
+    "cluster": "sink_drain",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "Safety Harbor",
+    "citySlug": "safety-harbor",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Trustworthy Tradesmen scope to clear the clogged tiki bar urinal; awaiting Gavin's flat price Clear this clogged tiki bar urinal drain. Auger the trapway, flush clean water, and verify smooth flow. Deeper sewer blockages or wall pipe repairs require a separate revision",
+    "photoBefore": 1,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
