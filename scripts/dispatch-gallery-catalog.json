@@ -6439,5 +6439,30 @@
     "photoBefore": 2,
     "photoProcess": 4,
     "photoAfter": 4
+  },
+  "before-after-rehang-fallen-exterior-red-shutter-on-le-195980b.webp": {
+    "group": "rehang-fallen-exterior-red-shutter-on-le-195980b-before-after",
+    "groupTitle": "Rehang fallen exterior red shutter on left front window \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a rehang fallen exterior red shutter on left front window job completed by Knight Group in St. Petersburg.",
+    "category": "doors-windows",
+    "serviceLink": "/Services/doors-windows",
+    "step": 1,
+    "title": "Rehang fallen exterior red shutter on left front window before and after",
+    "description": "Before-and-after comparison from a rehang fallen exterior red shutter on left front window job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "rehang-fallen-exterior-red-shutter-on-le-195980b",
+    "source": "dispatch",
+    "cluster": "blinds",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Rehang fallen exterior red shutter on left front window: Removed plastic clips, instead of plastic anchors used tapcon screws to secure top and bottom of shutter. Cut the tops off old clips to use as covers over new screws Inspect the fallen left red shutter on the front-left window and mounting siding. Re-mount securely level and aligned with the right shutter using exterior-grade shutter fasteners/screws\u2026",
+    "photoBefore": 2,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
