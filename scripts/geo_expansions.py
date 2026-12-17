@@ -190,13 +190,14 @@ def build_combo_body(combo_slug: str, city_name: str, city_slug: str, service_la
     city_link = f'<a href="/{city_slug}-handyman">{city_name} handyman services</a>'
     service_link = f'<a href="/Services/{niche_slug}">{service_label}</a>'
     plumbing_topic = any(token in service_label.lower() for token in ("sink", "faucet", "toilet", "plumb", "drain", "disposal", "shutoff"))
-    safe_plumbing_focus = (
-        f"Knight Group documents visible conditions related to {service_label} in {city_name}, routes plumbing "
-        "connected to drinking-water lines to a licensed plumber, and quotes eligible cabinet, caulk, drywall, "
-        "texture, trim, and paint closeout."
+    safe_plumbing_opening = (
+        f"Knight Group handles {city_name} {service_label} on existing connections — backed by Vince Knight's "
+        "journeyman plumbing experience — plus cabinet, caulk, drywall, texture, trim, and paint closeout. "
+        "We are an experienced, registered, and insured handyman team (not a licensed plumbing contractor); "
+        "opening walls, sewer mains, gas lines, and new rough-in are referred to a licensed plumber."
     )
-    opening = safe_plumbing_focus if plumbing_topic else (seo.get("opening") or profile["focus"])
-    focus = safe_plumbing_focus if plumbing_topic else profile["focus"]
+    opening = safe_plumbing_opening if plumbing_topic else (seo.get("opening") or profile["focus"])
+    focus = profile["focus"]
     follow_through = seo.get("follow_through") or (
         f"When a {city_name} job touches drywall, paint, or trim after the primary repair, we sequence drying and finishing so you are not scheduling a second vendor."
     )
@@ -300,7 +301,9 @@ def geo_faq_for_combo(combo_slug: str, city_name: str, service_label: str) -> li
 
     plumbing_topic = any(token in service_label.lower() for token in ("sink", "faucet", "toilet", "plumb", "drain", "disposal", "shutoff"))
     availability_answer = (
-        f"Knight Group provides visible-condition assessment and eligible finish closeout for {service_label} questions in {city_name}. Licensed plumbing connections are routed to a licensed plumber."
+        f"Yes. Knight Group handles {city_name} {service_label} on existing connections within Florida handyman scope, "
+        "plus cabinet, drywall, and paint closeout. Opening walls, repipes, sewer mains, and permitted plumbing work "
+        "are referred to a licensed plumber."
         if plumbing_topic
         else f"Yes. Knight Group performs {service_label} in {city_name} within handyman scope. Photos help us confirm access, parts, and whether a licensed trade referral is needed."
     )

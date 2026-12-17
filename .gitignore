@@ -24,3 +24,6 @@ GalleryImages/before-after-kitchen-sink-slow-drain-social.jpg
 GalleryImages/before-after-room-1-a-c-service-request-social.jpg
 GalleryImages/before-after-two-broken-fences-side-and-backyard-at-1-social.jpg
 Images/knight-hero-cutout.jpg
+
+# Local agent/editor backups (keep out of deploy & git)
+*.bak*
