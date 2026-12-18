@@ -6514,5 +6514,30 @@
     "photoBefore": 1,
     "photoProcess": 0,
     "photoAfter": 1
+  },
+  "before-after-taking-down-ring-cameras-1ee0d00.webp": {
+    "group": "taking-down-ring-cameras-1ee0d00-before-after",
+    "groupTitle": "Taking down Ring cameras \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a taking down ring cameras job completed by Knight Group in Safety Harbor.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Taking down Ring cameras before and after",
+    "description": "Before-and-after comparison from a taking down ring cameras job completed in a Safety Harbor home.",
+    "beforeAfter": true,
+    "scope_slug": "taking-down-ring-cameras-1ee0d00",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "Safety Harbor",
+    "citySlug": "safety-harbor",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Taking down Ring doorbell cameras: Took down 4 ring cameras.; fixing small broken pieces around the house: Filled holes/spackled main areas. Took; other odd jobs: Took down propeller, repaired two (2) drawers. Disassembled two (2) desks. Took down flag pole Taking down Ring doorbell cameras: Took down 4 ring cameras. fixing small broken pieces around the house: Filled holes/spackled main areas. Took other odd\u2026",
+    "photoBefore": 1,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
