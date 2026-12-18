@@ -3343,6 +3343,38 @@
       "photoAfter": 8
     },
     {
+      "id": "handyman-repair-a741af7-before-after",
+      "title": "Handyman repair \u2014 before & after",
+      "description": "Before-and-after proof from a handyman repair job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-handyman-repair-a741af7.webp",
+          "filename": "before-after-handyman-repair-a741af7.webp",
+          "step": 1,
+          "title": "Handyman repair before and after",
+          "seoAlt": "Handyman repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a handyman repair job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "[ Callback] Re-secure / reinstall detached shower cold handle & test operation: Tighten set screw for tub stopper and reinstall photo after Dec 2 visit shows shower handle still detached. Inspect handle, adapter, screw, and valve stem; properly re-secure or replace worn parts so it holds tight; test hot/cold flow and shutoff. Take clear BEFORE & AFTER photos. Pause and report if behind-wall valve damage is found\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "handyman-repair-dbeaf48-before-after",
       "title": "Handyman repair \u2014 before & after",
       "description": "Before-and-after proof from a handyman repair job completed by Knight Group in Pinellas County.",
@@ -11985,6 +12017,32 @@
       "photoBefore": 10,
       "photoProcess": 0,
       "photoAfter": 8
+    },
+    {
+      "src": "GalleryImages/before-after-handyman-repair-a741af7.webp",
+      "filename": "before-after-handyman-repair-a741af7.webp",
+      "group": "handyman-repair-a741af7-before-after",
+      "step": 1,
+      "title": "Handyman repair before and after",
+      "seoAlt": "Handyman repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a handyman repair job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Handyman repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a handyman repair job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "[ Callback] Re-secure / reinstall detached shower cold handle & test operation: Tighten set screw for tub stopper and reinstall photo after Dec 2 visit shows shower handle still detached. Inspect handle, adapter, screw, and valve stem; properly re-secure or replace worn parts so it holds tight; test hot/cold flow and shutoff. Take clear BEFORE & AFTER photos. Pause and report if behind-wall valve damage is found\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-handyman-repair-dbeaf48.webp",
