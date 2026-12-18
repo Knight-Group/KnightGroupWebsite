@@ -6464,5 +6464,30 @@
     "photoBefore": 2,
     "photoProcess": 0,
     "photoAfter": 1
+  },
+  "before-after-bathtub-drain-stopper-replacement-416c27a.webp": {
+    "group": "bathtub-drain-stopper-replacement-416c27a-before-after",
+    "groupTitle": "[ ] Bathtub drain stopper replacement \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a [ ] bathtub drain stopper replacement job completed by Knight Group in St. Petersburg.",
+    "category": "plumbing",
+    "serviceLink": "/Services/plumbing-services",
+    "step": 1,
+    "title": "[ ] Bathtub drain stopper replacement before and after",
+    "description": "Before-and-after comparison from a [ ] bathtub drain stopper replacement job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "bathtub-drain-stopper-replacement-416c27a",
+    "source": "dispatch",
+    "cluster": "sink_drain",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "[ Callback] Re-secure / reinstall detached shower cold handle & test operation: Tighten set screw for tub stopper and reinstall Inspect the bathtub drain flange and crossbar threads, clean the sealing surface, and install a new matching lift-and-turn tub stopper assembly. Fill the tub to test the seal and confirm it holds water and drains cleanly without leaks or backup. Replacing a stripped or seized drain\u2026",
+    "photoBefore": 3,
+    "photoProcess": 0,
+    "photoAfter": 3
   }
 }
