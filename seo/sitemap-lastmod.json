@@ -225,7 +225,7 @@
  },
  "https://www.knightgroup.com/gallery/28-inch-bathroom-door-898e50b-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "8c789e3ca49a126b091887ae207f93db9818c3bae946635be1aa3711ee442899"
+  "sha256": "6baa36dd1aa0624cee71e5e1d7d62fd7b06d28c6c892251f83978f67899d94c5"
  },
  "https://www.knightgroup.com/gallery/3rd-floor-hallway-drywall-puncture-repai-56f051b-before-after": {
   "lastmod": "2026-12-19",
@@ -257,7 +257,7 @@
  },
  "https://www.knightgroup.com/gallery/add-to-side-door-c3977f2-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "37f35eb44f4de5e4a5a1931af3675cbf874dd26c48ef1e6c11870e7125a84cad"
+  "sha256": "0e20b35f9225057b2784f3849d18e46992da6acb2914ded53c6f3737d9e3503b"
  },
  "https://www.knightgroup.com/gallery/angled-entryway-laminate-installation-3c4887c-before-after": {
   "lastmod": "2026-12-19",
@@ -373,11 +373,11 @@
  },
  "https://www.knightgroup.com/gallery/change-locks-93a60c5-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "1c3a1c22fa6db4d629453359e1e28740024c2d868b1bf9d4e9a1d5e6e6e64c27"
+  "sha256": "96f1ca574034e577fb5bdbdee5c131ea998fb4c1384f21a16e4ed7e0e15b3995"
  },
  "https://www.knightgroup.com/gallery/change-locks-98d8bca-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "fae1ccd8f29542b2652379e69bcb0e9fd064f2f2cc2b780523c8e6df7a03c110"
+  "sha256": "b4f309e5319b96459c031e985ab5ec1606bb684941d8e336a9439a4354890cae"
  },
  "https://www.knightgroup.com/gallery/chimney-flashing-3ee49a5-before-after": {
   "lastmod": "2026-12-19",
@@ -405,7 +405,7 @@
  },
  "https://www.knightgroup.com/gallery/clean-side-door-52bd33a-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "fd5418b7593c4b32aa56f01a79af6d8903e090001b5231ea90ece63ec2e0721f"
+  "sha256": "64cbadeb84b50bb6b4c11267e5d82127df0d54e603596c914fb8f8b4f501617c"
  },
  "https://www.knightgroup.com/gallery/clean-touch-up-cabinets-e256da2-before-after": {
   "lastmod": "2026-12-19",
@@ -469,11 +469,15 @@
  },
  "https://www.knightgroup.com/gallery/door-lock-repair-9d81b62-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "6612ad43c3354a004a4bb33a2ce77a2e391454ab6ba2e19c198a426eaa2b8b9a"
+  "sha256": "7e10b619856bc8d636c6ec5c1a42baf40debf2c5d74ccb85e26b137adc09f36c"
  },
  "https://www.knightgroup.com/gallery/door-lock-repair-before-after": {
   "lastmod": "2026-12-19",
   "sha256": "2fa203328b2fc1ac1df41cce1ae2b43e1c407339718795723f12d99ad88e28b1"
+ },
+ "https://www.knightgroup.com/gallery/door-repair-fe555a7-before-after": {
+  "lastmod": "2026-12-19",
+  "sha256": "c94de6f93f814112b758c1034a84517e7fc88fa89700911bf185c7e4ce9d5000"
  },
  "https://www.knightgroup.com/gallery/door-wedge-before-after": {
   "lastmod": "2026-12-19",
@@ -513,7 +517,7 @@
  },
  "https://www.knightgroup.com/gallery/entrance-lock-rekey-a497f1c-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "c86ade7b8cdafefa42f58f7ca6920acd64dea2f37b7cd35746efee6c4242d425"
+  "sha256": "5ca07b887bbae4931748cdd211af9d122663cca89553130efe87560dc6ff8a2e"
  },
  "https://www.knightgroup.com/gallery/entrusion-ff4cabe-before-after": {
   "lastmod": "2026-12-19",
@@ -1069,7 +1073,7 @@
  },
  "https://www.knightgroup.com/gallery/replace-batteries-for-back-door-a39e712-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "5f54ac6ee40d713d5469aeeda948972ff1c5eb496174dabedabafdb44a6c9086"
+  "sha256": "bad76925260e7467927accc26e7a1bf9a8420c40d1588d3334359d69327486ea"
  },
  "https://www.knightgroup.com/gallery/replace-broken-dishwasher-2ce6915-before-after": {
   "lastmod": "2026-12-19",
@@ -1225,7 +1229,7 @@
  },
  "https://www.knightgroup.com/gallery/sticky-door-missed-from-previous-ticket-9950f3e-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "acb521b7a7ef1a3eb7ffc9624fee4149e54acf6964fb93f3c111b36b3773b9ba"
+  "sha256": "7a874c7ea87273072b0e88a3ca7b09d8cf5b51d3f232b602be69f0795a1b81d4"
  },
  "https://www.knightgroup.com/gallery/stove-handle-af86c23-before-after": {
   "lastmod": "2026-12-19",

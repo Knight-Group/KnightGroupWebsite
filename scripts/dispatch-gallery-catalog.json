@@ -6639,5 +6639,30 @@
     "photoBefore": 3,
     "photoProcess": 0,
     "photoAfter": 1
+  },
+  "before-after-door-repair-fe555a7.webp": {
+    "group": "door-repair-fe555a7-before-after",
+    "groupTitle": "Door repair \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a door repair job completed by Knight Group in St. Petersburg.",
+    "category": "doors-windows",
+    "serviceLink": "/Services/doors-windows",
+    "step": 1,
+    "title": "Door repair before and after",
+    "description": "Before-and-after comparison from a door repair job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "door-repair-fe555a7",
+    "source": "dispatch",
+    "cluster": "door_lock",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Hardwired ceiling smoke detector replacement (foyer): Installed new fire alarm; 3rd-floor hallway drywall puncture repair: Patched 2 holes, matched texture, painted to match. (Paint was available on site); Living room sheer curtain hook re-attachment: Reattached the blinds; Garage door opener remotes (2) \u2014 itemize exact cost for chargeback: These were at Home Depot when they are on sale much cheaper at Amazon, it\u2026",
+    "photoBefore": 1,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }

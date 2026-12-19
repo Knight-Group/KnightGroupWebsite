@@ -1782,6 +1782,38 @@
       "photoAfter": 2
     },
     {
+      "id": "door-repair-fe555a7-before-after",
+      "title": "Door repair \u2014 before & after",
+      "description": "Before-and-after proof from a door repair job completed by Knight Group in St. Petersburg.",
+      "category": "doors-windows",
+      "serviceLink": "/Services/doors-windows",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-door-repair-fe555a7.webp",
+          "filename": "before-after-door-repair-fe555a7.webp",
+          "step": 1,
+          "title": "Door repair before and after",
+          "seoAlt": "Door repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a door repair job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "door_lock",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Hardwired ceiling smoke detector replacement (foyer): Installed new fire alarm; 3rd-floor hallway drywall puncture repair: Patched 2 holes, matched texture, painted to match. (Paint was available on site); Living room sheer curtain hook re-attachment: Reattached the blinds; Garage door opener remotes (2) \u2014 itemize exact cost for chargeback: These were at Home Depot when they are on sale much cheaper at Amazon, it\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "door-wedge-before-after",
       "title": "Door wedge install \u2014 before & after",
       "description": "Floor gap corrected with a secure door wedge so the door stays put.",
@@ -10873,6 +10905,32 @@
       "beforeAfter": true,
       "groupTitle": "Door lock repair \u2014 before & after",
       "groupDescription": "Misaligned lock hardware adjusted and resecured so the door latches smoothly again."
+    },
+    {
+      "src": "GalleryImages/before-after-door-repair-fe555a7.webp",
+      "filename": "before-after-door-repair-fe555a7.webp",
+      "group": "door-repair-fe555a7-before-after",
+      "step": 1,
+      "title": "Door repair before and after",
+      "seoAlt": "Door repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a door repair job completed in a St. Petersburg home.",
+      "category": "doors-windows",
+      "serviceLink": "/Services/doors-windows",
+      "beforeAfter": true,
+      "groupTitle": "Door repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a door repair job completed by Knight Group in St. Petersburg.",
+      "cluster": "door_lock",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Hardwired ceiling smoke detector replacement (foyer): Installed new fire alarm; 3rd-floor hallway drywall puncture repair: Patched 2 holes, matched texture, painted to match. (Paint was available on site); Living room sheer curtain hook re-attachment: Reattached the blinds; Garage door opener remotes (2) \u2014 itemize exact cost for chargeback: These were at Home Depot when they are on sale much cheaper at Amazon, it\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-door-wedge.webp",
