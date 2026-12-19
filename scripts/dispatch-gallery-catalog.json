@@ -6614,5 +6614,30 @@
     "photoBefore": 3,
     "photoProcess": 0,
     "photoAfter": 2
+  },
+  "before-after-living-curtain-hook-re-attachment-3ebc43d.webp": {
+    "group": "living-curtain-hook-re-attachment-3ebc43d-before-after",
+    "groupTitle": "Living curtain hook re-attachment \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a living curtain hook re-attachment job completed by Knight Group in St. Petersburg.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Living curtain hook re-attachment before and after",
+    "description": "Before-and-after comparison from a living curtain hook re-attachment job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "living-curtain-hook-re-attachment-3ebc43d",
+    "source": "dispatch",
+    "cluster": "hardware",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Hardwired ceiling smoke detector replacement (foyer): Installed new fire alarm; 3rd-floor hallway drywall puncture repair: Patched 2 holes, matched texture, painted to match. (Paint was available on site); Living room sheer curtain hook re-attachment: Reattached the blinds; Garage door opener remotes (2) \u2014 itemize exact cost for chargeback: These were at Home Depot when they are on sale much cheaper at Amazon, it\u2026",
+    "photoBefore": 3,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
