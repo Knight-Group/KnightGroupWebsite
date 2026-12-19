@@ -159,6 +159,38 @@
       "photoAfter": 1
     },
     {
+      "id": "3rd-floor-hallway-drywall-puncture-repai-56f051b-before-after",
+      "title": "3rd-floor hallway drywall puncture repair \u2014 before & after",
+      "description": "Before-and-after proof from a 3rd-floor hallway drywall puncture repair job completed by Knight Group in St. Petersburg.",
+      "category": "painting",
+      "serviceLink": "/Services/drywall-repair",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-3rd-floor-hallway-drywall-puncture-repai-56f051b.webp",
+          "filename": "before-after-3rd-floor-hallway-drywall-puncture-repai-56f051b.webp",
+          "step": 1,
+          "title": "3rd-floor hallway drywall puncture repair before and after",
+          "seoAlt": "3rd-floor hallway drywall puncture repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a 3rd-floor hallway drywall puncture repair job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "drywall",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Hardwired ceiling smoke detector replacement (foyer): Installed new fire alarm; 3rd-floor hallway drywall puncture repair: Patched 2 holes, matched texture, painted to match. (Paint was available on site); Living room sheer curtain hook re-attachment: Reattached the blinds; Garage door opener remotes (2) \u2014 itemize exact cost for chargeback: These were at Home Depot when they are on sale much cheaper at Amazon, it\u2026",
+      "photoBefore": 3,
+      "photoProcess": 0,
+      "photoAfter": 2
+    },
+    {
       "id": "6-inch-k-style-gutter-and-downspout-and-38e5357-before-after",
       "title": "6-inch K-style gutter and downspout and gutter removal \u2014 before & after",
       "description": "Before-and-after proof from a 6-inch k-style gutter and downspout and gutter removal job completed by Knight Group in Safety Harbor.",
@@ -9328,6 +9360,32 @@
       "photoBefore": 1,
       "photoProcess": 0,
       "photoAfter": 1
+    },
+    {
+      "src": "GalleryImages/before-after-3rd-floor-hallway-drywall-puncture-repai-56f051b.webp",
+      "filename": "before-after-3rd-floor-hallway-drywall-puncture-repai-56f051b.webp",
+      "group": "3rd-floor-hallway-drywall-puncture-repai-56f051b-before-after",
+      "step": 1,
+      "title": "3rd-floor hallway drywall puncture repair before and after",
+      "seoAlt": "3rd-floor hallway drywall puncture repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a 3rd-floor hallway drywall puncture repair job completed in a St. Petersburg home.",
+      "category": "painting",
+      "serviceLink": "/Services/drywall-repair",
+      "beforeAfter": true,
+      "groupTitle": "3rd-floor hallway drywall puncture repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a 3rd-floor hallway drywall puncture repair job completed by Knight Group in St. Petersburg.",
+      "cluster": "drywall",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Hardwired ceiling smoke detector replacement (foyer): Installed new fire alarm; 3rd-floor hallway drywall puncture repair: Patched 2 holes, matched texture, painted to match. (Paint was available on site); Living room sheer curtain hook re-attachment: Reattached the blinds; Garage door opener remotes (2) \u2014 itemize exact cost for chargeback: These were at Home Depot when they are on sale much cheaper at Amazon, it\u2026",
+      "photoBefore": 3,
+      "photoProcess": 0,
+      "photoAfter": 2
     },
     {
       "src": "GalleryImages/before-after-6-inch-k-style-gutter-and-downspout-and-38e5357.webp",

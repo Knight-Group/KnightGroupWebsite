@@ -209,7 +209,7 @@
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2026-12-19",
-  "sha256": "d78e2bf703603e100127882a8d60fe34e093e09bbafd31c635cacbe3317a702c"
+  "sha256": "c486870c664dc20ee918f0065eb0b72de6e0f72e81bdd8e61ba4474fba54aaa5"
  },
  "https://www.knightgroup.com/gallery/2-panes-of-glass-8446432-before-after": {
   "lastmod": "2026-12-19",
@@ -226,6 +226,10 @@
  "https://www.knightgroup.com/gallery/28-inch-bathroom-door-898e50b-before-after": {
   "lastmod": "2026-12-19",
   "sha256": "8c789e3ca49a126b091887ae207f93db9818c3bae946635be1aa3711ee442899"
+ },
+ "https://www.knightgroup.com/gallery/3rd-floor-hallway-drywall-puncture-repai-56f051b-before-after": {
+  "lastmod": "2026-12-19",
+  "sha256": "f42033d73bb1ec378a015c4088e7724d0bddcee396918e507e7c69df24474e24"
  },
  "https://www.knightgroup.com/gallery/6-inch-k-style-gutter-and-downspout-and-38e5357-before-after": {
   "lastmod": "2026-12-19",
@@ -261,7 +265,7 @@
  },
  "https://www.knightgroup.com/gallery/attic-drywall-return-visit-54b0dce-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "9ac269776c944093412818439050cca7fa5f304a49153dc87b2c1b1b4295324f"
+  "sha256": "1b25aa05303bbe1ca0a177f2a55f2257da9885af0f54e38a8c481b84fcabac38"
  },
  "https://www.knightgroup.com/gallery/back-bedroom-awning-window-hardware-repa-9ebf9e9-before-after": {
   "lastmod": "2026-12-19",
@@ -325,7 +329,7 @@
  },
  "https://www.knightgroup.com/gallery/bubbled-wall-surface-and-texture-repair-2d93e5a-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "eec769ba8c294476f1ee39356c7bc99a2065891fec9e71ca2e1c9f0c28b3f802"
+  "sha256": "696ed80612362a587c173a4d74404cc01634c97189082195bd6b8f9d773e81fc"
  },
  "https://www.knightgroup.com/gallery/cabinet-repair-339b0d9-before-after": {
   "lastmod": "2026-12-19",
@@ -345,7 +349,7 @@
  },
  "https://www.knightgroup.com/gallery/ceiling-drywall-patch-2f1127e-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "7eb4a33bcd1277dc20f67646ec7ec9659bc1c5aeef07eb4ae60d58bd70cd5da7"
+  "sha256": "27201ba4b2dbc656f469756ee97c0803d347eb054e2db52e64e458683a29432b"
  },
  "https://www.knightgroup.com/gallery/ceiling-fan-and-light-repair-c977b5e-before-after": {
   "lastmod": "2026-12-19",
@@ -477,27 +481,27 @@
  },
  "https://www.knightgroup.com/gallery/drywall-42644ae-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "94d227b23683f8c75f7194a41f93ca2ca3b9c7537b4a9f9efd3d290d13581fb0"
+  "sha256": "52264594d2922115731519fd7e1f158002a22ba75fb0c37eb9903f6bf5cd56ad"
  },
  "https://www.knightgroup.com/gallery/drywall-patch-beneath-mini-split-fe90f67-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "6f4792f4e35ac39392c6932d8f3a190036534090e9a3e7999c9ea1a28b05cad3"
+  "sha256": "9dc03c8e7e996110b528b8d68f090ae57f08d8f3081d1cf1f79f03b76f4fd4e9"
  },
  "https://www.knightgroup.com/gallery/drywall-patch-beneath-window-3f5cd07-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "f38dd403e4f9819c504c3dc7b2e2dc481d74bb9debfd930065348c297226c07b"
+  "sha256": "dca8e572ca85ba6b81305cc756f8702dd3785aeae6696a54b3f1377e972a4eff"
  },
  "https://www.knightgroup.com/gallery/drywall-repair-6798260-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "f4862613701298a9c9f15daac6fc89c01dfae3357c8bf67f82b66af4481d1c60"
+  "sha256": "7d62c34d1e7801ec3177cd6f350989dffc9338ce98a7515535a916b1cc2b85c0"
  },
  "https://www.knightgroup.com/gallery/drywall-repair-at-the-pass-through-5d56191-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "d5ef537040a92f976aa608aed2650de44dacd76d8a9a2e2cd2dc29be38ca3eb4"
+  "sha256": "84b15b52c2e1b5fb362c5bb3f3e61b353cb7900766426806c41124411ba119e8"
  },
  "https://www.knightgroup.com/gallery/drywall-repair-paint-ef28bb4-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "2224a758b198aa95d1bcaa017c9bb105d683e9d823b326811c949e46aa07006b"
+  "sha256": "b6116bc0caaa5602f2e6fec0069eb021c12f478cb06bcfcdc4104bb46d5ce0e8"
  },
  "https://www.knightgroup.com/gallery/electric-stove-fault-diagnosis-0c172f8-before-after": {
   "lastmod": "2026-12-19",
@@ -581,7 +585,7 @@
  },
  "https://www.knightgroup.com/gallery/finish-two-drywall-cutouts-6f3dbf5-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "709babdf6ecfe6734a648327c432ff548b1f16189b353bcbc05c90124d013680"
+  "sha256": "106d9d92f0ddbdaa542194108a590f412769951a92f8a3ef2cab7d9ad1967195"
  },
  "https://www.knightgroup.com/gallery/fire-extinguisher-mount-before-after": {
   "lastmod": "2026-12-19",
@@ -669,7 +673,7 @@
  },
  "https://www.knightgroup.com/gallery/half-bath-ceiling-drywall-patch-and-fini-7c3e391-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "fe1ccd9af83b50c99a5a3d1f7c26d988c694c65611d9a64b5dabedaeb9fc3cd5"
+  "sha256": "0c395804123658a578c7e8dcfd72358d35057b7884fe88068f3e02d2423d5122"
  },
  "https://www.knightgroup.com/gallery/hallway-2-laminate-installation-bb50fbd-before-after": {
   "lastmod": "2026-12-19",
@@ -1137,11 +1141,11 @@
  },
  "https://www.knightgroup.com/gallery/sagging-textured-ceiling-repair-381b549-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "3e9ffdf3bc425899af7a6f889c6c4b1b1bfaf70463d74d80f6b44030ae44f188"
+  "sha256": "c21e0b9912ff7702a3fec77151c0f2d314e06d3f92ac7d987c8a24fc51e3e989"
  },
  "https://www.knightgroup.com/gallery/sand-texture-and-paint-patch-jobs-af68b88-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "c84aeaaba173ee93099220f2a1566e0dd3c281559ea479f886fc54b7393f2a11"
+  "sha256": "9521e2d5cc8600dbbd0e658694067db71c53b0b3f4a1c48860329807afffcc15"
  },
  "https://www.knightgroup.com/gallery/scrape-loose-and-peeling-wall-paint-a18d950-before-after": {
   "lastmod": "2026-12-19",
@@ -1301,7 +1305,7 @@
  },
  "https://www.knightgroup.com/gallery/wall-texture-and-finish-blending-c18895c-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "ea5ef4d198747ee51cf16cd88fca05e562573a8cb18c06410fc744527ca6a126"
+  "sha256": "1ab586d91f0f2dcb743ffc4ac436bc1f47e9eef44f177ae5dedfd6ee157170f8"
  },
  "https://www.knightgroup.com/gallery/washer-leak-and-drain-cycle-diagnosis-a476f97-before-after": {
   "lastmod": "2026-12-19",
