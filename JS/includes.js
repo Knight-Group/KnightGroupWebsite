@@ -907,19 +907,28 @@ ${data.message}
                 e.stopImmediatePropagation();
                 return;
             }
-            const details = formDetails(form);
-            details.destination = form.getAttribute('action') || '';
-            try {
-                window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({
-                    submitted_at: new Date().toISOString(),
-                    source_path: window.location.pathname || '/'
-                }, details)));
-            } catch (error) {
-                // Ignore storage failures; analytics events still fire.
-            }
-            pushLeadEvent('form_submit', details);
         }, true);
     }
+
+    // Emit form_submit (and downstream generate_lead) in document bubble phase
+    // strictly after kg-form-guard.js and all form-level checks have allowed the submit,
+    // so blocked honeypot/Turnstile/bot-spam/minWait retries never inflate GA4 form_submit.
+    document.addEventListener('submit', function (e) {
+        const form = e.target;
+        if (!form || !form.getAttribute || form.getAttribute(TRACKED_ATTR) !== '1') return;
+        if (e.defaultPrevented || form.dataset.kgSubmitBlocked === '1') return;
+        const details = formDetails(form);
+        details.destination = form.getAttribute('action') || '';
+        try {
+            window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({
+                submitted_at: new Date().toISOString(),
+                source_path: window.location.pathname || '/'
+            }, details)));
+        } catch (error) {
+            // Ignore storage failures; analytics events still fire.
+        }
+        pushLeadEvent('form_submit', details);
+    }, false);
 
     function ctaLocation(link) {
         return link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'body';
@@ -1008,5 +1017,5 @@ ${data.message}
     document.addEventListener('kg-includes-ready', window.kgInitLeadTracking);
 })();
 
-/* KG spam guard (2026-10-22): honeypot (_gotcha/address_2), 3s minimum fill time, injection-pattern block on name/message fields, and 3 submits per 10 min per browser (localStorage). Runs in document capture phase before other submit handlers. */
-(function(){var t0=Date.now(),MIN=3000,KEY='kg_form_submits',MAX=3,WIN=600000;var BAD=[/\(\s*['"]\s*['"]/,/<\s*script/i,/'\s+or\s+/i,/union\s+(all\s+)?select/i];function stop(e){e.preventDefault();e.stopImmediatePropagation();}function note(f,msg){var n=f.querySelector('.kg-guard-note');if(!n){n=document.createElement('p');n.className='kg-guard-note';n.setAttribute('role','alert');n.style.cssText='color:#b00020;margin:.5em 0 0;font-size:.95em';f.appendChild(n);}n.textContent=msg;}function hits(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]'),now=Date.now();return a.filter(function(t){return typeof t==='number'&&now-t<WIN;});}catch(x){return [];}}function bad(f){var els=f.querySelectorAll('input[type="text"],input:not([type]),textarea');for(var i=0;i<els.length;i++){var el=els[i],nm=(el.name||'').toLowerCase();if(nm.charAt(0)==='_'||nm==='address_2')continue;if(el.tagName!=='TEXTAREA'&&!/name|message|detail|description|note|comment|project/.test(nm))continue;var v=el.value||'';for(var j=0;j<BAD.length;j++){if(BAD[j].test(v))return true;}}return false;}document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.getAttribute||(f.getAttribute('action')||'').indexOf('formspree.io')===-1)return;var hp=f.querySelector('[name="_gotcha"]'),hp2=f.querySelector('[name="address_2"]');if((hp&&hp.value)||(hp2&&hp2.value)){stop(e);return;}if(bad(f)){stop(e);note(f,'Please remove special code-like characters from your name or message and try again.');return;}var wait=MIN-(Date.now()-t0);if(wait>0&&f.dataset.kgTimed!=='1'){stop(e);f.dataset.kgTimed='1';setTimeout(function(){if(f.requestSubmit){f.requestSubmit();}else{f.submit();}},wait);return;}var h=hits();if(h.length>=MAX){stop(e);note(f,'You have sent several requests in a few minutes. Please wait a bit, or call us at (813) 649-3341.');return;}h.push(Date.now());try{localStorage.setItem(KEY,JSON.stringify(h));}catch(x){}},true);})();
+/* KG spam guard (2026-10-22; hardened 2026-12-18 against bot URL/SEO spam burning Formspree quota): honeypot (_gotcha/address_2), 3s minimum fill time, injection & bot-spam pattern block on name/message fields, and 3 submits per 10 min per browser (localStorage). Runs in document capture phase before other submit handlers. */
+(function(){var t0=Date.now(),MIN=3000,KEY='kg_form_submits',MAX=3,WIN=600000;var BAD=[/\(\s*['"]\s*['"]/,/<\s*script/i,/'\s+or\s+/i,/union\s+(all\s+)?select/i];var SPAM_URL=/https?:\/\/|(?:^|\s)(?:t\.me|wa\.me|bit\.ly|tinyurl\.com)\//i;var SPAM_PITCH=/\b(?:seo\s+services?|backlinks?|guest\s+post|link\s+building|domain\s+authority|crypto|bitcoin|forex|telegram|whatsapp\s+(?:me|us|group)|marketing\s+agency|rank\s+#?1\s+on\s+google)\b/i;function stop(e){e.preventDefault();e.stopImmediatePropagation();}function note(f,msg){var n=f.querySelector('.kg-guard-note');if(!n){n=document.createElement('p');n.className='kg-guard-note';n.setAttribute('role','alert');n.style.cssText='color:#b00020;margin:.5em 0 0;font-size:.95em';f.appendChild(n);}n.textContent=msg;}function hits(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]'),now=Date.now();return a.filter(function(t){return typeof t==='number'&&now-t<WIN;});}catch(x){return [];}}function bad(f){var els=f.querySelectorAll('input[type="text"],input:not([type]),textarea');for(var i=0;i<els.length;i++){var el=els[i],nm=(el.name||'').toLowerCase();if(nm.charAt(0)==='_'||nm==='address_2')continue;if(el.tagName!=='TEXTAREA'&&!/name|message|detail|description|note|comment|project/.test(nm))continue;var v=el.value||'';for(var j=0;j<BAD.length;j++){if(BAD[j].test(v))return 'code';}if(SPAM_URL.test(v)||SPAM_PITCH.test(v))return 'spam';}return '';}document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.getAttribute||(f.getAttribute('action')||'').indexOf('formspree.io')===-1)return;var hp=f.querySelector('[name="_gotcha"]'),hp2=f.querySelector('[name="address_2"]');if((hp&&hp.value)||(hp2&&hp2.value)){stop(e);return;}var badKind=bad(f);if(badKind==='code'){stop(e);note(f,'Please remove special code-like characters from your name or message and try again.');return;}if(badKind==='spam'){stop(e);note(f,'Links and promotional pitches are blocked. For a real project, call or text photos to (813) 649-3341.');return;}var wait=MIN-(Date.now()-t0);if(wait>0&&f.dataset.kgTimed!=='1'){stop(e);f.dataset.kgTimed='1';setTimeout(function(){if(f.requestSubmit){f.requestSubmit();}else{f.submit();}},wait);return;}var h=hits();if(h.length>=MAX){stop(e);note(f,'You have sent several requests in a few minutes. Please wait a bit, or call us at (813) 649-3341.');return;}h.push(Date.now());try{localStorage.setItem(KEY,JSON.stringify(h));}catch(x){}},true);})();

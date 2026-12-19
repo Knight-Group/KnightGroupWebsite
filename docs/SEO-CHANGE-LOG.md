@@ -10,6 +10,11 @@ Live HTML ships from `E:\Handyman Ticket Manager\state\deploy\KnightGroupWebsite
 
 ---
 
+## 2026-12-19 (LIVE DEPLOY — approved `"good push"` by Nick 09:06 ET): Visual Polish, Dark Theme Contrast, Floating Intent-Strip Seam Restoration, Top-Nav Update & JS/Form-Guard Wave (Neon / `[KG] Website - Knight Group`)
+
+- **Scope:** Merged 6 recent `origin/main` gallery publishes (`0f051ee6..cbf40246`) cleanly alongside Dec 19 visual/contrast/nav/JS updates: `CSS/kg-redesign.css` + rebuilt `CSS/kg-redesign.min.css` (`55/55` valid `:not(` selectors, `0` `:not (` drops), `header.html` (`Home Watch` removed from top nav while preserving `/home-watch-pinellas` & footer/Services links; duplicate GTM script removed), `JS/includes.*` + `JS/kg-form-guard.js` anti-spam guard, `Images/KGHero_*.webp`, `pricing.html` unified dark theme, `index.html` floating `.kg-intent-strip` restored to live `height: 0` + `1px` rose-gold hairline + `top: calc(-1 * clamp(96px, 8vw, 118px))` + `+26–34px` clearance above `PREVIOUS JOBS` while keeping high-contrast white `h2` / `#fff5f5` pills / `#e2e8f0` copy, and minified JS/CSS cache-busters across tracked HTML pages.
+- **Verification:** `validate-static-site.py` PASS across all HTML files, plus live Playwright Visual Triage Gate across `2560×1200`, `1440×900`, `1024×768`, and `390×844` on `/` and `/pricing`.
+
 ## 2026-12-05 (LIVE DEPLOY — approved `"push"` by Nick 18:10 ET): `/contact` Mobile CRO `100/100` + `/` & `/services` Hero LCP Wave 2 (Neon / `[KG] Website - Knight Group`)
 
 - **Scope (4 files pushed to `origin/main` above `e2c7f26c`):** `contact.html`, `index.html`, `services.html`, `docs/SEO-CHANGE-LOG.md` (backups saved locally as `*.bak-20261205b-neon`). **Recrawl Gate strictly honored:** `0` diffs on `<title>`, `<meta description>`, `<h1>`, `<link rel="canonical">`, or parsed JSON-LD `@graph`.

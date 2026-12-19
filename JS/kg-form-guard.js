@@ -14,9 +14,39 @@
 
   window.kgTurnstileSuccess = markVerified;
 
+  var loadedAt = Date.now();
+  var SPAM_URL_RE = /https?:\/\/|(?:^|\s)(?:t\.me|wa\.me|bit\.ly|tinyurl\.com)\//i;
+  var SPAM_PITCH_RE = /\b(?:seo\s+services?|backlinks?|guest\s+post|link\s+building|domain\s+authority|crypto|bitcoin|forex|telegram|whatsapp\s+(?:me|us|group)|marketing\s+agency|rank\s+#?1\s+on\s+google)\b/i;
+
   function honeypotTripped(form) {
     var hp = form.querySelector('[name="address_2"]');
-    return !!(hp && hp.value);
+    var hp2 = form.querySelector('[name="_gotcha"]');
+    return !!((hp && hp.value) || (hp2 && hp2.value));
+  }
+
+  function hasBotSpamContent(form) {
+    var fields = form.querySelectorAll('input[type="text"],input:not([type]),textarea');
+    for (var i = 0; i < fields.length; i++) {
+      var el = fields[i];
+      var nm = (el.name || '').toLowerCase();
+      if (!nm || nm.charAt(0) === '_' || nm === 'address_2') continue;
+      if (el.tagName !== 'TEXTAREA' && !/name|message|detail|description|note|comment|project|scope/.test(nm)) continue;
+      var val = el.value || '';
+      if (SPAM_URL_RE.test(val) || SPAM_PITCH_RE.test(val)) return true;
+    }
+    return false;
+  }
+
+  function showGuardNote(form, message) {
+    var el = form.querySelector('.kg-guard-note');
+    if (!el) {
+      el = document.createElement('p');
+      el.className = 'kg-guard-note';
+      el.setAttribute('role', 'alert');
+      el.style.cssText = 'color:#b00020;margin:.5em 0 0;font-size:.95em';
+      form.appendChild(el);
+    }
+    el.textContent = message;
   }
 
   function turnstileReady(form) {
@@ -116,13 +146,32 @@
 
     form.addEventListener('submit', function (e) {
       if (typeof window.kgPrepareEstimatePhotos === 'function' && !window.kgPrepareEstimatePhotos(form)) {
+        form.dataset.kgSubmitBlocked = '1';
         e.preventDefault();
         return;
       }
       if (honeypotTripped(form) || !turnstileReady(form)) {
+        form.dataset.kgSubmitBlocked = '1';
         e.preventDefault();
         return;
       }
+      if (hasBotSpamContent(form)) {
+        form.dataset.kgSubmitBlocked = '1';
+        e.preventDefault();
+        showGuardNote(form, 'Links and promotional pitches are blocked. For a real project, call or text photos to (813) 649-3341.');
+        return;
+      }
+      var minWait = 2500 - (Date.now() - loadedAt);
+      if (minWait > 0 && form.dataset.kgTimed !== '1') {
+        form.dataset.kgSubmitBlocked = '1';
+        e.preventDefault();
+        form.dataset.kgTimed = '1';
+        setTimeout(function () {
+          if (form.requestSubmit) { form.requestSubmit(); } else { form.submit(); }
+        }, minWait);
+        return;
+      }
+      form.dataset.kgSubmitBlocked = '0';
       if (!submitBtn) return;
       submitBtn.disabled = true;
       submitBtn.setAttribute('aria-disabled', 'true');
@@ -170,12 +219,30 @@
     }
   }
 
+  function ensureTurnstileScript(cb) {
+    if (!siteKey) return;
+    if (window.turnstile) {
+      cb();
+      return;
+    }
+    var existing = document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]');
+    if (existing) {
+      existing.addEventListener('load', cb, { once: true });
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.onload = cb;
+    document.head.appendChild(s);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     captureAttribution();
+    init();
     if (siteKey && !window.turnstile) {
-      window.addEventListener('load', init, { once: true });
-    } else {
-      init();
+      ensureTurnstileScript(renderTurnstile);
     }
   });
 })();

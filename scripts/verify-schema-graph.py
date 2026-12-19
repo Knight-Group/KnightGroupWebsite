@@ -69,7 +69,7 @@ def load_types(path: Path) -> tuple[set[str], list[str]]:
             elif node_type:
                 types.add(node_type)
             type_list = node_type if isinstance(node_type, list) else [node_type]
-            if any(t in {"ContactPage", "AboutPage"} for t in type_list):
+            if any(t in {"ContactPage", "AboutPage", "CollectionPage"} for t in type_list):
                 types.add("WebPage")
             action = node.get("potentialAction")
             if isinstance(action, dict) and action.get("@type"):

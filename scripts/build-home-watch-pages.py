@@ -394,10 +394,10 @@ def page(
     <meta name="twitter:url" content="{page_id}">
 <link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">
-    <script src="/JS/kg-redesign.js?v=20260912-lead" defer></script>
-    <script src="/JS/kg-analytics.js?v=20260912-lead" defer></script>
+    <script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>
+    <script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>
     <script src="/JS/kg-site-config.js" defer></script>
-    <script src="/JS/kg-form-guard.js" defer></script>
+    <script src="/JS/kg-form-guard.js?v=20261219-tier0" defer></script>
     <link rel="preload" as="image" href="/Images/knight-hero-cutout-680w.webp" fetchpriority="high" imagesrcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w, /Images/knight-hero-cutout-960w.webp 960w" imagesizes="(max-width: 760px) 72vw, 340px">
 {css}</head>
 <body class="kg-page kg-service">
@@ -496,7 +496,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         </div>
     </main>
     <div id="footer-include"></div>
-    <script src="/JS/includes.min.js?v=20260912-lead" defer></script>
+    <script src="/JS/includes.min.js?v=20261219-tier0" defer></script>
 </body>
 </html>
 """

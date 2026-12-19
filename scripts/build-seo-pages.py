@@ -57,8 +57,9 @@ from trust_content import build_trust_prose, trust_faqs, trust_related_links  # 
 
 ROOT = SCRIPT_DIR.parent
 SEO = ROOT / "seo"
-VERSION = "20260701-seo-audit-fix"
-INCLUDES_VERSION = "20260826-photo-gate"
+VERSION = "20261205-tier0"
+INCLUDES_VERSION = "20261219-tier0"
+ANALYTICS_VERSION = "20261205-tier0"
 BASE = "https://www.knightgroup.com"
 
 GALLERY_PICKS = [
@@ -397,10 +398,11 @@ def page_shell(
 {graph_json}
     </script>
     <link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
-    <link rel="stylesheet" href="/CSS/kg-redesign.css?v={VERSION}">
-    <script src="/JS/kg-redesign.js?v={VERSION}" defer></script>
+    <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={VERSION}">
+    <script src="/JS/kg-redesign.min.js?v={VERSION}" defer></script>
+    <script src="/JS/kg-analytics.min.js?v={ANALYTICS_VERSION}" defer></script>
     <script src="/JS/kg-site-config.js" defer></script>
-    <script src="/JS/kg-form-guard.js" defer></script>
+    <script src="/JS/kg-form-guard.js?v={INCLUDES_VERSION}" defer></script>
 </head>
 <body class="kg-page kg-service">
     <div id="header-include"></div>
