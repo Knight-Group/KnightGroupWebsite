@@ -6664,5 +6664,30 @@
     "photoBefore": 1,
     "photoProcess": 0,
     "photoAfter": 1
+  },
+  "before-after-change-ac-filter-3rd-floor-laundry-room-b134184.webp": {
+    "group": "change-ac-filter-3rd-floor-laundry-room-b134184-before-after",
+    "groupTitle": "Change AC filter \u2014 3rd-floor laundry room (filter on site) \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a change ac filter \u2014 3rd-floor laundry room (filter on site) job completed by Knight Group in St. Petersburg.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Change AC filter \u2014 3rd-floor laundry room (filter on site) before and after",
+    "description": "Before-and-after comparison from a change ac filter \u2014 3rd-floor laundry room (filter on site) job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "change-ac-filter-3rd-floor-laundry-room-b134184",
+    "source": "dispatch",
+    "cluster": "filter_hvac",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Hardwired ceiling smoke detector replacement (foyer): Installed new fire alarm; 3rd-floor hallway drywall puncture repair: Patched 2 holes, matched texture, painted to match. (Paint was available on site); Living room sheer curtain hook re-attachment: Reattached the blinds; Garage door opener remotes (2) \u2014 itemize exact cost for chargeback: These were at Home Depot when they are on sale much cheaper at Amazon, it\u2026",
+    "photoBefore": 1,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }

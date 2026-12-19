@@ -245,11 +245,11 @@
  },
  "https://www.knightgroup.com/gallery/ac-filter-and-airflow-service-3b3c0e8-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "b8a509adb225c5e3b343af33c1bbb3b00b2316eb4e767ca9a4d3f6b0dc87ee03"
+  "sha256": "602bcdc41677502bd204ea4c32074f701294ee8d27e858ffe4408da8c2546d75"
  },
  "https://www.knightgroup.com/gallery/ac-filter-replacement-and-cleaning-e220546-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "c03463b9cef9392ae3fcb64c81e1ee26c8fad43686b24ab90cf306a90677131d"
+  "sha256": "7c6322fd93484f2b5adbc12ce130f96f86a3834e20d9abd42fe26ed493ff0238"
  },
  "https://www.knightgroup.com/gallery/ac-vent-filter-change-before-after": {
   "lastmod": "2026-12-19",
@@ -367,6 +367,10 @@
   "lastmod": "2026-12-19",
   "sha256": "e2e5c3cfdf4657cc45988c16ce221da29ea6115901dc3bfc8fd3404eb45c5551"
  },
+ "https://www.knightgroup.com/gallery/change-ac-filter-3rd-floor-laundry-room-b134184-before-after": {
+  "lastmod": "2026-12-19",
+  "sha256": "8279c667a217f673a0d1225fe440c906b528686162360441acaa69ead44796ce"
+ },
  "https://www.knightgroup.com/gallery/change-front-key-entries-588ccb1-before-after": {
   "lastmod": "2026-12-19",
   "sha256": "79348e21a953b60f9bdae3de4f60a2b41389eb73775521dede60e646d858e5e6"
@@ -389,11 +393,11 @@
  },
  "https://www.knightgroup.com/gallery/clean-both-ac-filters-46965b4-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "cb50832c6030949bc23a8905845b1520a0aae0c969fb6124099a5c25eaa1760a"
+  "sha256": "7dacadeffd1a071109674a153e1ade3706d32ea24c7adb5678babd6d929a28eb"
  },
  "https://www.knightgroup.com/gallery/clean-ceiling-fan-walls-and-ac-vent-03c193c-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "a835753d1d9191bd2fecf250f04e8957d7ecc775c376ed13116649626086cbe5"
+  "sha256": "0e4c2ed56bc2f57422395f9b5010d60882178a5aa70951d8785135b5ee03e303"
  },
  "https://www.knightgroup.com/gallery/clean-exterior-front-of-house-70a4580-before-after": {
   "lastmod": "2026-12-19",
@@ -733,7 +737,7 @@
  },
  "https://www.knightgroup.com/gallery/hvac-drain-flush-and-filters-4f8205d-before-after": {
   "lastmod": "2026-12-19",
-  "sha256": "ca4eaa69e10d897f57f2842f7b3a1738fdd04707fc1900e873e4aed0d765d6c4"
+  "sha256": "b217022c97dd2166749f43740393269ec6e783c138d60ebcb227121150020750"
  },
  "https://www.knightgroup.com/gallery/inspect-water-leaks-08cb97a-before-after": {
   "lastmod": "2026-12-19",
