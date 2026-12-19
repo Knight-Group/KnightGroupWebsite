@@ -6564,5 +6564,30 @@
     "photoBefore": 2,
     "photoProcess": 0,
     "photoAfter": 2
+  },
+  "before-after-hardwired-ceiling-smoke-detector-replace-7904cb7.webp": {
+    "group": "hardwired-ceiling-smoke-detector-replace-7904cb7-before-after",
+    "groupTitle": "Hardwired ceiling smoke detector replacement (foyer) \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a hardwired ceiling smoke detector replacement (foyer) job completed by Knight Group in St. Petersburg.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Hardwired ceiling smoke detector replacement (foyer) before and after",
+    "description": "Before-and-after comparison from a hardwired ceiling smoke detector replacement (foyer) job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "hardwired-ceiling-smoke-detector-replace-7904cb7",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Hardwired ceiling smoke detector replacement (foyer): Installed new fire alarm; 3rd-floor hallway drywall puncture repair: Patched 2 holes, matched texture, painted to match. (Paint was available on site); Living room sheer curtain hook re-attachment: Reattached the blinds; Garage door opener remotes (2) \u2014 itemize exact cost for chargeback: These were at Home Depot when they are on sale much cheaper at Amazon, it\u2026",
+    "photoBefore": 2,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }

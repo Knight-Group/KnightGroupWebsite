@@ -1,6 +1,6 @@
 {
   "generated": true,
-  "version": "20260701-seo-audit-fix",
+  "version": "20261205-tier0",
   "pages": [
     {
       "pageType": "niche-service",
@@ -1372,6 +1372,13 @@
       "slug": "handyman-repair-e8e763c-before-after",
       "path": "gallery/handyman-repair-e8e763c-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/handyman-repair-e8e763c-before-after",
+      "priority": "0.64"
+    },
+    {
+      "pageType": "gallery-project",
+      "slug": "hardwired-ceiling-smoke-detector-replace-7904cb7-before-after",
+      "path": "gallery/hardwired-ceiling-smoke-detector-replace-7904cb7-before-after.html",
+      "canonical": "https://www.knightgroup.com/gallery/hardwired-ceiling-smoke-detector-replace-7904cb7-before-after",
       "priority": "0.64"
     },
     {
