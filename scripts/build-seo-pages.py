@@ -58,7 +58,7 @@ from trust_content import build_trust_prose, trust_faqs, trust_related_links  # 
 ROOT = SCRIPT_DIR.parent
 SEO = ROOT / "seo"
 VERSION = "20261205-tier0"
-INCLUDES_VERSION = "20261219-tier0"
+INCLUDES_VERSION = "20261221-turnstile"
 ANALYTICS_VERSION = "20261205-tier0"
 BASE = "https://www.knightgroup.com"
 
@@ -401,7 +401,7 @@ def page_shell(
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={VERSION}">
     <script src="/JS/kg-redesign.min.js?v={VERSION}" defer></script>
     <script src="/JS/kg-analytics.min.js?v={ANALYTICS_VERSION}" defer></script>
-    <script src="/JS/kg-site-config.js" defer></script>
+    <script src="/JS/kg-site-config.js?v={INCLUDES_VERSION}" defer></script>
     <script src="/JS/kg-form-guard.js?v={INCLUDES_VERSION}" defer></script>
 </head>
 <body class="kg-page kg-service">

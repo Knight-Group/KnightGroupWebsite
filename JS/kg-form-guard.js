@@ -2,7 +2,24 @@
   var cfg = window.KG_FORMS || {};
   var siteKey = (cfg.turnstileSiteKey || '').trim();
 
-  function markVerified() {
+  var CUSTOM_HONEYPOTS = ['address_2', 'company_website'];
+
+  function setFormSubmitState(form, enabled) {
+    if (!form) return;
+    form.querySelectorAll('[type="submit"]').forEach(function (btn) {
+      btn.disabled = !enabled;
+      if (enabled) btn.removeAttribute('aria-disabled');
+      else btn.setAttribute('aria-disabled', 'true');
+    });
+  }
+
+  function markVerified(form) {
+    if (form && form.querySelector) {
+      var w = form.querySelector('.kg-turnstile');
+      if (w) w.dataset.kgVerified = '1';
+      setFormSubmitState(form, true);
+      return;
+    }
     document.querySelectorAll('.kg-turnstile').forEach(function (el) {
       el.dataset.kgVerified = '1';
     });
@@ -12,16 +29,62 @@
     });
   }
 
-  window.kgTurnstileSuccess = markVerified;
+  window.kgTurnstileSuccess = function () { markVerified(); };
 
   var loadedAt = Date.now();
   var SPAM_URL_RE = /https?:\/\/|(?:^|\s)(?:t\.me|wa\.me|bit\.ly|tinyurl\.com)\//i;
   var SPAM_PITCH_RE = /\b(?:seo\s+services?|backlinks?|guest\s+post|link\s+building|domain\s+authority|crypto|bitcoin|forex|telegram|whatsapp\s+(?:me|us|group)|marketing\s+agency|rank\s+#?1\s+on\s+google)\b/i;
 
+  function mirrorToGotcha(form, val) {
+    var clean = String(val || '').trim();
+    if (!form || !clean) return;
+    var gotcha = form.querySelector('[name="_gotcha"]');
+    if (!gotcha) {
+      gotcha = document.createElement('input');
+      gotcha.type = 'text';
+      gotcha.name = '_gotcha';
+      gotcha.className = 'kg-hp';
+      gotcha.tabIndex = -1;
+      gotcha.setAttribute('autocomplete', 'new-password');
+      gotcha.setAttribute('aria-hidden', 'true');
+      gotcha.setAttribute('data-lpignore', 'true');
+      gotcha.setAttribute('data-1p-ignore', 'true');
+      gotcha.style.cssText = 'display:none !important';
+      form.appendChild(gotcha);
+    }
+    if (!gotcha.value) gotcha.value = clean;
+  }
+
+  function hardenHoneypots(form) {
+    if (!form) return;
+    form.querySelectorAll('[name="address_2"], [name="company_website"], [name="_gotcha"]').forEach(function (el) {
+      el.setAttribute('autocomplete', 'new-password');
+      el.setAttribute('data-lpignore', 'true');
+      el.setAttribute('data-1p-ignore', 'true');
+      var nm = (el.name || '').toLowerCase();
+      if (CUSTOM_HONEYPOTS.indexOf(nm) !== -1 && el.dataset.kgHpBound !== '1') {
+        el.dataset.kgHpBound = '1';
+        var sync = function () {
+          if (el.value && el.value.trim()) mirrorToGotcha(form, el.value);
+        };
+        el.addEventListener('input', sync);
+        el.addEventListener('change', sync);
+      }
+    });
+  }
+
   function honeypotTripped(form) {
-    var hp = form.querySelector('[name="address_2"]');
-    var hp2 = form.querySelector('[name="_gotcha"]');
-    return !!((hp && hp.value) || (hp2 && hp2.value));
+    var tripped = false;
+    for (var i = 0; i < CUSTOM_HONEYPOTS.length; i++) {
+      var custom = form.querySelector('[name="' + CUSTOM_HONEYPOTS[i] + '"]');
+      if (custom && custom.value && custom.value.trim()) {
+        mirrorToGotcha(form, custom.value);
+        tripped = true;
+      }
+    }
+    var gotcha = form.querySelector('[name="_gotcha"]');
+    if (gotcha && gotcha.value && gotcha.value.trim()) tripped = true;
+    return tripped;
   }
 
   function hasBotSpamContent(form) {
@@ -29,7 +92,7 @@
     for (var i = 0; i < fields.length; i++) {
       var el = fields[i];
       var nm = (el.name || '').toLowerCase();
-      if (!nm || nm.charAt(0) === '_' || nm === 'address_2') continue;
+      if (!nm || nm.charAt(0) === '_' || CUSTOM_HONEYPOTS.indexOf(nm) !== -1) continue;
       if (el.tagName !== 'TEXTAREA' && !/name|message|detail|description|note|comment|project|scope/.test(nm)) continue;
       var val = el.value || '';
       if (SPAM_URL_RE.test(val) || SPAM_PITCH_RE.test(val)) return true;
@@ -47,6 +110,21 @@
       form.appendChild(el);
     }
     el.textContent = message;
+  }
+
+  function clearGuardNote(form) {
+    if (!form) return;
+    var el = form.querySelector('.kg-guard-note');
+    if (el) el.textContent = '';
+  }
+
+  function ensureTimestampField(form) {
+    if (!form || form.querySelector('[name="_kg_ts"]')) return;
+    var inp = document.createElement('input');
+    inp.type = 'hidden';
+    inp.name = '_kg_ts';
+    inp.value = String(loadedAt);
+    form.appendChild(inp);
   }
 
   function turnstileReady(form) {
@@ -141,6 +219,8 @@
   }
 
   function bindForm(form) {
+    hardenHoneypots(form);
+    ensureTimestampField(form);
     attachAttribution(form, captureAttribution());
     var submitBtn = form.querySelector('[type="submit"]');
 
@@ -184,17 +264,83 @@
     });
   }
 
+  function inferTurnstileAction(form, widget) {
+    var explicit = widget && widget.getAttribute('data-action');
+    if (explicit) return explicit;
+    var path = ((window.location && window.location.pathname) || '').toLowerCase();
+    if (path.indexOf('/contact') !== -1) return 'kg_contact';
+    if (path.indexOf('/booking') !== -1) return 'kg_booking';
+    if (path.indexOf('/join') !== -1) return 'kg_join';
+    return 'kg_lead_form';
+  }
+
+  function ensureTurnstileContainer(form) {
+    var existing = form.querySelector('.kg-turnstile');
+    if (existing) {
+      existing.hidden = false;
+      existing.style.minHeight = '0';
+      return existing;
+    }
+    var div = document.createElement('div');
+    div.className = 'kg-turnstile';
+    div.setAttribute('data-theme', 'light');
+    div.setAttribute('data-size', 'flexible');
+    div.setAttribute('aria-label', 'Security check');
+    div.style.minHeight = '0';
+    var submitBtn = form.querySelector('[type="submit"]');
+    if (submitBtn && submitBtn.parentNode) {
+      submitBtn.parentNode.insertBefore(div, submitBtn);
+    } else {
+      form.appendChild(div);
+    }
+    return div;
+  }
+
   function renderTurnstile() {
     if (!siteKey || !window.turnstile) return;
     document.querySelectorAll('.kg-turnstile').forEach(function (el) {
       if (el.dataset.kgRendered === '1') return;
       el.dataset.kgRendered = '1';
-      window.turnstile.render(el, {
+      el.style.minHeight = '0';
+      var form = el.closest ? el.closest('form') : null;
+      var action = inferTurnstileAction(form, el);
+      var widgetId = window.turnstile.render(el, {
         sitekey: siteKey,
+        action: action,
         theme: el.getAttribute('data-theme') || 'light',
         size: el.getAttribute('data-size') || 'flexible',
-        callback: 'kgTurnstileSuccess'
+        callback: function () {
+          el.dataset.kgVerified = '1';
+          if (form) {
+            clearGuardNote(form);
+            setFormSubmitState(form, true);
+          }
+        },
+        'expired-callback': function () {
+          el.dataset.kgVerified = '0';
+          if (form) setFormSubmitState(form, false);
+          if (window.turnstile && typeof window.turnstile.reset === 'function') {
+            try { window.turnstile.reset(widgetId); } catch (e) {}
+          }
+        },
+        'error-callback': function () {
+          el.dataset.kgVerified = '0';
+          if (form) setFormSubmitState(form, false);
+          if (el.dataset.kgRetried !== '1' && window.turnstile && typeof window.turnstile.reset === 'function') {
+            el.dataset.kgRetried = '1';
+            setTimeout(function () {
+              try { window.turnstile.reset(widgetId); } catch (e) {}
+            }, 1200);
+            return;
+          }
+          if (form) {
+            showGuardNote(form, 'Security check could not load. Please refresh the page, or call or text (813) 649-3341.');
+          }
+        }
       });
+      if (widgetId !== undefined && widgetId !== null) {
+        el.dataset.kgWidgetId = String(widgetId);
+      }
     });
   }
 
@@ -202,11 +348,8 @@
     document.querySelectorAll('form[data-kg-guard]').forEach(function (form) {
       bindForm(form);
       if (siteKey) {
-        var btn = form.querySelector('[type="submit"]');
-        if (btn) {
-          btn.disabled = true;
-          btn.setAttribute('aria-disabled', 'true');
-        }
+        ensureTurnstileContainer(form);
+        setFormSubmitState(form, false);
       }
     });
 
@@ -235,6 +378,11 @@
     s.async = true;
     s.defer = true;
     s.onload = cb;
+    s.onerror = function () {
+      document.querySelectorAll('form[data-kg-guard]').forEach(function (form) {
+        showGuardNote(form, 'Security check could not load. Please refresh the page, or call or text (813) 649-3341.');
+      });
+    };
     document.head.appendChild(s);
   }
 

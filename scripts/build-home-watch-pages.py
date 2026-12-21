@@ -200,7 +200,7 @@ def related_grid(cards: list[tuple[str, str, str | None]]) -> str:
 
 SMS_HREF = "sms:+18136493341?body=Photos%20for%20a%20written%20estimate"
 
-QUAL_FORM = """                                <form class="kg-contact-form" action="https://formspree.io/f/xzzvnpne" method="POST" data-kg-guard>
+QUAL_FORM = """                                <form class="kg-contact-form" action="https://kg-contact-turnstile.knightlogics.workers.dev" method="POST" data-kg-guard>
                                     <div class="kg-field">
                                         <label for="hw-name">Your name</label>
                                         <input type="text" id="hw-name" name="name" autocomplete="name" placeholder="First and last name" required>
@@ -237,8 +237,8 @@ QUAL_FORM = """                                <form class="kg-contact-form" act
                                     <input type="hidden" name="service_page" value="home-watch-pinellas">
                                     <input type="hidden" name="_next" value="https://www.knightgroup.com/thank-you">
                                     <label class="visually-hidden" for="hw-hp">Leave this field blank</label>
-                                    <input class="kg-hp" id="hw-hp" type="text" name="address_2" autocomplete="off" tabindex="-1">
-                                    <input type="text" name="_gotcha" class="kg-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
+                                    <input class="kg-hp" id="hw-hp" type="text" name="address_2" autocomplete="new-password" tabindex="-1" data-lpignore="true" data-1p-ignore="true">
+                                    <input type="text" name="_gotcha" class="kg-hp" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="display:none !important" data-lpignore="true" data-1p-ignore="true">
                                     <button type="submit" class="kg-contact-form__submit" data-kg-sending="Sending">Request Home Watch consultation</button>
                                 </form>"""
 
@@ -396,8 +396,8 @@ def page(
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">
     <script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>
     <script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>
-    <script src="/JS/kg-site-config.js" defer></script>
-    <script src="/JS/kg-form-guard.js?v=20261219-tier0" defer></script>
+    <script src="/JS/kg-site-config.js?v=20261221-turnstile" defer></script>
+    <script src="/JS/kg-form-guard.js?v=20261221-turnstile" defer></script>
     <link rel="preload" as="image" href="/Images/knight-hero-cutout-680w.webp" fetchpriority="high" imagesrcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w, /Images/knight-hero-cutout-960w.webp 960w" imagesizes="(max-width: 760px) 72vw, 340px">
 {css}</head>
 <body class="kg-page kg-service">
@@ -496,13 +496,13 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         </div>
     </main>
     <div id="footer-include"></div>
-    <script src="/JS/includes.min.js?v=20261219-tier0" defer></script>
+    <script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>
 </body>
 </html>
 """
 
 
-SIMPLE_FORM = """                                <form class="kg-contact-form" action="https://formspree.io/f/xzzvnpne" method="POST" data-kg-guard>
+SIMPLE_FORM = """                                <form class="kg-contact-form" action="https://kg-contact-turnstile.knightlogics.workers.dev" method="POST" data-kg-guard>
                                     <div class="kg-field">
                                         <label for="{fid}-name">Your name</label>
                                         <input type="text" id="{fid}-name" name="name" autocomplete="name" placeholder="First and last name" required>
@@ -520,8 +520,8 @@ SIMPLE_FORM = """                                <form class="kg-contact-form" a
                                     <input type="hidden" name="service_page" value="{slug}">
                                     <input type="hidden" name="_next" value="https://www.knightgroup.com/thank-you">
                                     <label class="visually-hidden" for="{fid}-hp">Leave this field blank</label>
-                                    <input class="kg-hp" id="{fid}-hp" type="text" name="address_2" autocomplete="off" tabindex="-1">
-                                    <input type="text" name="_gotcha" class="kg-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
+                                    <input class="kg-hp" id="{fid}-hp" type="text" name="address_2" autocomplete="new-password" tabindex="-1" data-lpignore="true" data-1p-ignore="true">
+                                    <input type="text" name="_gotcha" class="kg-hp" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="display:none !important" data-lpignore="true" data-1p-ignore="true">
                                     <button type="submit" class="kg-contact-form__submit" data-kg-sending="Sending">Request consultation</button>
                                 </form>"""
 

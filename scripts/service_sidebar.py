@@ -135,7 +135,7 @@ def render_service_sidebar(
                             <div class="kg-pricing-sidebar-form">
                                 <h3 class="kg-sidebar-title" id="{token}-sidebar-heading">{form_title}</h3>
                                 <p>{html.escape(sidebar_lead)}</p>
-{packet_html}                                <form class="kg-contact-form"{form_id_attr} action="https://formspree.io/f/xzzvnpne" method="POST" data-kg-guard>
+{packet_html}                                <form class="kg-contact-form"{form_id_attr} action="https://kg-contact-turnstile.knightlogics.workers.dev" method="POST" data-kg-guard>
                                     <div class="kg-field">
                                         <label for="{token}-sidebar-name">Your name</label>
                                         <input type="text" id="{token}-sidebar-name" name="name" autocomplete="name" placeholder="{html.escape(name_placeholder)}" required>
@@ -153,8 +153,8 @@ def render_service_sidebar(
                                     <input type="hidden" name="service_page" value="{html.escape(slug)}">
                                     <input type="hidden" name="_next" value="https://www.knightgroup.com/thank-you">
                                     <label class="visually-hidden" for="{token}-sidebar-hp">Leave this field blank</label>
-                                    <input class="kg-hp" id="{token}-sidebar-hp" type="text" name="address_2" autocomplete="off" tabindex="-1">
-                                    <input type="text" name="_gotcha" class="kg-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
+                                    <input class="kg-hp" id="{token}-sidebar-hp" type="text" name="address_2" autocomplete="new-password" tabindex="-1" data-lpignore="true" data-1p-ignore="true">
+                                    <input type="text" name="_gotcha" class="kg-hp" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="display:none !important" data-lpignore="true" data-1p-ignore="true">
                                     <button type="submit" class="kg-contact-form__submit" data-kg-sending="Sending">{html.escape(submit_label)}</button>
                                 </form>
                             </div>

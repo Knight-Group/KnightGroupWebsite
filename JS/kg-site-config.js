@@ -1,10 +1,10 @@
 /**
  * Public site config for Knight Group forms.
- * Turnstile: create keys at https://dash.cloudflare.com → Turnstile,
- * then paste the site key below and the secret key in Formspree form settings.
+ * Turnstile widget (invisible mode, www.knightgroup.com & knightgroup.com).
+ * Public sitekey only — TURNSTILE_SECRET_KEY is bound exclusively as a Worker secret on kg-contact-turnstile.
  */
 window.KG_FORMS = {
-  turnstileSiteKey: ''
+  turnstileSiteKey: '0x4AAAAAAG606h1-HwmO_S96'
 };
 
 /** Site-wide phone CTA — matches header `header-btn-primary kg-header-call` markup */

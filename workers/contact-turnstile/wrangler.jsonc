@@ -1,0 +1,89 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kg-contact-turnstile",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Observability: BOTH logs and traces explicitly enabled
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+
+  // Native edge rate limiting (Free plan eligible; eventually consistent per PoP).
+  // Verify namespace_id integers are unique across the Cloudflare account before deploying.
+  "ratelimits": [
+    {
+      "name": "FORM_RATE_LIMIT",
+      "namespace_id": "2001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
+    {
+      "name": "FORM_BURST_LIMIT",
+      "namespace_id": "2002",
+      "simple": {
+        "limit": 2,
+        "period": 10
+      }
+    }
+  ],
+
+  // Non-secret configuration ONLY.
+  // Populate environment-specific endpoints/addresses before deploying (zero PII/secrets committed).
+  // Store secrets exclusively via `wrangler secret put`:
+  //   wrangler secret put TURNSTILE_SECRET_KEY
+  //   wrangler secret put RESEND_API_KEY       (MAIL_MODE = "resend")
+  //   wrangler secret put WEBHOOK_AUTH_TOKEN   (optional, MAIL_MODE = "webhook")
+  //   wrangler secret put WEBHOOK_HMAC_SECRET  (optional, MAIL_MODE = "webhook")
+  //   wrangler secret put FORM_TOKEN_SECRET    (optional, HMAC-signed GET /ts render tokens)
+  "vars": {
+    // Selectable relay mode: "webhook" | "resend" | "cloudflare" | "formspree_proxy"
+    "MAIL_MODE": "formspree_proxy",
+
+    // Exact frontend origins permitted for CORS / Origin validation
+    "ALLOWED_ORIGINS": "https://www.knightgroup.com,https://knightgroup.com",
+
+    // Exact hostnames returned by Turnstile Siteverify (NEVER include localhost/127.0.0.1 in prod)
+    "TURNSTILE_HOSTNAMES": "www.knightgroup.com,knightgroup.com",
+
+    // Stable action values allowed on Turnstile widgets (1-32 chars, [A-Za-z0-9_-])
+    "TURNSTILE_ACTIONS": "kg_lead_form,kg_contact,kg_booking,kg_join",
+
+    // Public redirect targets (must match ALLOWED_ORIGINS)
+    "THANK_YOU_URL": "https://www.knightgroup.com/thank-you",
+    "CONTACT_URL": "https://www.knightgroup.com/contact",
+
+    // Relay configuration (set via vars/dashboard or secret put before deploy)
+    "SENDER_NAME": "Knight Group Website",
+    "SENDER_EMAIL": "",
+    "RECIPIENT_EMAIL": "",
+    "FORMSPREE_ENDPOINT": "https://formspree.io/f/xzzvnpne",
+    "WEBHOOK_URL": "",
+    "SUPPORT_PHONE": "(813) 649-3341"
+  }
+
+  // OPTION A (Phase 2 native email) — uncomment ONLY after destination verification
+  // AND outbound sending subdomain onboarding (NEVER overwrite root Microsoft 365 MX!):
+  // "send_email": [
+  //   {
+  //     "name": "EMAIL",
+  //     "destination_address": "<SET_VERIFIED_DESTINATION_EMAIL>"
+  //   }
+  // ]
+
+  // Optional custom domain route (requires Nick approval + DNS on Cloudflare):
+  // "routes": [
+  //   { "pattern": "forms.knightgroup.com", "custom_domain": true }
+  // ]
+}
