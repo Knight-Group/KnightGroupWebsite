@@ -8249,6 +8249,36 @@
       "photoAfter": 1
     },
     {
+      "id": "water-damaged-drywall-repair-at-shower-d-4603e4f-before-after",
+      "title": "Water-damaged drywall repair at shower door \u2014 before & after",
+      "description": "Before-and-after proof from a water-damaged drywall repair at shower door job completed by Knight Group in Pinellas County.",
+      "category": "doors-windows",
+      "serviceLink": "/Services/doors-windows",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-water-damaged-drywall-repair-at-shower-d-4603e4f.webp",
+          "filename": "before-after-water-damaged-drywall-repair-at-shower-d-4603e4f.webp",
+          "step": 1,
+          "title": "Water-damaged drywall repair at shower door before and after",
+          "seoAlt": "Water-damaged drywall repair at shower door before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a water-damaged drywall repair at shower door job completed in a Pinellas County home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "door_lock",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Water-damaged drywall repair at shower door: Took off sweep of shower door and order a replacement. New silicone at door seals and sealed t groove sweep. New caulk on exterior. Light texture to match then used supplied paint Scrape loose bubbling paint and moisture-damaged drywall paper on both sides of the shower curb above the baseboard, assuming localized repairs under 1 sq ft on each side. Seal with\u2026",
+      "photoBefore": 3,
+      "photoProcess": 3,
+      "photoAfter": 2
+    },
+    {
       "id": "weather-seal-four-exterior-22fe867-before-after",
       "title": "Weather-seal four exterior \u2014 before & after",
       "description": "Before-and-after proof from a weather-seal four exterior job completed by Knight Group in Pinellas Park.",
@@ -16366,6 +16396,30 @@
       "photoBefore": 5,
       "photoProcess": 1,
       "photoAfter": 1
+    },
+    {
+      "src": "GalleryImages/before-after-water-damaged-drywall-repair-at-shower-d-4603e4f.webp",
+      "filename": "before-after-water-damaged-drywall-repair-at-shower-d-4603e4f.webp",
+      "group": "water-damaged-drywall-repair-at-shower-d-4603e4f-before-after",
+      "step": 1,
+      "title": "Water-damaged drywall repair at shower door before and after",
+      "seoAlt": "Water-damaged drywall repair at shower door before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a water-damaged drywall repair at shower door job completed in a Pinellas County home.",
+      "category": "doors-windows",
+      "serviceLink": "/Services/doors-windows",
+      "beforeAfter": true,
+      "groupTitle": "Water-damaged drywall repair at shower door \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a water-damaged drywall repair at shower door job completed by Knight Group in Pinellas County.",
+      "cluster": "door_lock",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Water-damaged drywall repair at shower door: Took off sweep of shower door and order a replacement. New silicone at door seals and sealed t groove sweep. New caulk on exterior. Light texture to match then used supplied paint Scrape loose bubbling paint and moisture-damaged drywall paper on both sides of the shower curb above the baseboard, assuming localized repairs under 1 sq ft on each side. Seal with\u2026",
+      "photoBefore": 3,
+      "photoProcess": 3,
+      "photoAfter": 2
     },
     {
       "src": "GalleryImages/before-after-weather-seal-four-exterior-22fe867.webp",

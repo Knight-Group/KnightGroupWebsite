@@ -488,8 +488,8 @@
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">
     <script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>
     <script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>
-    <script src="/JS/kg-site-config.js" defer></script>
-    <script src="/JS/kg-form-guard.js?v=20261219-tier0" defer></script>
+    <script src="/JS/kg-site-config.js?v=20261221-turnstile" defer></script>
+    <script src="/JS/kg-form-guard.js?v=20261221-turnstile" defer></script>
 </head>
 <body class="kg-page kg-service">
     <div id="header-include"></div>
@@ -588,21 +588,21 @@
                             <img src="/Images/cities/st-petersburg.webp?v=20261205-tier0" alt="St. Petersburg handyman" width="400" height="300" loading="lazy" decoding="async">
                             <span class="kg-service-related-card__label">St. Petersburg handyman</span>
                         </a>
-                        <a class="kg-service-related-card" href="/gallery/add-to-side-door-c3977f2-before-after">
-                            <img src="/GalleryImages/before-after-add-to-side-door-c3977f2.webp?v=20261205-tier0" alt="Add to side door" width="400" height="300" loading="lazy" decoding="async">
-                            <span class="kg-service-related-card__label">Add to side door</span>
-                        </a>
                         <a class="kg-service-related-card" href="/gallery/door-lock-repair-9d81b62-before-after">
                             <img src="/GalleryImages/before-after-door-lock-repair-9d81b62.webp?v=20261205-tier0" alt="Door lock repair" width="400" height="300" loading="lazy" decoding="async">
                             <span class="kg-service-related-card__label">Door lock repair</span>
+                        </a>
+                        <a class="kg-service-related-card" href="/gallery/change-locks-98d8bca-before-after">
+                            <img src="/GalleryImages/after-change-locks-98d8bca.webp?v=20261205-tier0" alt="Change locks" width="400" height="300" loading="lazy" decoding="async">
+                            <span class="kg-service-related-card__label">Change locks</span>
                         </a>
                         <a class="kg-service-related-card" href="/pricing">
                             <img src="/GalleryImages/after-transition-strip-98fcc0e.webp?v=20261205-tier0" alt="Handyman pricing" width="400" height="300" loading="lazy" decoding="async">
                             <span class="kg-service-related-card__label">Handyman pricing</span>
                         </a>
-                        <a class="kg-service-related-card" href="/about">
-                            <img src="/Images/related/about-vince-face.webp?v=20261205-tier0" alt="About Knight Group" width="400" height="300" loading="lazy" decoding="async">
-                            <span class="kg-service-related-card__label">About Knight Group</span>
+                        <a class="kg-service-related-card" href="/booking">
+                            <img src="/Images/Knight-Hammer.webp?v=20261205-tier0" alt="Request a free written quote" width="400" height="300" loading="lazy" decoding="async">
+                            <span class="kg-service-related-card__label">Request a free written quote</span>
                         </a>
                     </div>
             </section>
@@ -621,7 +621,7 @@
                             <div class="kg-pricing-sidebar-form">
                                 <h3 class="kg-sidebar-title" id="replace-batteries-for-back-door-a39e712-before-after-sidebar-heading">Book replace batteries for back door — before &amp; after</h3>
                                 <p>Free written quotes from photos across Pinellas County.</p>
-                                <form class="kg-contact-form" action="https://formspree.io/f/xzzvnpne" method="POST" data-kg-guard>
+                                <form class="kg-contact-form" action="https://kg-contact-turnstile.knightlogics.workers.dev" method="POST" data-kg-guard>
                                     <div class="kg-field">
                                         <label for="replace-batteries-for-back-door-a39e712-before-after-sidebar-name">Your name</label>
                                         <input type="text" id="replace-batteries-for-back-door-a39e712-before-after-sidebar-name" name="name" autocomplete="name" placeholder="First and last name" required>
@@ -649,8 +649,8 @@
                                     <input type="hidden" name="service_page" value="replace-batteries-for-back-door-a39e712-before-after">
                                     <input type="hidden" name="_next" value="https://www.knightgroup.com/thank-you">
                                     <label class="visually-hidden" for="replace-batteries-for-back-door-a39e712-before-after-sidebar-hp">Leave this field blank</label>
-                                    <input class="kg-hp" id="replace-batteries-for-back-door-a39e712-before-after-sidebar-hp" type="text" name="address_2" autocomplete="off" tabindex="-1">
-                                    <input type="text" name="_gotcha" class="kg-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
+                                    <input class="kg-hp" id="replace-batteries-for-back-door-a39e712-before-after-sidebar-hp" type="text" name="address_2" autocomplete="new-password" tabindex="-1" data-lpignore="true" data-1p-ignore="true">
+                                    <input type="text" name="_gotcha" class="kg-hp" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="display:none !important" data-lpignore="true" data-1p-ignore="true">
                                     <button type="submit" class="kg-contact-form__submit" data-kg-sending="Sending">Get a written estimate</button>
                                 </form>
                             </div>
@@ -692,6 +692,6 @@
         </div>
     </main>
     <div id="footer-include"></div>
-    <script src="/JS/includes.min.js?v=20261219-tier0" defer></script>
+    <script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>
 </body>
 </html>

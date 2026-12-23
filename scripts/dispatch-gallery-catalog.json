@@ -6689,5 +6689,30 @@
     "photoBefore": 1,
     "photoProcess": 0,
     "photoAfter": 1
+  },
+  "before-after-water-damaged-drywall-repair-at-shower-d-4603e4f.webp": {
+    "group": "water-damaged-drywall-repair-at-shower-d-4603e4f-before-after",
+    "groupTitle": "Water-damaged drywall repair at shower door \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a water-damaged drywall repair at shower door job completed by Knight Group in Pinellas County.",
+    "category": "doors-windows",
+    "serviceLink": "/Services/doors-windows",
+    "step": 1,
+    "title": "Water-damaged drywall repair at shower door before and after",
+    "description": "Before-and-after comparison from a water-damaged drywall repair at shower door job completed in a Pinellas County home.",
+    "beforeAfter": true,
+    "scope_slug": "water-damaged-drywall-repair-at-shower-d-4603e4f",
+    "source": "dispatch",
+    "cluster": "door_lock",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "",
+    "citySlug": "",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Water-damaged drywall repair at shower door: Took off sweep of shower door and order a replacement. New silicone at door seals and sealed t groove sweep. New caulk on exterior. Light texture to match then used supplied paint Scrape loose bubbling paint and moisture-damaged drywall paper on both sides of the shower curb above the baseboard, assuming localized repairs under 1 sq ft on each side. Seal with\u2026",
+    "photoBefore": 3,
+    "photoProcess": 3,
+    "photoAfter": 2
   }
 }
