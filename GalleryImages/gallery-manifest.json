@@ -3311,6 +3311,36 @@
       "photoAfter": 1
     },
     {
+      "id": "handyman-repair-034bf41-before-after",
+      "title": "Handyman repair \u2014 before & after",
+      "description": "Before-and-after proof from a handyman repair job completed by Knight Group in Pinellas County.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-handyman-repair-034bf41.webp",
+          "filename": "before-after-handyman-repair-034bf41.webp",
+          "step": 1,
+          "title": "Handyman repair before and after",
+          "seoAlt": "Handyman repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a handyman repair job completed in a Pinellas County home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Re-mount dropped undermount kitchen sink & install mechanical support brackets: Sink on right side is falling due to lack of mounting hardware. Quartz countertops with no mounting hooks and no space to install. With lumber I built a support to resecure sink and prevent it from falling again. Either sink or countertop/ counter is bowing in the middle of sink at seam will make bid to pull everything and remove sink\u2026",
+      "photoBefore": 4,
+      "photoProcess": 3,
+      "photoAfter": 1
+    },
+    {
       "id": "handyman-repair-163b4a6-before-after",
       "title": "Handyman repair \u2014 before & after",
       "description": "Before-and-after proof from a handyman repair job completed by Knight Group in Clearwater.",
@@ -12302,6 +12332,30 @@
       "workNotes": "Office area flooring installation: Installed flooring in front of reception not yet completed; Front doorway hallway flooring finish: Finished all cuts had to run flooring into reception to continue on into hallway; Hallway door kick-out flooring finish: Complete the remaining hallway flooring through the doorway kick-outs and wall offsets, including the visible staggered infill and detailed jamb cuts. This\u2026",
       "photoBefore": 1,
       "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
+      "src": "GalleryImages/before-after-handyman-repair-034bf41.webp",
+      "filename": "before-after-handyman-repair-034bf41.webp",
+      "group": "handyman-repair-034bf41-before-after",
+      "step": 1,
+      "title": "Handyman repair before and after",
+      "seoAlt": "Handyman repair before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a handyman repair job completed in a Pinellas County home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Handyman repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a handyman repair job completed by Knight Group in Pinellas County.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Re-mount dropped undermount kitchen sink & install mechanical support brackets: Sink on right side is falling due to lack of mounting hardware. Quartz countertops with no mounting hooks and no space to install. With lumber I built a support to resecure sink and prevent it from falling again. Either sink or countertop/ counter is bowing in the middle of sink at seam will make bid to pull everything and remove sink\u2026",
+      "photoBefore": 4,
+      "photoProcess": 3,
       "photoAfter": 1
     },
     {

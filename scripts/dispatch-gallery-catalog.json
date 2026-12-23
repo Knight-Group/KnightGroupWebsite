@@ -6739,5 +6739,30 @@
     "photoBefore": 7,
     "photoProcess": 4,
     "photoAfter": 4
+  },
+  "before-after-handyman-repair-034bf41.webp": {
+    "group": "handyman-repair-034bf41-before-after",
+    "groupTitle": "Handyman repair \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a handyman repair job completed by Knight Group in Pinellas County.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Handyman repair before and after",
+    "description": "Before-and-after comparison from a handyman repair job completed in a Pinellas County home.",
+    "beforeAfter": true,
+    "scope_slug": "handyman-repair-034bf41",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "",
+    "citySlug": "",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Re-mount dropped undermount kitchen sink & install mechanical support brackets: Sink on right side is falling due to lack of mounting hardware. Quartz countertops with no mounting hooks and no space to install. With lumber I built a support to resecure sink and prevent it from falling again. Either sink or countertop/ counter is bowing in the middle of sink at seam will make bid to pull everything and remove sink\u2026",
+    "photoBefore": 4,
+    "photoProcess": 3,
+    "photoAfter": 1
   }
 }
