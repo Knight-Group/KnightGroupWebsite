@@ -3712,6 +3712,38 @@
       "photoAfter": 3
     },
     {
+      "id": "install-approximately-10-to-12-feet-of-c-82a0ebc-before-after",
+      "title": "Install approximately 10 to 12 feet of crown molding \u2014 before & after",
+      "description": "Before-and-after proof from a install approximately 10 to 12 feet of crown molding job completed by Knight Group in Safety Harbor.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-install-approximately-10-to-12-feet-of-c-82a0ebc.webp",
+          "filename": "before-after-install-approximately-10-to-12-feet-of-c-82a0ebc.webp",
+          "step": 1,
+          "title": "Install approximately 10 to 12 feet of crown molding before and after",
+          "seoAlt": "Install approximately 10 to 12 feet of crown molding before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+          "description": "Before-and-after comparison from a install approximately 10 to 12 feet of crown molding job completed in a Safety Harbor home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Install approximately 10 to 12 feet of crown molding: Installed crown molding (16\u2019) miter corners, nailed and caulked. Purchased additional 8\u2019 crown molding. Homeowner was sure about molding it wrapped around post completely like it is or butt-end it earlier. Uploaded a few example pictures to give him options on how it would look. Current option considered best option Install approximately 10 to 12 linear feet\u2026",
+      "photoBefore": 7,
+      "photoProcess": 4,
+      "photoAfter": 4
+    },
+    {
       "id": "room-refinish",
       "title": "Interior room refinish",
       "description": "Room refinishing shown from the first completed view through a later stage of the same project.",
@@ -12619,6 +12651,32 @@
       "photoBefore": 2,
       "photoProcess": 0,
       "photoAfter": 3
+    },
+    {
+      "src": "GalleryImages/before-after-install-approximately-10-to-12-feet-of-c-82a0ebc.webp",
+      "filename": "before-after-install-approximately-10-to-12-feet-of-c-82a0ebc.webp",
+      "group": "install-approximately-10-to-12-feet-of-c-82a0ebc-before-after",
+      "step": 1,
+      "title": "Install approximately 10 to 12 feet of crown molding before and after",
+      "seoAlt": "Install approximately 10 to 12 feet of crown molding before and after \u2014 handyman project photo in Pinellas County FL by Knight Group",
+      "description": "Before-and-after comparison from a install approximately 10 to 12 feet of crown molding job completed in a Safety Harbor home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Install approximately 10 to 12 feet of crown molding \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a install approximately 10 to 12 feet of crown molding job completed by Knight Group in Safety Harbor.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Install approximately 10 to 12 feet of crown molding: Installed crown molding (16\u2019) miter corners, nailed and caulked. Purchased additional 8\u2019 crown molding. Homeowner was sure about molding it wrapped around post completely like it is or butt-end it earlier. Uploaded a few example pictures to give him options on how it would look. Current option considered best option Install approximately 10 to 12 linear feet\u2026",
+      "photoBefore": 7,
+      "photoProcess": 4,
+      "photoAfter": 4
     },
     {
       "src": "GalleryImages/before-after-interior-walls-one-light-color-320d2ed.webp",
