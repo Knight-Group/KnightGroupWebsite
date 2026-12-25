@@ -14,6 +14,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".md", ".txt", ".xml", ".webmanifest"}
 IMAGE_SUFFIXES = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"}
+BYTECODE_SUFFIXES = {".pyc", ".pyo", ".pyd"}
 IMAGE_BUDGET = 3_000_000
 SKIP_CANONICAL = {"404.html", "thank-you.html"}
 NONPUBLIC_DIRS = {".github", "admin", "docs", "node_modules", "scripts"}
@@ -254,6 +255,26 @@ def tracked_files() -> list[Path]:
     ]
 
 
+def tracked_bytecode_errors(tracked: list[Path], root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    for path in tracked:
+        try:
+            rel = path.relative_to(root)
+        except ValueError:
+            rel = path
+        parts_lower = {part.lower() for part in rel.parts}
+        name_lower = rel.name.lower()
+        if (
+            "__pycache__" in parts_lower
+            or rel.suffix.lower() in BYTECODE_SUFFIXES
+            or name_lower.endswith("$py.class")
+        ):
+            errors.append(
+                f"{rel.as_posix()}: tracked Python bytecode artifact must not be committed"
+            )
+    return errors
+
+
 class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -330,6 +351,7 @@ def main() -> int:
     canonical_business = business_core(business_entity())
     errors: list[str] = []
     tracked = tracked_files()
+    errors.extend(tracked_bytecode_errors(tracked))
     domain = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
 
     sitemap = ROOT / "sitemap.xml"

@@ -9,6 +9,7 @@ mobile.report.json
 _*.py
 **/__pycache__/
 *.py[cod]
+*$py.class
 
 # Node
 node_modules/

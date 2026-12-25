@@ -18,6 +18,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Verify zero tracked Python bytecode
+        run: |
+          tracked_bytecode="$(git ls-files -- '*__pycache__*' '*.pyc' '*.pyo' '*.pyd' '*$py.class')"
+          if [ -n "$tracked_bytecode" ]; then
+            echo "ERROR: Tracked Python bytecode artifacts found:"
+            echo "$tracked_bytecode"
+            exit 1
+          fi
       - name: Verify sitemap generator idempotence
         run: |
           python -B scripts/build-sitemap.py
@@ -25,7 +33,14 @@ jobs:
           python -B scripts/build-sitemap.py
           cmp /tmp/sitemap-first.xml sitemap.xml
       - name: Parse site tooling
-        run: python -m compileall -q scripts
+        run: |
+          python -m compileall -q scripts
+          bytecode_status="$(git status --porcelain -- '*__pycache__*' '*.pyc' '*.pyo' '*.pyd' '*$py.class')"
+          if [ -n "$bytecode_status" ]; then
+            echo "ERROR: Python bytecode dirtied git status after compileall:"
+            echo "$bytecode_status"
+            exit 1
+          fi
       - name: Run gallery PII, uniqueness, and tooling tests
         run: |
           python -B scripts/test_gallery_longform.py

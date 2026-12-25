@@ -621,6 +621,61 @@ class PublishBeforeAfterGuardTests(unittest.TestCase):
             )
 
 
+class TrackedBytecodeHygieneTests(unittest.TestCase):
+    def test_tracked_bytecode_errors_flags_pycache_and_compiled_extensions(self) -> None:
+        mod = _load_script("validate-static-site.py", "test_validate_bytecode")
+        fake_root = Path("/repo")
+        sample_tracked = [
+            fake_root / "scripts" / "__pycache__" / "schema_graph.cpython-312.pyc",
+            fake_root / "scripts" / "helper.pyo",
+            fake_root / "scripts" / "ext.PYD",
+            fake_root / "scripts" / "legacy$py.class",
+            fake_root / "__pycache__" / "root_mod.pyc",
+            fake_root / "scripts" / "validate-static-site.py",
+            fake_root / "index.html",
+        ]
+        errors = mod.tracked_bytecode_errors(sample_tracked, root=fake_root)
+        self.assertEqual(len(errors), 5)
+        joined = "\n".join(errors)
+        self.assertIn("scripts/__pycache__/schema_graph.cpython-312.pyc", joined)
+        self.assertIn("scripts/helper.pyo", joined)
+        self.assertIn("scripts/ext.PYD", joined)
+        self.assertIn("scripts/legacy$py.class", joined)
+        self.assertIn("__pycache__/root_mod.pyc", joined)
+        self.assertNotIn("validate-static-site.py", joined)
+        self.assertNotIn("index.html", joined)
+
+    def test_repo_has_zero_tracked_python_bytecode(self) -> None:
+        mod = _load_script("validate-static-site.py", "test_validate_repo_bytecode")
+        self.assertEqual(mod.tracked_bytecode_errors(mod.tracked_files()), [])
+
+    def test_gitignore_ignores_scripts_pycache_artifacts(self) -> None:
+        candidates = [
+            "scripts/__pycache__/sample.cpython-312.pyc",
+            "scripts/sample.pyo",
+            "scripts/sample$py.class",
+        ]
+        result = subprocess.run(
+            ["git", "check-ignore", "--no-index", *candidates],
+            cwd=SCRIPT_DIR.parent,
+            capture_output=True,
+            text=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        ignored = {line.strip() for line in result.stdout.splitlines() if line.strip()}
+        for candidate in candidates:
+            self.assertIn(candidate, ignored)
+
+    def test_ci_workflow_enforces_zero_tracked_bytecode_and_clean_compileall(self) -> None:
+        workflow = (SCRIPT_DIR.parent / ".github" / "workflows" / "static-site.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("git ls-files -- '*__pycache__*' '*.pyc' '*.pyo' '*.pyd' '*$py.class'", workflow)
+        self.assertIn("python -m compileall -q scripts", workflow)
+        self.assertIn("git status --porcelain -- '*__pycache__*' '*.pyc' '*.pyo' '*.pyd' '*$py.class'", workflow)
+
+
 class WindowsSubprocessHygieneTests(unittest.TestCase):
     HARDENED_SCRIPTS = (
         "build-sitemap.py",
