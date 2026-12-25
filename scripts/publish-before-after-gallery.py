@@ -19,10 +19,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from smm_paths import resolve_publish_smm_paths  # noqa: E402
+
+ROOT = SCRIPT_DIR.parents[0]
 GALLERY_DIR = ROOT / "GalleryImages"
-SMM_ROOT = Path(r"E:\KnightLogics-Growth-System\Social\Social-Media-Manager")
-DRIVE_UPLOAD = SMM_ROOT / "scheduled_brand_posting" / "drive" / "upload_to_gallery.py"
+SMM_ROOT: Path | None = None
+DRIVE_UPLOAD: Path | None = None
 BUILD_MANIFEST = ROOT / "scripts" / "build-gallery-manifest.py"
 BUILD_CAROUSEL = ROOT / "scripts" / "build-homepage-job-carousel.py"
 BUILD_SEO = ROOT / "scripts" / "build-seo-pages.py"
@@ -30,7 +36,28 @@ SYNC_GALLERY_HUB = ROOT / "scripts" / "sync-gallery-hub.py"
 BUILD_SCHEMA = ROOT / "scripts" / "build-schema-graph.py"
 BUILD_SITEMAP = ROOT / "scripts" / "build-sitemap.py"
 OPTIMIZE_IMAGES = ROOT / "scripts" / "optimize-home-images.py"
-KG_MEDIA_LIB = SMM_ROOT / "scheduled_brand_posting" / "media_library" / "kg"
+KG_MEDIA_LIB: Path | None = None
+
+
+def resolve_runtime_smm_paths(
+    *,
+    cli_root: str | None,
+    need_drive: bool,
+    need_media_lib: bool,
+) -> tuple[Path | None, Path | None]:
+    """Return (drive_upload, kg_media_lib) from CLI, overrides, env vars, or auto-detection."""
+    try:
+        return resolve_publish_smm_paths(
+            cli_root=cli_root,
+            repo_root=ROOT,
+            need_drive=need_drive,
+            need_media_lib=need_media_lib,
+            smm_root_override=SMM_ROOT,
+            drive_upload_override=DRIVE_UPLOAD,
+            media_lib_override=KG_MEDIA_LIB,
+        )
+    except FileNotFoundError as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 def run(cmd: list[str], *, cwd: Path | None = None) -> None:
@@ -55,6 +82,16 @@ def main() -> int:
         help="Base name without extension, e.g. before-after-ac-vent-filter-change",
     )
     parser.add_argument("--skip-drive", action="store_true", help="Skip Google Drive upload")
+    parser.add_argument(
+        "--skip-media-lib",
+        action="store_true",
+        help="Skip copying social JPG into Social-Media-Manager media_library/kg",
+    )
+    parser.add_argument(
+        "--smm-root",
+        default="",
+        help="Path to Social-Media-Manager root (overrides KG_SMM_ROOT / SMM_ROOT / auto-detection)",
+    )
     parser.add_argument("--deploy", action="store_true", help="Git commit and push to origin/main")
     parser.add_argument(
         "--commit-message",
@@ -107,14 +144,23 @@ def main() -> int:
             alt = img.get("seoAlt") or img.get("title") or ""
             break
 
+    drive_upload, media_lib = resolve_runtime_smm_paths(
+        cli_root=args.smm_root or None,
+        need_drive=not args.skip_drive,
+        need_media_lib=not args.skip_media_lib,
+    )
+
     if not args.skip_drive:
-        if not DRIVE_UPLOAD.is_file():
-            raise SystemExit(f"Drive upload script missing: {DRIVE_UPLOAD}")
+        if drive_upload is None or not drive_upload.is_file():
+            raise SystemExit(
+                f"Drive upload script missing: {drive_upload} "
+                "(set KG_SMM_ROOT, pass --smm-root, or use --skip-drive)"
+            )
         try:
             run(
                 [
                     sys.executable,
-                    str(DRIVE_UPLOAD),
+                    str(drive_upload),
                     str(social),
                     "--brand",
                     "kg",
@@ -129,10 +175,12 @@ def main() -> int:
                 file=sys.stderr,
             )
 
-    KG_MEDIA_LIB.mkdir(parents=True, exist_ok=True)
-    dest = KG_MEDIA_LIB / social.name
-    shutil.copy2(social, dest)
-    print(f"Copied social JPG -> {dest}")
+    if not args.skip_media_lib:
+        assert media_lib is not None
+        media_lib.mkdir(parents=True, exist_ok=True)
+        dest = media_lib / social.name
+        shutil.copy2(social, dest)
+        print(f"Copied social JPG -> {dest}")
 
     if not SYNC_GALLERY_HUB.is_file():
         raise SystemExit(f"Required pipeline script missing: {SYNC_GALLERY_HUB}")
@@ -162,6 +210,7 @@ def main() -> int:
             "scripts/build-homepage-job-carousel.py",
             "scripts/build-before-after-composite.py",
             "scripts/publish-before-after-gallery.py",
+            "scripts/smm_paths.py",
             "scripts/gallery_detail_copy.py",
             "scripts/build-seo-pages.py",
             "scripts/serp_query_map.py",

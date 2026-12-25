@@ -6,6 +6,8 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -18,6 +20,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import io_guards  # noqa: E402
+import smm_paths  # noqa: E402
 
 
 def _load_script(filename: str, module_name: str):
@@ -618,6 +621,404 @@ class PublishBeforeAfterGuardTests(unittest.TestCase):
                     ("build-sitemap.py", ()),
                     ("sync-gallery-hub.py", ("--check",)),
                 ],
+            )
+
+    def test_gallery_main_resolves_smm_root_from_env_and_copies_social_jpg(self) -> None:
+        mod = _load_script("publish-before-after-gallery.py", "test_publish_gallery_env_smm")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            gallery_dir = tmp_dir / "GalleryImages"
+            gallery_dir.mkdir()
+            env_smm = tmp_dir / "custom-smm"
+            env_smm.mkdir()
+            sync_hub = tmp_dir / "scripts" / "sync-gallery-hub.py"
+            sync_hub.parent.mkdir(parents=True)
+            sync_hub.write_text("# stub\n", encoding="utf-8")
+
+            (gallery_dir / "sample-job.webp").write_bytes(b"webp")
+            (gallery_dir / "sample-job-640w.webp").write_bytes(b"webp640")
+            (gallery_dir / "sample-job-social.jpg").write_bytes(b"jpg-bytes")
+            (gallery_dir / "gallery-manifest.json").write_text(
+                json.dumps(
+                    {
+                        "groups": [
+                            {
+                                "id": "sample-job-before-after",
+                                "images": [{"filename": "sample-job.webp"}],
+                            }
+                        ],
+                        "images": [{"filename": "sample-job.webp", "seoAlt": "Sample alt"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            mod.ROOT = tmp_dir
+            mod.GALLERY_DIR = gallery_dir
+            mod.SYNC_GALLERY_HUB = sync_hub
+            mod.SMM_ROOT = None
+            mod.DRIVE_UPLOAD = None
+            mod.KG_MEDIA_LIB = None
+
+            with (
+                mock.patch.dict(os.environ, {"KG_SMM_ROOT": str(env_smm)}, clear=False),
+                mock.patch.object(mod, "run"),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    ["publish-before-after-gallery.py", "--basename", "sample-job", "--skip-drive"],
+                ),
+            ):
+                rc = mod.main()
+
+            self.assertEqual(rc, 0)
+            copied = env_smm / "scheduled_brand_posting" / "media_library" / "kg" / "sample-job-social.jpg"
+            self.assertTrue(copied.is_file())
+            self.assertEqual(copied.read_bytes(), b"jpg-bytes")
+
+    def test_gallery_main_honors_cli_smm_root_over_env_and_runs_drive_upload(self) -> None:
+        mod = _load_script("publish-before-after-gallery.py", "test_publish_gallery_cli_smm")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            gallery_dir = tmp_dir / "GalleryImages"
+            gallery_dir.mkdir()
+            env_smm = tmp_dir / "env-smm"
+            env_smm.mkdir()
+            cli_smm = tmp_dir / "cli-smm"
+            drive_script = cli_smm / "scheduled_brand_posting" / "drive" / "upload_to_gallery.py"
+            drive_script.parent.mkdir(parents=True)
+            drive_script.write_text("# stub\n", encoding="utf-8")
+            sync_hub = tmp_dir / "scripts" / "sync-gallery-hub.py"
+            sync_hub.parent.mkdir(parents=True)
+            sync_hub.write_text("# stub\n", encoding="utf-8")
+
+            (gallery_dir / "sample-job.webp").write_bytes(b"webp")
+            (gallery_dir / "sample-job-640w.webp").write_bytes(b"webp640")
+            (gallery_dir / "sample-job-social.jpg").write_bytes(b"jpg-bytes")
+            (gallery_dir / "gallery-manifest.json").write_text(
+                json.dumps(
+                    {
+                        "groups": [
+                            {
+                                "id": "sample-job-before-after",
+                                "images": [{"filename": "sample-job.webp"}],
+                            }
+                        ],
+                        "images": [{"filename": "sample-job.webp", "seoAlt": "Sample alt"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            mod.ROOT = tmp_dir
+            mod.GALLERY_DIR = gallery_dir
+            mod.SYNC_GALLERY_HUB = sync_hub
+            mod.SMM_ROOT = None
+            mod.DRIVE_UPLOAD = None
+            mod.KG_MEDIA_LIB = None
+
+            invoked: list[list[str]] = []
+
+            def fake_run(cmd: list[str], *, cwd: Path | None = None) -> None:
+                invoked.append(cmd)
+
+            with (
+                mock.patch.dict(os.environ, {"KG_SMM_ROOT": str(env_smm)}, clear=False),
+                mock.patch.object(mod, "run", side_effect=fake_run),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "publish-before-after-gallery.py",
+                        "--basename",
+                        "sample-job",
+                        "--smm-root",
+                        str(cli_smm),
+                    ],
+                ),
+            ):
+                rc = mod.main()
+
+            self.assertEqual(rc, 0)
+            self.assertTrue(any(Path(cmd[1]) == drive_script for cmd in invoked))
+            self.assertTrue(
+                (cli_smm / "scheduled_brand_posting" / "media_library" / "kg" / "sample-job-social.jpg").is_file()
+            )
+            self.assertFalse(
+                (env_smm / "scheduled_brand_posting" / "media_library" / "kg" / "sample-job-social.jpg").exists()
+            )
+
+    def test_gallery_main_ci_mode_skips_smm_and_fails_closed_when_required(self) -> None:
+        mod = _load_script("publish-before-after-gallery.py", "test_publish_gallery_ci_mode")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            gallery_dir = tmp_dir / "GalleryImages"
+            gallery_dir.mkdir()
+            sync_hub = tmp_dir / "scripts" / "sync-gallery-hub.py"
+            sync_hub.parent.mkdir(parents=True)
+            sync_hub.write_text("# stub\n", encoding="utf-8")
+
+            (gallery_dir / "sample-job.webp").write_bytes(b"webp")
+            (gallery_dir / "sample-job-640w.webp").write_bytes(b"webp640")
+            (gallery_dir / "sample-job-social.jpg").write_bytes(b"jpg-bytes")
+            (gallery_dir / "gallery-manifest.json").write_text(
+                json.dumps(
+                    {
+                        "groups": [
+                            {
+                                "id": "sample-job-before-after",
+                                "images": [{"filename": "sample-job.webp"}],
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            mod.ROOT = tmp_dir
+            mod.GALLERY_DIR = gallery_dir
+            mod.SYNC_GALLERY_HUB = sync_hub
+            mod.SMM_ROOT = None
+            mod.DRIVE_UPLOAD = None
+            mod.KG_MEDIA_LIB = None
+
+            with (
+                mock.patch.object(
+                    smm_paths,
+                    "resolve_smm_paths",
+                    side_effect=FileNotFoundError("Unable to locate Social-Media-Manager root"),
+                ),
+                mock.patch.object(mod, "run"),
+            ):
+                with mock.patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "publish-before-after-gallery.py",
+                        "--basename",
+                        "sample-job",
+                        "--skip-drive",
+                        "--skip-media-lib",
+                    ],
+                ):
+                    self.assertEqual(mod.main(), 0)
+
+                with mock.patch.object(
+                    sys,
+                    "argv",
+                    ["publish-before-after-gallery.py", "--basename", "sample-job", "--skip-drive"],
+                ):
+                    with self.assertRaises(SystemExit) as ctx:
+                        mod.main()
+                self.assertIn("Unable to locate Social-Media-Manager root", str(ctx.exception))
+
+    def test_batch_main_resolves_smm_from_env_and_supports_ci_skip_media_lib(self) -> None:
+        mod = _load_script("publish-before-after-batch.py", "test_publish_batch_env_smm")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            scripts_dir = tmp_dir / "scripts"
+            scripts_dir.mkdir()
+            for name in mod.SCRIPTS:
+                (scripts_dir / name).write_text("# stub\n", encoding="utf-8")
+            gallery_dir = tmp_dir / "GalleryImages"
+            gallery_dir.mkdir()
+            (gallery_dir / "before-after-test-social.jpg").write_bytes(b"social-jpg")
+            env_smm = tmp_dir / "env-smm"
+            env_smm.mkdir()
+
+            mod.ROOT = tmp_dir
+            mod.GALLERY_DIR = gallery_dir
+            mod.SMM_ROOT = None
+            mod.DRIVE_UPLOAD = None
+            mod.KG_MEDIA_LIB = None
+
+            with (
+                mock.patch.dict(os.environ, {"KG_SMM_ROOT": str(env_smm)}, clear=False),
+                mock.patch.object(mod, "run"),
+                mock.patch.object(sys, "argv", ["publish-before-after-batch.py", "--skip-drive"]),
+            ):
+                self.assertEqual(mod.main(), 0)
+
+            copied = env_smm / "scheduled_brand_posting" / "media_library" / "kg" / "before-after-test-social.jpg"
+            self.assertTrue(copied.is_file())
+
+            with (
+                mock.patch.object(
+                    smm_paths,
+                    "resolve_smm_paths",
+                    side_effect=FileNotFoundError("no smm"),
+                ),
+                mock.patch.object(mod, "run"),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    ["publish-before-after-batch.py", "--skip-drive", "--skip-media-lib"],
+                ),
+            ):
+                self.assertEqual(mod.main(), 0)
+
+    def test_batch_main_fails_closed_on_invalid_cli_smm_root(self) -> None:
+        mod = _load_script("publish-before-after-batch.py", "test_publish_batch_bad_cli")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            scripts_dir = tmp_dir / "scripts"
+            scripts_dir.mkdir()
+            for name in mod.SCRIPTS:
+                (scripts_dir / name).write_text("# stub\n", encoding="utf-8")
+            gallery_dir = tmp_dir / "GalleryImages"
+            gallery_dir.mkdir()
+            mod.ROOT = tmp_dir
+            mod.GALLERY_DIR = gallery_dir
+            mod.SMM_ROOT = None
+            mod.DRIVE_UPLOAD = None
+            mod.KG_MEDIA_LIB = None
+
+            missing_smm = tmp_dir / "does-not-exist"
+            with (
+                mock.patch.object(mod, "run"),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "publish-before-after-batch.py",
+                        "--skip-drive",
+                        "--smm-root",
+                        str(missing_smm),
+                    ],
+                ),
+            ):
+                with self.assertRaises(SystemExit) as ctx:
+                    mod.main()
+            self.assertIn("Configured --smm-root does not exist", str(ctx.exception))
+
+
+class SmmPathResolutionTests(unittest.TestCase):
+    def test_resolution_precedence_cli_then_kg_smm_root_then_smm_root_then_autodetect(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo_root = base / "All Client Websites" / "KnightGroupWebsite"
+            repo_root.mkdir(parents=True)
+            auto_smm = base / "KnightLogics-Growth-System" / "Social" / "Social-Media-Manager"
+            (auto_smm / "scheduled_brand_posting").mkdir(parents=True)
+
+            cli_dir = base / "cli-smm"
+            kg_env_dir = base / "kg-env-smm"
+            alt_env_dir = base / "alt-env-smm"
+            for d in (cli_dir, kg_env_dir, alt_env_dir):
+                d.mkdir()
+
+            self.assertEqual(
+                smm_paths.resolve_smm_root(
+                    cli_root=cli_dir,
+                    env={"KG_SMM_ROOT": str(kg_env_dir), "SMM_ROOT": str(alt_env_dir)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                cli_dir,
+            )
+            self.assertEqual(
+                smm_paths.resolve_smm_root(
+                    env={"KG_SMM_ROOT": str(kg_env_dir), "SMM_ROOT": str(alt_env_dir)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                kg_env_dir,
+            )
+            self.assertEqual(
+                smm_paths.resolve_smm_root(
+                    env={"KG_SMM_ROOT": "", "SMM_ROOT": str(alt_env_dir)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                alt_env_dir,
+            )
+            self.assertEqual(
+                smm_paths.resolve_smm_root(
+                    env={},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                auto_smm.resolve(),
+            )
+
+    def test_explicit_missing_env_or_cli_fails_closed_without_falling_back(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo_root = base / "All Client Websites" / "KnightGroupWebsite"
+            repo_root.mkdir(parents=True)
+            auto_smm = base / "KnightLogics-Growth-System" / "Social" / "Social-Media-Manager"
+            (auto_smm / "scheduled_brand_posting").mkdir(parents=True)
+            missing = base / "missing-smm"
+
+            with self.assertRaises(FileNotFoundError) as cli_ctx:
+                smm_paths.resolve_smm_root(
+                    cli_root=missing,
+                    env={},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                )
+            self.assertIn("--smm-root", str(cli_ctx.exception))
+
+            with self.assertRaises(FileNotFoundError) as env_ctx:
+                smm_paths.resolve_smm_root(
+                    env={"KG_SMM_ROOT": str(missing)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                )
+            self.assertIn("KG_SMM_ROOT", str(env_ctx.exception))
+
+    def test_auto_detect_requires_scheduled_brand_posting_marker(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo_root = base / "All Client Websites" / "KnightGroupWebsite"
+            repo_root.mkdir(parents=True)
+            empty_smm = base / "KnightLogics-Growth-System" / "Social" / "Social-Media-Manager"
+            empty_smm.mkdir(parents=True)
+
+            self.assertIsNone(
+                smm_paths.resolve_smm_root(
+                    env={},
+                    repo_root=repo_root,
+                    required=False,
+                    include_platform_defaults=False,
+                )
+            )
+            with self.assertRaises(FileNotFoundError):
+                smm_paths.resolve_smm_root(
+                    env={},
+                    repo_root=repo_root,
+                    required=True,
+                    include_platform_defaults=False,
+                )
+
+    def test_iter_smm_candidates_platform_defaults_ordering(self) -> None:
+        fake_repo = Path("/workspace/All Client Websites/KnightGroupWebsite")
+        c_default = "C:/KnightApps/KnightLogics-Growth-System/Social/Social-Media-Manager"
+        e_default = "E:/KnightLogics-Growth-System/Social/Social-Media-Manager"
+        posix_candidates = [
+            str(p).replace("\\", "/")
+            for p in smm_paths.iter_smm_candidates(fake_repo, is_windows=False)
+        ]
+        self.assertNotIn(c_default, posix_candidates)
+        self.assertNotIn(e_default, posix_candidates)
+
+        win_candidates = [
+            str(p).replace("\\", "/")
+            for p in smm_paths.iter_smm_candidates(fake_repo, is_windows=True)
+        ]
+        c_idx = win_candidates.index(c_default)
+        e_idx = win_candidates.index(e_default)
+        self.assertLess(c_idx, e_idx)
+
+    def test_publish_scripts_contain_no_hardcoded_drive_letter_paths(self) -> None:
+        drive_pattern = re.compile(r"""['"][A-Za-z]:[/\\]""")
+        for script_name in ("publish-before-after-gallery.py", "publish-before-after-batch.py"):
+            source = (SCRIPT_DIR / script_name).read_text(encoding="utf-8")
+            matches = drive_pattern.findall(source)
+            self.assertEqual(
+                matches,
+                [],
+                f"{script_name} still contains hardcoded drive-letter path(s): {matches}",
             )
 
 

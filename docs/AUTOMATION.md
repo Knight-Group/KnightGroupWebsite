@@ -71,13 +71,15 @@ Dispatch upload (before / process / after)
   → populate_kg_gallery.py → media_library/kg + queues
 ```
 
-**Env overrides** (Handyman `.env`):
+**Env overrides** (Handyman `.env` and `publish-before-after-*.py`):
 
 ```
 KG_WEBSITE_ROOT=E:\All Client Websites\KnightGroupWebsite
 KG_SMM_ROOT=E:\KnightLogics-Growth-System\Social\Social-Media-Manager
 KG_MARKETING_DELAY_MINUTES=120
 ```
+
+`publish-before-after-gallery.py` and `publish-before-after-batch.py` resolve the Social Media Manager root in order: `--smm-root` -> `KG_SMM_ROOT` -> `SMM_ROOT` -> auto-detection from repo ancestors (`C:\KnightApps`, `E:\`, or sibling checkouts). Pass `--skip-drive --skip-media-lib` in CI or headless runs without a local SMM checkout.
 
 **Manual worker run:**
 
