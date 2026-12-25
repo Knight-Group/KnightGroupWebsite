@@ -93,7 +93,11 @@ def build_updated_html(original: str) -> tuple[str, int, int]:
     without_generated = block_re.sub("", original)
     static_linked = set(HREF_RE.findall(without_generated))
 
+    if not GALLERY_DIR.is_dir():
+        raise RuntimeError(f"Missing required gallery directory: {GALLERY_DIR}")
     disk_slugs = sorted(p.stem for p in GALLERY_DIR.glob("*.html"))
+    if not disk_slugs:
+        raise RuntimeError(f"No gallery/*.html pages found in {GALLERY_DIR}")
     to_add = [s for s in disk_slugs if s not in static_linked]
     manifest_titles = load_manifest_titles()
 

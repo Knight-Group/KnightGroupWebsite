@@ -26,6 +26,7 @@ DRIVE_UPLOAD = SMM_ROOT / "scheduled_brand_posting" / "drive" / "upload_to_galle
 BUILD_MANIFEST = ROOT / "scripts" / "build-gallery-manifest.py"
 BUILD_CAROUSEL = ROOT / "scripts" / "build-homepage-job-carousel.py"
 BUILD_SEO = ROOT / "scripts" / "build-seo-pages.py"
+SYNC_GALLERY_HUB = ROOT / "scripts" / "sync-gallery-hub.py"
 BUILD_SCHEMA = ROOT / "scripts" / "build-schema-graph.py"
 BUILD_SITEMAP = ROOT / "scripts" / "build-sitemap.py"
 OPTIMIZE_IMAGES = ROOT / "scripts" / "optimize-home-images.py"
@@ -133,11 +134,16 @@ def main() -> int:
     shutil.copy2(social, dest)
     print(f"Copied social JPG -> {dest}")
 
+    if not SYNC_GALLERY_HUB.is_file():
+        raise SystemExit(f"Required pipeline script missing: {SYNC_GALLERY_HUB}")
+
     if not webp_640.is_file():
         run([sys.executable, str(OPTIMIZE_IMAGES)])
     run([sys.executable, str(BUILD_CAROUSEL)])
     run([sys.executable, str(BUILD_SEO)])
+    run([sys.executable, str(SYNC_GALLERY_HUB)])
     run([sys.executable, str(BUILD_SCHEMA)])
+    run([sys.executable, str(SYNC_GALLERY_HUB), "--check"])
     run([sys.executable, str(BUILD_SITEMAP)])
 
     if args.deploy:

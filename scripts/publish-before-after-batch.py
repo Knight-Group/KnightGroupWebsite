@@ -20,6 +20,7 @@ SCRIPTS = [
     "optimize-home-images.py",
     "build-homepage-job-carousel.py",
     "build-seo-pages.py",
+    "sync-gallery-hub.py",
     "build-schema-graph.py",
     "build-sitemap.py",
 ]
@@ -47,6 +48,9 @@ def main() -> int:
         if not script_path.is_file():
             raise SystemExit(f"Required pipeline script missing: {script_path}")
         run([sys.executable, str(script_path)])
+
+    sync_hub = ROOT / "scripts" / "sync-gallery-hub.py"
+    run([sys.executable, str(sync_hub), "--check"])
 
     social_files = sorted(GALLERY_DIR.glob("before-after-*-social.jpg"))
     KG_MEDIA_LIB.mkdir(parents=True, exist_ok=True)

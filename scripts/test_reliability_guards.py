@@ -188,6 +188,107 @@ class SyncGalleryHubGuardTests(unittest.TestCase):
             )
             self.assertEqual(mod.load_manifest_titles(), {"fence-job": "Fence repair"})
 
+    def test_sync_and_check_roundtrip_preserves_hand_added_block_and_is_idempotent(self) -> None:
+        mod = _load_script("sync-gallery-hub.py", "test_sync_gallery_hub_roundtrip")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            gallery_dir = tmp_dir / "gallery"
+            gallery_dir.mkdir()
+            (gallery_dir / "static-linked-job.html").write_text(
+                "<html><head><title>Static Job | Knight Group</title></head></html>\n",
+                encoding="utf-8",
+            )
+            (gallery_dir / "new-dispatch-job-a1b2c3d-before-after.html").write_text(
+                "<html><head><title>Fallback Title | Knight Group</title></head></html>\n",
+                encoding="utf-8",
+            )
+            (gallery_dir / "title-only-job-7654321-before-after.html").write_text(
+                "<html><head><title>Porch rail repair &amp; stain | Knight Group</title></head></html>\n",
+                encoding="utf-8",
+            )
+
+            manifest = tmp_dir / "gallery-manifest.json"
+            manifest.write_text(
+                json.dumps(
+                    {
+                        "groups": [
+                            {
+                                "id": "new-dispatch-job-a1b2c3d-before-after",
+                                "title": "Kitchen Cabinet & Hinge Alignment",
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            hand_added = (
+                "                <!-- KGWG hand-added 2026-10-31 -->\n"
+                '                <li><a href="/gallery/static-linked-job">Static Job</a></li>\n'
+                "                <!-- /KGWG hand-added -->"
+            )
+            galleries_html = tmp_dir / "galleries.html"
+            galleries_html.write_text(
+                "<!DOCTYPE html><html><body><ul>\n"
+                f"{hand_added}\n"
+                "</ul>\n"
+                '<img id="gallery-lightbox-img" alt="Project photo">\n'
+                "</body></html>\n",
+                encoding="utf-8",
+            )
+
+            mod.GALLERY_DIR = gallery_dir
+            mod.MANIFEST_JSON = manifest
+            mod.GALLERIES_HTML = galleries_html
+
+            with mock.patch.object(sys, "argv", ["sync-gallery-hub.py", "--check"]):
+                self.assertEqual(mod.main(), 1)
+
+            with mock.patch.object(sys, "argv", ["sync-gallery-hub.py"]):
+                self.assertEqual(mod.main(), 0)
+
+            synced = galleries_html.read_text(encoding="utf-8")
+            self.assertIn(hand_added, synced)
+            self.assertIn(
+                f"{mod.KGWG_END_MARKER}\n                {mod.BEGIN_MARKER}\n",
+                synced,
+            )
+            self.assertIn(
+                '<li><a href="/gallery/new-dispatch-job-a1b2c3d-before-after">Kitchen Cabinet &amp; Hinge Alignment</a></li>',
+                synced,
+            )
+            self.assertIn(
+                '<li><a href="/gallery/title-only-job-7654321-before-after">Porch rail repair &amp; stain</a></li>',
+                synced,
+            )
+            self.assertEqual(synced.count("/gallery/static-linked-job"), 1)
+            self.assertIn(f'src="{mod.TRANSPARENT_GIF}"', synced)
+            self.assertEqual([p.name for p in tmp_dir.iterdir() if p.suffix == ".tmp"], [])
+
+            with mock.patch.object(sys, "argv", ["sync-gallery-hub.py", "--check"]):
+                self.assertEqual(mod.main(), 0)
+
+            with mock.patch.object(sys, "argv", ["sync-gallery-hub.py"]):
+                self.assertEqual(mod.main(), 0)
+            self.assertEqual(galleries_html.read_text(encoding="utf-8"), synced)
+
+    def test_build_updated_html_fails_closed_on_missing_marker_or_empty_gallery_dir(self) -> None:
+        mod = _load_script("sync-gallery-hub.py", "test_sync_gallery_hub_fail_closed")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            mod.GALLERY_DIR = tmp_dir / "missing-gallery"
+            mod.MANIFEST_JSON = tmp_dir / "missing.json"
+
+            with self.assertRaises(RuntimeError):
+                mod.build_updated_html("<html><body>no marker</body></html>")
+
+            with self.assertRaises(RuntimeError):
+                mod.build_updated_html(f"<html><body>{mod.KGWG_END_MARKER}</body></html>")
+
+            mod.GALLERY_DIR.mkdir()
+            with self.assertRaises(RuntimeError):
+                mod.build_updated_html(f"<html><body>{mod.KGWG_END_MARKER}</body></html>")
+
 
 class BuildGalleryManifestGuardTests(unittest.TestCase):
     def test_merge_dispatch_catalog_fails_closed_on_bad_shape(self) -> None:
@@ -358,6 +459,106 @@ class PublishBeforeAfterGuardTests(unittest.TestCase):
                     mod.main()
             self.assertIn("Invalid JSON", str(ctx.exception))
 
+    def test_gallery_main_invokes_sync_gallery_hub_and_check_in_pipeline_order(self) -> None:
+        mod = _load_script("publish-before-after-gallery.py", "test_publish_gallery_pipeline")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            gallery_dir = tmp_dir / "GalleryImages"
+            gallery_dir.mkdir()
+            media_lib = tmp_dir / "media_library"
+            sync_hub = tmp_dir / "scripts" / "sync-gallery-hub.py"
+            sync_hub.parent.mkdir(parents=True)
+            sync_hub.write_text("# stub\n", encoding="utf-8")
+
+            (gallery_dir / "sample-job.webp").write_bytes(b"webp")
+            (gallery_dir / "sample-job-640w.webp").write_bytes(b"webp640")
+            (gallery_dir / "sample-job-social.jpg").write_bytes(b"jpg")
+            (gallery_dir / "gallery-manifest.json").write_text(
+                json.dumps(
+                    {
+                        "groups": [
+                            {
+                                "id": "sample-job-before-after",
+                                "images": [{"filename": "sample-job.webp"}],
+                            }
+                        ],
+                        "images": [{"filename": "sample-job.webp", "seoAlt": "Sample alt"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            mod.GALLERY_DIR = gallery_dir
+            mod.KG_MEDIA_LIB = media_lib
+            mod.SYNC_GALLERY_HUB = sync_hub
+
+            invoked: list[list[str]] = []
+
+            def fake_run(cmd: list[str], *, cwd: Path | None = None) -> None:
+                invoked.append(cmd)
+
+            with (
+                mock.patch.object(mod, "run", side_effect=fake_run),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    ["publish-before-after-gallery.py", "--basename", "sample-job", "--skip-drive"],
+                ),
+            ):
+                rc = mod.main()
+
+            self.assertEqual(rc, 0)
+            script_steps = [(Path(cmd[1]).name, tuple(cmd[2:])) for cmd in invoked]
+            self.assertEqual(
+                script_steps,
+                [
+                    ("build-gallery-manifest.py", ()),
+                    ("build-homepage-job-carousel.py", ()),
+                    ("build-seo-pages.py", ()),
+                    ("sync-gallery-hub.py", ()),
+                    ("build-schema-graph.py", ()),
+                    ("sync-gallery-hub.py", ("--check",)),
+                    ("build-sitemap.py", ()),
+                ],
+            )
+            self.assertTrue((media_lib / "sample-job-social.jpg").is_file())
+
+    def test_gallery_main_fails_closed_when_sync_gallery_hub_missing(self) -> None:
+        mod = _load_script("publish-before-after-gallery.py", "test_publish_gallery_missing_sync")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            gallery_dir = tmp_dir / "GalleryImages"
+            gallery_dir.mkdir()
+            (gallery_dir / "sample-job.webp").write_bytes(b"webp")
+            (gallery_dir / "sample-job-social.jpg").write_bytes(b"jpg")
+            (gallery_dir / "gallery-manifest.json").write_text(
+                json.dumps(
+                    {
+                        "groups": [
+                            {
+                                "id": "sample-job-before-after",
+                                "images": [{"filename": "sample-job.webp"}],
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            mod.GALLERY_DIR = gallery_dir
+            mod.KG_MEDIA_LIB = tmp_dir / "media_library"
+            mod.SYNC_GALLERY_HUB = tmp_dir / "scripts" / "sync-gallery-hub.py"
+            with (
+                mock.patch.object(mod, "run"),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    ["publish-before-after-gallery.py", "--basename", "sample-job", "--skip-drive"],
+                ),
+            ):
+                with self.assertRaises(SystemExit) as ctx:
+                    mod.main()
+            self.assertIn("Required pipeline script missing", str(ctx.exception))
+
     def test_batch_run_passes_creationflags(self) -> None:
         mod = _load_script("publish-before-after-batch.py", "test_publish_batch_run")
         with mock.patch.object(mod.subprocess, "run") as run_mock:
@@ -377,6 +578,47 @@ class PublishBeforeAfterGuardTests(unittest.TestCase):
                 with self.assertRaises(SystemExit) as ctx:
                     mod.main()
             self.assertIn("Required pipeline script missing", str(ctx.exception))
+
+    def test_batch_main_invokes_sync_gallery_hub_and_check_in_order(self) -> None:
+        mod = _load_script("publish-before-after-batch.py", "test_publish_batch_pipeline")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            scripts_dir = tmp_dir / "scripts"
+            scripts_dir.mkdir()
+            for name in mod.SCRIPTS:
+                (scripts_dir / name).write_text("# stub\n", encoding="utf-8")
+            gallery_dir = tmp_dir / "GalleryImages"
+            gallery_dir.mkdir()
+            mod.ROOT = tmp_dir
+            mod.GALLERY_DIR = gallery_dir
+            mod.KG_MEDIA_LIB = tmp_dir / "media_library"
+
+            invoked: list[list[str]] = []
+
+            def fake_run(cmd: list[str]) -> None:
+                invoked.append(cmd)
+
+            with (
+                mock.patch.object(mod, "run", side_effect=fake_run),
+                mock.patch.object(sys, "argv", ["publish-before-after-batch.py", "--skip-drive"]),
+            ):
+                rc = mod.main()
+
+            self.assertEqual(rc, 0)
+            script_steps = [(Path(cmd[1]).name, tuple(cmd[2:])) for cmd in invoked]
+            self.assertEqual(
+                script_steps,
+                [
+                    ("build-gallery-manifest.py", ()),
+                    ("optimize-home-images.py", ()),
+                    ("build-homepage-job-carousel.py", ()),
+                    ("build-seo-pages.py", ()),
+                    ("sync-gallery-hub.py", ()),
+                    ("build-schema-graph.py", ()),
+                    ("build-sitemap.py", ()),
+                    ("sync-gallery-hub.py", ("--check",)),
+                ],
+            )
 
 
 class WindowsSubprocessHygieneTests(unittest.TestCase):
