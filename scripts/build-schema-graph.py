@@ -11,14 +11,16 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from io_guards import atomic_write_text  # noqa: E402
 from schema_graph import (  # noqa: E402
     build_graph_for_page,
     extract_meta,
     extract_page_faq,
     replace_schema_blocks,
     service_by_slug,
+    trust_service_payload,
 )
-from seo_page_data import NICHE_SERVICES  # noqa: E402
+from seo_page_data import NICHE_SERVICES, TRUST_PAGES  # noqa: E402
 
 ROOT = SCRIPT_DIR.parent
 SEO = ROOT / "seo"
@@ -34,10 +36,6 @@ CORE_PAGES: list[tuple[str, str]] = [
     ("about.html", "about"),
     ("galleries.html", "galleries"),
     ("service-areas.html", "service-areas"),
-    ("handyman-scope-florida.html", "policy"),
-    ("hurricane-repair-handyman-pinellas.html", "policy"),
-    ("plumber-background-handyman.html", "policy"),
-    ("rental-turnover-handyman.html", "policy"),
 ]
 
 POLICY_PAGES = [
@@ -48,6 +46,7 @@ POLICY_PAGES = [
 ]
 
 NICHE_BY_SLUG = {item["slug"]: item for item in NICHE_SERVICES}
+TRUST_BY_SLUG = {item["slug"]: item for item in TRUST_PAGES}
 
 PAGE_TYPE_TO_KEY = {
     "county": "geo-county",
@@ -56,6 +55,7 @@ PAGE_TYPE_TO_KEY = {
     "pricing-niche": "pricing-niche",
     "gallery-project": "gallery-project",
     "niche-service": "service-detail",
+    "trust-guide": "service-detail",
 }
 
 
@@ -101,7 +101,7 @@ def update_file(path: Path, page_key: str, service: dict[str, str] | None = None
     if updated == html:
         print(f"no change: {path.relative_to(ROOT)}")
         return False
-    path.write_text(updated, encoding="utf-8")
+    atomic_write_text(path, updated, encoding="utf-8")
     print(f"updated: {path.relative_to(ROOT)}")
     return True
 
@@ -138,11 +138,23 @@ def main() -> int:
                 continue
             rel_path = entry["path"]
             path = ROOT / rel_path
+            slug = entry.get("slug", path.stem)
             service = None
-            if page_type in {"city", "county", "city-service", "niche-service"}:
+            if page_type == "trust-guide":
+                # Preserve hand-maintained trust guides (e.g. pre-listing-punch-list)
+                # that carry custom HowTo/Article/FAQPage JSON-LD outside TRUST_PAGES.
+                if slug not in TRUST_BY_SLUG:
+                    continue
                 html = path.read_text(encoding="utf-8") if path.is_file() else ""
                 meta = extract_meta(html) if html else {"description": ""}
-                slug = entry.get("slug", path.stem)
+                service = trust_service_payload(
+                    TRUST_BY_SLUG[slug],
+                    meta.get("description", ""),
+                    root=ROOT,
+                )
+            elif page_type in {"city", "county", "city-service", "niche-service"}:
+                html = path.read_text(encoding="utf-8") if path.is_file() else ""
+                meta = extract_meta(html) if html else {"description": ""}
                 if page_type == "niche-service" and slug in NICHE_BY_SLUG:
                     service = niche_service_payload(NICHE_BY_SLUG[slug], meta.get("description", ""))
                 elif page_type in {"city", "county", "city-service"}:

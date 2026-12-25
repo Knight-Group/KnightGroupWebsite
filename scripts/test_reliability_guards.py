@@ -20,7 +20,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import io_guards  # noqa: E402
+import schema_graph  # noqa: E402
 import smm_paths  # noqa: E402
+from seo_page_data import TRUST_PAGES  # noqa: E402
+from urllib.parse import unquote, urlparse
+from xml.etree import ElementTree as ET
 
 
 def _load_script(filename: str, module_name: str):
@@ -1075,6 +1079,218 @@ class TrackedBytecodeHygieneTests(unittest.TestCase):
         self.assertIn("git ls-files -- '*__pycache__*' '*.pyc' '*.pyo' '*.pyd' '*$py.class'", workflow)
         self.assertIn("python -m compileall -q scripts", workflow)
         self.assertIn("git status --porcelain -- '*__pycache__*' '*.pyc' '*.pyo' '*.pyd' '*$py.class'", workflow)
+
+
+class SchemaGraphVerificationTests(unittest.TestCase):
+    @staticmethod
+    def _sample_html(canonical: str, graph: list[dict], *, extra_block: str = "") -> str:
+        payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=4)
+        return (
+            "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
+            f"    <title>Sample Page | Knight Group</title>\n"
+            f"    <meta name=\"description\" content=\"Sample Knight Group handyman page.\">\n"
+            f"    <link rel=\"canonical\" href=\"{canonical}\">\n\n"
+            "    <!-- JSON-LD entity graph -->\n"
+            f"    <script type=\"application/ld+json\">\n{payload}\n    </script>\n"
+            f"{extra_block}"
+            "    <meta name=\"robots\" content=\"index, follow\">\n"
+            "</head>\n<body></body>\n</html>\n"
+        )
+
+    @staticmethod
+    def _base_nodes(url: str) -> list[dict]:
+        return [
+            {"@type": "Organization", "@id": "https://www.knightgroup.com/#organization"},
+            {"@type": "HomeAndConstructionBusiness", "@id": "https://www.knightgroup.com/#business"},
+            {"@type": "WebSite", "@id": "https://www.knightgroup.com/#website"},
+            {"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb"},
+            {"@type": "WebPage", "@id": f"{url}#webpage"},
+        ]
+
+    def test_faq_schema_allowlist_drives_verifier_requirements(self) -> None:
+        mod = _load_script("verify-schema-graph.py", "test_verify_schema_allowlist")
+        targets = dict(mod.collect_targets())
+        for slug in schema_graph.FAQ_SCHEMA_SLUGS:
+            rel = "index.html" if slug == "" else f"{slug}.html"
+            self.assertIn(rel, targets, f"Allowlisted FAQ slug {slug!r} missing from verifier targets")
+            self.assertIn(
+                "FAQPage",
+                targets[rel],
+                f"Allowlisted FAQ page {rel} must require FAQPage",
+            )
+            self.assertIn("FAQPage", mod.requirements_for(rel))
+
+        for non_allowlisted in (
+            "dunedin-handyman.html",
+            "Services/carpentry-framing.html",
+            "clearwater-sink-repair.html",
+            "handyman-scope-florida.html",
+        ):
+            self.assertIn(non_allowlisted, targets)
+            self.assertNotIn("FAQPage", targets[non_allowlisted])
+            self.assertIn("Service", targets[non_allowlisted])
+            self.assertIn("ImageObject", targets[non_allowlisted])
+
+    def test_verify_schema_graph_covers_all_sitemap_urls(self) -> None:
+        mod = _load_script("verify-schema-graph.py", "test_verify_schema_sitemap")
+        targets = {rel for rel, _ in mod.collect_targets()}
+        tree = ET.parse(SCRIPT_DIR.parent / "sitemap.xml")
+        missing: list[str] = []
+        for node in tree.iter():
+            if node.tag.rsplit("}", 1)[-1] != "loc":
+                continue
+            loc = (node.text or "").strip()
+            route = unquote(urlparse(loc).path).lstrip("/")
+            rel = "index.html" if not route else (route if route.endswith(".html") else f"{route}.html")
+            if rel not in targets:
+                missing.append(rel)
+        self.assertEqual(missing, [], f"Sitemap pages missing from verify-schema-graph.py: {missing}")
+
+    def test_verify_schema_graph_check_mode_fails_closed_and_skips_report(self) -> None:
+        mod = _load_script("verify-schema-graph.py", "test_verify_schema_check")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            (root / "seo").mkdir()
+            (root / "PolicyPages").mkdir()
+            (root / "Services").mkdir()
+
+            manifest_path = root / "seo" / "page-manifest.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "pages": [
+                            {"pageType": "city", "slug": "tampa-handyman", "path": "tampa-handyman.html"},
+                            {"pageType": "city", "slug": "dunedin-handyman", "path": "dunedin-handyman.html"},
+                            {"pageType": "trust-guide", "slug": "handyman-scope-florida", "path": "handyman-scope-florida.html"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # Minimal valid pages
+            tampa_url = "https://www.knightgroup.com/tampa-handyman"
+            tampa_nodes = self._base_nodes(tampa_url) + [
+                {"@type": "Service", "@id": f"{tampa_url}#service"},
+                {"@type": "ImageObject", "@id": f"{tampa_url}#primary-image"},
+                {"@type": "FAQPage", "@id": f"{tampa_url}#faq"},
+            ]
+            dunedin_url = "https://www.knightgroup.com/dunedin-handyman"
+            dunedin_nodes = self._base_nodes(dunedin_url) + [
+                {"@type": "Service", "@id": f"{dunedin_url}#service"},
+                {"@type": "ImageObject", "@id": f"{dunedin_url}#primary-image"},
+            ]
+            scope_url = "https://www.knightgroup.com/handyman-scope-florida"
+            scope_nodes = self._base_nodes(scope_url) + [
+                {"@type": "Service", "@id": f"{scope_url}#service"},
+                {"@type": "ImageObject", "@id": f"{scope_url}#primary-image"},
+            ]
+            (root / "tampa-handyman.html").write_text(
+                self._sample_html(tampa_url, tampa_nodes), encoding="utf-8"
+            )
+            (root / "dunedin-handyman.html").write_text(
+                self._sample_html(dunedin_url, dunedin_nodes), encoding="utf-8"
+            )
+            (root / "handyman-scope-florida.html").write_text(
+                self._sample_html(scope_url, scope_nodes), encoding="utf-8"
+            )
+
+            report_path = root / "seo" / "schema-verification-report.json"
+            with mock.patch.object(mod, "ROOT", root), mock.patch.object(
+                mod, "MANIFEST", manifest_path
+            ), mock.patch.object(mod, "CORE_REQUIREMENTS", {}):
+                # 1) --check passes and does NOT write report
+                self.assertEqual(mod.main(["--check", "--quiet"]), 0)
+                self.assertFalse(report_path.exists())
+
+                # 2) default mode writes atomic JSON report
+                self.assertEqual(mod.main(["--quiet"]), 0)
+                self.assertTrue(report_path.is_file())
+                written = json.loads(report_path.read_text(encoding="utf-8"))
+                self.assertEqual(written["failed"], 0)
+                self.assertEqual(written["checked"], 3)
+
+                # 3) stripping FAQPage from an allowlisted page fails closed
+                tampa_no_faq = [n for n in tampa_nodes if n["@type"] != "FAQPage"]
+                (root / "tampa-handyman.html").write_text(
+                    self._sample_html(tampa_url, tampa_no_faq), encoding="utf-8"
+                )
+                self.assertEqual(mod.main(["--check", "--quiet"]), 1)
+                (root / "tampa-handyman.html").write_text(
+                    self._sample_html(tampa_url, tampa_nodes), encoding="utf-8"
+                )
+
+                # 4) stripping Service from a trust-guide page fails closed
+                scope_no_service = [n for n in scope_nodes if n["@type"] != "Service"]
+                (root / "handyman-scope-florida.html").write_text(
+                    self._sample_html(scope_url, scope_no_service), encoding="utf-8"
+                )
+                self.assertEqual(mod.main(["--check", "--quiet"]), 1)
+                (root / "handyman-scope-florida.html").write_text(
+                    self._sample_html(scope_url, scope_nodes), encoding="utf-8"
+                )
+
+                # 5) .html URL inside JSON-LD fails closed
+                bad_url_nodes = self._base_nodes(dunedin_url) + [
+                    {"@type": "Service", "@id": f"{dunedin_url}.html#service"},
+                    {"@type": "ImageObject", "@id": f"{dunedin_url}#primary-image"},
+                ]
+                (root / "dunedin-handyman.html").write_text(
+                    self._sample_html(dunedin_url, bad_url_nodes), encoding="utf-8"
+                )
+                self.assertEqual(mod.main(["--check", "--quiet"]), 1)
+
+                # 6) corrupt or missing manifest fails closed
+                manifest_path.write_text("{bad json", encoding="utf-8")
+                self.assertEqual(mod.main(["--check", "--quiet"]), 1)
+                manifest_path.unlink()
+                self.assertEqual(mod.main(["--check", "--quiet"]), 1)
+
+    def test_build_schema_graph_preserves_trust_guides_and_indentation(self) -> None:
+        bsg = _load_script("build-schema-graph.py", "test_build_schema_graph_trust")
+        trust_slugs = {item["slug"] for item in TRUST_PAGES}
+        core_paths = {rel for rel, _ in bsg.CORE_PAGES}
+        for slug in trust_slugs:
+            self.assertNotIn(
+                f"{slug}.html",
+                core_paths,
+                f"Trust guide {slug}.html must not be downgraded to policy in CORE_PAGES",
+            )
+            self.assertIn(slug, bsg.TRUST_BY_SLUG)
+
+        # trust_service_payload resolves existing Images/services/<hero> assets
+        for defn in TRUST_PAGES:
+            payload = schema_graph.trust_service_payload(defn, "Sample description", root=SCRIPT_DIR.parent)
+            img_path = SCRIPT_DIR.parent / "Images" / payload["image"]
+            self.assertTrue(img_path.is_file(), f"Resolved trust-guide image missing on disk: {img_path}")
+
+        # Hand-maintained trust guide pre-listing-punch-list is NOT in TRUST_BY_SLUG
+        self.assertNotIn("pre-listing-punch-list", bsg.TRUST_BY_SLUG)
+
+        # replace_schema_blocks preserves indentation of the next line and is idempotent
+        sample_html = (
+            "<!DOCTYPE html>\n<html>\n<head>\n"
+            "    <link rel=\"canonical\" href=\"https://www.knightgroup.com/handyman-scope-florida\">\n\n"
+            "    <!-- JSON-LD entity graph (Organization, LocalBusiness, WebSite, WebPage, page schema) -->\n"
+            "    <script type=\"application/ld+json\">\n{\"@context\": \"https://schema.org\"}\n    </script>\n"
+            "    <meta name=\"robots\" content=\"index, follow\">\n"
+            "</head>\n</html>\n"
+        )
+        graph = {"@context": "https://schema.org", "@graph": [{"@type": "WebSite"}]}
+        once = schema_graph.replace_schema_blocks(sample_html, graph)
+        twice = schema_graph.replace_schema_blocks(once, graph)
+        self.assertEqual(once, twice)
+        self.assertIn("\n    <meta name=\"robots\" content=\"index, follow\">\n", once)
+
+    def test_ci_workflow_gates_verify_schema_graph(self) -> None:
+        workflow = (SCRIPT_DIR.parent / ".github" / "workflows" / "static-site.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("python -B scripts/verify-schema-graph.py --check", workflow)
+
+    def test_live_repo_passes_verify_schema_graph_check(self) -> None:
+        mod = _load_script("verify-schema-graph.py", "test_verify_schema_live")
+        self.assertEqual(mod.main(["--check", "--quiet"]), 0)
 
 
 class WindowsSubprocessHygieneTests(unittest.TestCase):

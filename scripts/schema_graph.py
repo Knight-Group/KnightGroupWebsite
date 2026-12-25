@@ -36,6 +36,58 @@ WEBSITE_ID = f"{BASE}/#website"
 PRICING_CATALOG_ID = f"{BASE}/pricing#offer-catalog"
 DEFAULT_SERVICE_IMAGE = f"{BASE}/Images/handyman.jpg"
 
+# Keep FAQs visible in HTML. Google limits FAQ rich results to government
+# and health sites, so most local-service pages do not emit FAQPage markup.
+# This explicit allowlist is the single source of truth shared by
+# build_graph_for_page() and verify-schema-graph.py so gallery republishes
+# keep restored Q&A graph nodes on these pages and CI catches regressions.
+FAQ_SCHEMA_SLUGS: frozenset[str] = frozenset(
+    {
+        "",
+        "tampa-handyman",
+        "clearwater-handyman",
+        "pinellas-handyman",
+        "pinellas-park-handyman",
+        "tampa-drywall-repair",
+        "clearwater-drywall-repair",
+        "largo-handyman",
+        "st-petersburg-handyman",
+        "safety-harbor-handyman",
+        "contact",
+        "booking",
+        "property-manager-handyman",
+        "pricing",
+        "about",
+        "Services/handyman",
+        "Services/home-repair-near-me",
+        "Services/cabinet-repair",
+        "Services/drywall-repair",
+        "Services/small-jobs",
+    }
+)
+
+
+def canonical_slug_for_rel_path(rel_path: str) -> str:
+    """Convert a repo-relative HTML path to its canonical URL slug."""
+    normalized = rel_path.replace("\\", "/").lstrip("/")
+    if normalized == "index.html":
+        return ""
+    if normalized.endswith(".html"):
+        normalized = normalized[:-5]
+    return normalized.strip("/")
+
+
+def trust_service_payload(defn: dict[str, Any], description: str, *, root: Path = ROOT) -> dict[str, str]:
+    """Build a consistent Service payload for generator-owned trust-guide pages."""
+    hero = str(defn.get("hero", "handyman.webp"))
+    image = f"services/{hero}" if (root / "Images" / "services" / hero).is_file() else hero
+    return {
+        "name": str(defn["h1"]),
+        "serviceType": str(defn["h1"]),
+        "description": description,
+        "image": image,
+    }
+
 AREA_SERVED = overall_area_served()
 
 SERVICE_IMAGES = {
@@ -940,32 +992,6 @@ def build_graph_for_page(
         )
     )
 
-    # Keep FAQs visible in HTML. Google limits FAQ rich results to government
-    # and health sites, so most local-service pages do not emit FAQPage markup.
-    # An explicit allowlist keeps restored Q&A graph nodes on selected pages
-    # so gallery republishes that run this builder do not strip them again.
-    FAQ_SCHEMA_SLUGS = {
-        "",
-        "tampa-handyman",
-        "clearwater-handyman",
-        "pinellas-handyman",
-        "pinellas-park-handyman",
-        "tampa-drywall-repair",
-        "clearwater-drywall-repair",
-        "largo-handyman",
-        "st-petersburg-handyman",
-        "safety-harbor-handyman",
-        "contact",
-        "booking",
-        "property-manager-handyman",
-        "pricing",
-        "about",
-        "Services/handyman",
-        "Services/home-repair-near-me",
-        "Services/cabinet-repair",
-        "Services/drywall-repair",
-        "Services/small-jobs",
-    }
     slug = url.replace(f"{BASE}/", "").strip("/")
     if slug in FAQ_SCHEMA_SLUGS and faq_entities:
         graph.append(
@@ -1001,27 +1027,20 @@ def replace_schema_blocks(html: str, graph: dict[str, Any]) -> str:
         f'    <script type="application/ld+json">\n{graph_json}\n    </script>\n'
     )
     cleaned = re.sub(
-        r"\s*<!--[^>]*Bread\s*Crumbs?[^>]*-->\s*<script type=\"application/ld\+json\">.*?</script>\s*",
+        r"(?:\r?\n)?[ \t]*<!--[^>]*Bread\s*Crumbs?[^>]*-->\s*<script type=\"application/ld\+json\">.*?</script>[ \t]*\r?\n?",
         "\n",
         html,
         flags=re.S | re.I,
     )
     cleaned = re.sub(
-        r"\s*<!--[^>]*(JSON-LD|Structured Data|FAQ Schema)[^>]*-->\s*<script type=\"application/ld\+json\">.*?</script>\s*",
+        r"(?:\r?\n)?[ \t]*<!--[^>]*(JSON-LD|Structured Data|FAQ Schema)[^>]*-->\s*<script type=\"application/ld\+json\">.*?</script>[ \t]*\r?\n?",
         "\n",
         cleaned,
-        flags=re.S | re.I,
-    )
-    cleaned = re.sub(
-        r"\s*<script type=\"application/ld\+json\">.*?</script>\s*",
-        "\n",
-        cleaned,
-        count=1,
         flags=re.S | re.I,
     )
     while re.search(r"<script type=\"application/ld\+json\">", cleaned, re.I):
         cleaned = re.sub(
-            r"\s*<script type=\"application/ld\+json\">.*?</script>\s*",
+            r"(?:\r?\n)?[ \t]*<script type=\"application/ld\+json\">.*?</script>[ \t]*\r?\n?",
             "\n",
             cleaned,
             count=1,
@@ -1037,7 +1056,12 @@ def replace_schema_blocks(html: str, graph: dict[str, Any]) -> str:
     line_end = cleaned.find("\n", pos)
     if line_end == -1:
         line_end = pos
-    return cleaned[: line_end + 1] + "\n" + graph_script + cleaned[line_end + 1 :]
+    rest = cleaned[line_end + 1 :]
+    if rest.startswith("\r\n"):
+        rest = rest[2:]
+    elif rest.startswith("\n"):
+        rest = rest[1:]
+    return cleaned[: line_end + 1] + "\n" + graph_script + rest
 
 
 def service_by_slug(slug: str) -> dict[str, str]:
