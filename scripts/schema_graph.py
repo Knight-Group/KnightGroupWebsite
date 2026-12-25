@@ -181,6 +181,29 @@ def extract_gallery_facts(html_content: str) -> dict[str, str]:
     }
 
 
+_GALLERY_NON_CITY_LOCATIONS = frozenset({"North Tampa", "Lutz"})
+
+
+def gallery_location_created(city: str = "", county: str = "") -> dict[str, Any]:
+    """Build Schema.org locationCreated for a gallery project page."""
+    clean_city = str(city or "").strip()
+    clean_county = str(county or "").strip() or "Pinellas County"
+    county_name = clean_county if "Florida" in clean_county else f"{clean_county}, Florida"
+    if clean_city and clean_city not in _GALLERY_NON_CITY_LOCATIONS:
+        return {
+            "@type": "City",
+            "name": f"{clean_city}, FL",
+            "containedInPlace": {
+                "@type": "AdministrativeArea",
+                "name": county_name,
+            },
+        }
+    return {
+        "@type": "AdministrativeArea",
+        "name": county_name,
+    }
+
+
 def image_rights_metadata() -> dict[str, Any]:
     return {
         "creditText": "Knight Group Handyman Services LLC",
@@ -824,22 +847,10 @@ def build_graph_for_page(
             },
         }
         facts = extract_gallery_facts(html_content)
-        county = facts.get("county") or "Pinellas County"
-        city = facts.get("city") or ""
-        if city and city not in {"North Tampa", "Lutz"}:
-            project_node["locationCreated"] = {
-                "@type": "City",
-                "name": f"{city}, FL",
-                "containedInPlace": {
-                    "@type": "AdministrativeArea",
-                    "name": f"{county}, Florida" if "County" in county else f"{county}, Florida",
-                },
-            }
-        else:
-            project_node["locationCreated"] = {
-                "@type": "AdministrativeArea",
-                "name": f"{county}, Florida" if "Florida" not in county else county,
-            }
+        project_node["locationCreated"] = gallery_location_created(
+            facts.get("city") or "",
+            facts.get("county") or "Pinellas County",
+        )
         worker_name = facts.get("worker") or ""
         worker_key = facts.get("workerKey") or ""
         if worker_name and not worker_name.lower().startswith("a knight"):

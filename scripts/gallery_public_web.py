@@ -15,9 +15,10 @@ _PRIVATE_TERMS_RE = re.compile(
     re.I,
 )
 _STREET_RE = re.compile(
-    r"\b\d{1,6}\s+(?:[NSEW]\.?\s+)?(?:[A-Za-z0-9.'-]+\s+){0,7}"
+    r"\b\d{1,6}\s+(?:[NSEW]\.?\s+)?(?:[A-Za-z0-9.'-]+\s+){1,7}"
     r"(?:street|st|avenue|ave|drive|dr|road|rd|lane|ln|boulevard|blvd|"
-    r"court|ct|way|place|pl|terrace|ter|circle|cir)\b[^,;]*",
+    r"court|ct|way|place|pl|terrace|ter|circle|cir)\b\.?"
+    r"(?:\s*(?:apt|apartment|unit|suite|ste|lot|#)\.?\s*[A-Za-z0-9-]+)?",
     re.I,
 )
 _EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
@@ -37,6 +38,17 @@ _ALLOWED_RATES = (
     "$150 first hour and $75 after",
     "$200 and $100",
 )
+
+
+def alt_place_phrase(city: str = "", county: str = "") -> str:
+    """Return concise location phrase for gallery image alt text."""
+    clean_city = str(city or "").strip()
+    if clean_city:
+        return f"{clean_city} FL"
+    clean_county = str(county or "").strip()
+    if clean_county:
+        return f"{clean_county} FL"
+    return "Pinellas County FL"
 
 
 def strip_html_words(html: str) -> int:

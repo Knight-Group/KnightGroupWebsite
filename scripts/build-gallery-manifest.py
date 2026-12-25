@@ -8,12 +8,11 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image
-
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from gallery_public_web import alt_place_phrase  # noqa: E402
 from io_guards import atomic_write_json  # noqa: E402
 
 ROOT = SCRIPT_DIR.parent
@@ -441,6 +440,8 @@ def convert_sources() -> int:
         target = path.with_suffix(".webp")
         if target.exists() and target.stat().st_mtime >= path.stat().st_mtime:
             continue
+        from PIL import Image
+
         with Image.open(path) as image:
             if image.mode in ("RGBA", "LA", "P"):
                 image = image.convert("RGBA")
@@ -482,13 +483,14 @@ def build_image_entry(filename: str) -> dict:
             meta.setdefault(key, anchor.get(key))
 
     title = meta.get("title", title_from_filename(filename))
+    place = alt_place_phrase(meta.get("cityName") or "", meta.get("countyName") or "")
     entry = {
         "src": f"GalleryImages/{filename}",
         "filename": filename,
         "group": meta.get("group", progression_key(filename)),
         "step": meta.get("step", infer_step(filename)),
         "title": title,
-        "seoAlt": f"{title} — handyman project photo in Pinellas County FL by Knight Group",
+        "seoAlt": f"{title} — handyman project photo in {place} by Knight Group",
         "description": meta.get(
             "description",
             "Completed handyman work from a Knight Group project in Pinellas County.",
