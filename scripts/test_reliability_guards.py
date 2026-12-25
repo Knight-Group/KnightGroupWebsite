@@ -1468,6 +1468,113 @@ class SchemaGraphVerificationTests(unittest.TestCase):
         self.assertEqual(mod.main(["--check", "--quiet"]), 0)
 
 
+class AuditMetaLengthsTests(unittest.TestCase):
+    @staticmethod
+    def _page_html(title: str, description: str | None) -> str:
+        meta = f'<meta name="description" content="{description}">' if description is not None else ""
+        return f"<!DOCTYPE html><html lang='en'><head><title>{title}</title>{meta}</head><body></body></html>"
+
+    def test_excludes_seo_geo_proof_fragments_and_checks_relative_paths(self) -> None:
+        mod = _load_script("audit-meta-lengths.py", "test_audit_meta_fragments")
+        with tempfile.TemporaryDirectory() as tmp:
+            # Put repo inside an ancestor named "admin" to prove relative-path skip logic works
+            root = Path(tmp) / "admin" / "repo"
+            (root / "seo" / "geo-proof").mkdir(parents=True)
+            (root / "seo" / "geo-proof" / "clearwater-handyman.html").write_text(
+                "<section><h2>Recent Clearwater handyman jobs</h2></section>",
+                encoding="utf-8",
+            )
+            valid_desc = (
+                "Knight Group handyman services in Safety Harbor and Pinellas County, Florida. "
+                "Free written quotes from photos with clear scope."
+            )
+            (root / "about.html").write_text(
+                self._page_html("About Knight Group | Handyman", valid_desc),
+                encoding="utf-8",
+            )
+            with mock.patch.object(mod, "ROOT", root):
+                result = mod.audit_meta_lengths(root)
+                self.assertEqual(result["audited_pages"], 1)
+                self.assertEqual(result["missing_desc"], [])
+                self.assertEqual(mod.main(["--quiet"]), 0)
+
+    def test_fails_closed_on_missing_short_long_title_bad_and_zero_pages(self) -> None:
+        mod = _load_script("audit-meta-lengths.py", "test_audit_meta_failures")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Empty repo fails closed
+            with mock.patch.object(mod, "ROOT", root):
+                self.assertEqual(mod.main(["--quiet"]), 1)
+
+            (root / "missing.html").write_text(self._page_html("Valid Title", None), encoding="utf-8")
+            (root / "short.html").write_text(
+                self._page_html("Valid Title", "Too short description."),
+                encoding="utf-8",
+            )
+            (root / "long.html").write_text(
+                self._page_html("X" * 65, "A" * 160),
+                encoding="utf-8",
+            )
+            (root / "bad.html").write_text(
+                self._page_html(
+                    "Valid Title",
+                    "Handyman services in Memphis, TN with a long enough description to stay cleanly within length bounds while tripping the bad pattern check.",
+                ),
+                encoding="utf-8",
+            )
+            result = mod.audit_meta_lengths(root)
+            self.assertEqual(result["audited_pages"], 4)
+            self.assertEqual(result["missing_desc"], ["missing.html"])
+            self.assertEqual(result["desc_short"], [("short.html", 22)])
+            self.assertEqual(result["desc_long"], [("long.html", 160)])
+            self.assertEqual(result["title_long"], [("long.html", 65)])
+            self.assertEqual(len(result["desc_bad"]), 1)
+            with mock.patch.object(mod, "ROOT", root):
+                self.assertEqual(mod.main(["--quiet"]), 1)
+
+    def test_policy_pages_meta_descriptions_are_trimmed_and_synced(self) -> None:
+        root = SCRIPT_DIR.parent
+        meta_json = json.loads((root / "seo" / "meta-descriptions.json").read_text(encoding="utf-8"))
+        by_path = {entry["path"]: entry["description"] for entry in meta_json.get("pages", [])}
+
+        for rel in ("PolicyPages/returnpolicy.html", "PolicyPages/terms.html"):
+            html_text = (root / rel).read_text(encoding="utf-8")
+            desc = re.search(r'<meta name="description" content="([^"]*)"', html_text, re.I)
+            og_desc = re.search(r'<meta property="og:description" content="([^"]*)"', html_text, re.I)
+            tw_desc = re.search(r'<meta name="twitter:description" content="([^"]*)"', html_text, re.I)
+            self.assertIsNotNone(desc, rel)
+            self.assertIsNotNone(og_desc, rel)
+            self.assertIsNotNone(tw_desc, rel)
+            assert desc is not None and og_desc is not None and tw_desc is not None
+            value = desc.group(1)
+            self.assertGreaterEqual(len(value), 120, rel)
+            self.assertLessEqual(len(value), 159, rel)
+            self.assertEqual(og_desc.group(1), value, rel)
+            self.assertEqual(tw_desc.group(1), value, rel)
+            self.assertEqual(by_path.get(rel), value, rel)
+            ld_match = re.search(
+                r'<script type="application/ld\+json">\s*(.*?)\s*</script>',
+                html_text,
+                re.S | re.I,
+            )
+            self.assertIsNotNone(ld_match, rel)
+            assert ld_match is not None
+            graph = json.loads(ld_match.group(1)).get("@graph", [])
+            webpage_nodes = [n for n in graph if isinstance(n, dict) and n.get("@type") == "WebPage"]
+            self.assertEqual(len(webpage_nodes), 1, rel)
+            self.assertEqual(webpage_nodes[0].get("description"), value, rel)
+
+    def test_ci_workflow_gates_audit_meta_lengths(self) -> None:
+        workflow = (SCRIPT_DIR.parent / ".github" / "workflows" / "static-site.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("python -B scripts/audit-meta-lengths.py", workflow)
+
+    def test_live_repo_passes_audit_meta_lengths(self) -> None:
+        mod = _load_script("audit-meta-lengths.py", "test_audit_meta_live")
+        self.assertEqual(mod.main(["--quiet"]), 0)
+
+
 class WindowsSubprocessHygieneTests(unittest.TestCase):
     HARDENED_SCRIPTS = (
         "build-sitemap.py",
