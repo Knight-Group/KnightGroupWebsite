@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Unit tests for reliability guards, fail-closed checks, atomic JSON I/O, and Windows subprocess hygiene."""
+
+from __future__ import annotations
+
+import ast
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import io_guards  # noqa: E402
+
+
+def _load_script(filename: str, module_name: str):
+    path = SCRIPT_DIR / filename
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class AtomicIoTests(unittest.TestCase):
+    def test_atomic_write_json_replaces_without_temp_residue(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "manifest.json"
+            target.write_text('{"old": true}\n', encoding="utf-8")
+
+            io_guards.atomic_write_json(target, {"new": 42}, indent=2)
+
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), {"new": 42})
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["manifest.json"])
+
+    def test_atomic_write_json_preserves_target_on_serialization_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "state.json"
+            target.write_text('{"keep": 1}\n', encoding="utf-8")
+
+            with self.assertRaises(TypeError):
+                io_guards.atomic_write_json(target, {"bad": {1, 2, 3}})
+
+            self.assertEqual(target.read_text(encoding="utf-8"), '{"keep": 1}\n')
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["state.json"])
+
+    def test_atomic_write_text_cleans_up_temp_on_replace_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "page.html"
+            target.write_text("original", encoding="utf-8")
+
+            with mock.patch("io_guards.os.replace", side_effect=OSError("simulated replace error")):
+                with self.assertRaises(OSError):
+                    io_guards.atomic_write_text(target, "updated")
+
+            self.assertEqual(target.read_text(encoding="utf-8"), "original")
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["page.html"])
+
+    def test_atomic_write_bytes_replaces_cleanly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "sitemap.xml"
+            target.write_bytes(b"old")
+
+            io_guards.atomic_write_bytes(target, b"<?xml version='1.0' encoding='UTF-8'?>\n<urlset />")
+
+            self.assertIn(b"<urlset />", target.read_bytes())
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["sitemap.xml"])
+
+
+class BuildSitemapGuardTests(unittest.TestCase):
+    def test_load_state_returns_empty_when_missing(self) -> None:
+        mod = _load_script("build-sitemap.py", "test_build_sitemap_missing")
+        with tempfile.TemporaryDirectory() as tmp:
+            mod.LASTMOD_STATE = Path(tmp) / "missing.json"
+            mod._state = None
+            self.assertEqual(mod._load_state(), {})
+
+    def test_load_state_fails_closed_on_corrupt_json(self) -> None:
+        mod = _load_script("build-sitemap.py", "test_build_sitemap_corrupt")
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "sitemap-lastmod.json"
+            state_path.write_text("{corrupt json", encoding="utf-8")
+            mod.LASTMOD_STATE = state_path
+            mod._state = None
+            with self.assertRaises(RuntimeError):
+                mod._load_state()
+
+    def test_load_state_fails_closed_on_non_dict_json(self) -> None:
+        mod = _load_script("build-sitemap.py", "test_build_sitemap_list")
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "sitemap-lastmod.json"
+            state_path.write_text("[]", encoding="utf-8")
+            mod.LASTMOD_STATE = state_path
+            mod._state = None
+            with self.assertRaises(RuntimeError):
+                mod._load_state()
+
+    def test_main_fails_closed_on_missing_or_empty_manifest(self) -> None:
+        mod = _load_script("build-sitemap.py", "test_build_sitemap_manifest")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            mod.MANIFEST = tmp_dir / "missing-manifest.json"
+            mod.SITEMAP = tmp_dir / "sitemap.xml"
+            mod.LASTMOD_STATE = tmp_dir / "sitemap-lastmod.json"
+            mod._state = None
+            with self.assertRaises(SystemExit):
+                mod.main()
+            self.assertFalse(mod.SITEMAP.exists())
+
+            mod.MANIFEST.write_text('{"pages": []}', encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                mod.main()
+            self.assertFalse(mod.SITEMAP.exists())
+
+    def test_main_writes_sitemap_and_state_atomically_and_idempotently(self) -> None:
+        mod = _load_script("build-sitemap.py", "test_build_sitemap_idempotent")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            (tmp_dir / "index.html").write_text("<html><body>Home</body></html>\n", encoding="utf-8")
+            (tmp_dir / "custom-page.html").write_text("<html><body>Custom</body></html>\n", encoding="utf-8")
+            seo_dir = tmp_dir / "seo"
+            seo_dir.mkdir()
+            manifest_path = seo_dir / "page-manifest.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "pages": [
+                            {
+                                "path": "custom-page.html",
+                                "canonical": "https://www.knightgroup.com/custom-page",
+                                "priority": "0.80",
+                                "indexable": True,
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            mod.ROOT = tmp_dir
+            mod.MANIFEST = manifest_path
+            mod.SITEMAP = tmp_dir / "sitemap.xml"
+            mod.LASTMOD_STATE = seo_dir / "sitemap-lastmod.json"
+            mod._state = None
+            mod._state_dirty = False
+            mod._git_ok = False
+
+            self.assertEqual(mod.main(), 0)
+            first_xml = mod.SITEMAP.read_bytes()
+            first_state = mod.LASTMOD_STATE.read_bytes()
+            self.assertTrue(first_xml.startswith(b"<?xml version='1.0' encoding='UTF-8'?>"))
+            self.assertIn(b"https://www.knightgroup.com/custom-page", first_xml)
+
+            mod._state = None
+            mod._state_dirty = False
+            self.assertEqual(mod.main(), 0)
+            self.assertEqual(mod.SITEMAP.read_bytes(), first_xml)
+            self.assertEqual(mod.LASTMOD_STATE.read_bytes(), first_state)
+            self.assertEqual([p.name for p in seo_dir.iterdir() if p.suffix == ".tmp"], [])
+            self.assertEqual([p.name for p in tmp_dir.iterdir() if p.suffix == ".tmp"], [])
+
+
+class SyncGalleryHubGuardTests(unittest.TestCase):
+    def test_load_manifest_titles_fails_closed_on_corrupt_manifest(self) -> None:
+        mod = _load_script("sync-gallery-hub.py", "test_sync_gallery_hub")
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "gallery-manifest.json"
+            mod.MANIFEST_JSON = manifest
+            self.assertEqual(mod.load_manifest_titles(), {})
+
+            manifest.write_text("{broken", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                mod.load_manifest_titles()
+
+            manifest.write_text('{"groups": "not-a-list"}', encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                mod.load_manifest_titles()
+
+            manifest.write_text(
+                json.dumps({"groups": [{"id": "fence-job", "title": "Fence repair"}]}),
+                encoding="utf-8",
+            )
+            self.assertEqual(mod.load_manifest_titles(), {"fence-job": "Fence repair"})
+
+
+class BuildGalleryManifestGuardTests(unittest.TestCase):
+    def test_merge_dispatch_catalog_fails_closed_on_bad_shape(self) -> None:
+        mod = _load_script("build-gallery-manifest.py", "test_build_gallery_manifest_shape")
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "dispatch-gallery-catalog.json"
+            mod.DISPATCH_CATALOG_PATH = catalog
+
+            catalog.write_text("[]", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                mod.merge_dispatch_catalog()
+
+            catalog.write_text('{"bad.webp": "not-an-object"}', encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                mod.merge_dispatch_catalog()
+
+    def test_main_refuses_empty_manifest_overwrite(self) -> None:
+        mod = _load_script("build-gallery-manifest.py", "test_build_gallery_manifest_empty")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            manifest = tmp_dir / "gallery-manifest.json"
+            manifest.write_text('{"keep": true}\n', encoding="utf-8")
+            mod.GALLERY_DIR = tmp_dir
+            mod.MANIFEST_PATH = manifest
+            mod.DISPATCH_CATALOG_PATH = tmp_dir / "missing.json"
+            with self.assertRaises(SystemExit):
+                mod.main()
+            self.assertEqual(manifest.read_text(encoding="utf-8"), '{"keep": true}\n')
+
+
+class SeoAuditGuardTests(unittest.TestCase):
+    def test_manifest_issues_fails_closed_when_missing(self) -> None:
+        mod = _load_script("seo-audit.py", "test_seo_audit")
+        with tempfile.TemporaryDirectory() as tmp:
+            mod.ROOT = Path(tmp)
+            self.assertEqual(mod.manifest_issues(), 1)
+            self.assertEqual(mod.run_script("does-not-exist.py"), 1)
+
+
+class WindowsSubprocessHygieneTests(unittest.TestCase):
+    HARDENED_SCRIPTS = (
+        "build-sitemap.py",
+        "validate-static-site.py",
+        "seo-audit.py",
+        "build-before-after-composite.py",
+        "build-homepage-job-carousel.py",
+    )
+
+    def test_hardened_scripts_pass_creationflags_on_every_subprocess_call(self) -> None:
+        for script_name in self.HARDENED_SCRIPTS:
+            path = SCRIPT_DIR / script_name
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            found_call = False
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.Call):
+                    continue
+                fn = node.func
+                if (
+                    isinstance(fn, ast.Attribute)
+                    and isinstance(fn.value, ast.Name)
+                    and fn.value.id == "subprocess"
+                    and fn.attr in {"run", "Popen", "check_output", "check_call", "call"}
+                ):
+                    found_call = True
+                    kw_names = {kw.arg for kw in node.keywords}
+                    self.assertIn(
+                        "creationflags",
+                        kw_names,
+                        f"{script_name}:{node.lineno} missing creationflags on subprocess.{fn.attr}",
+                    )
+            self.assertTrue(found_call, f"Expected subprocess call in {script_name}")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

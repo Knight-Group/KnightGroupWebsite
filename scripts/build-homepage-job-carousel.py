@@ -6,10 +6,18 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from io_guards import atomic_write_text  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 MANIFEST_PATH = ROOT / "GalleryImages" / "gallery-manifest.json"
 INDEX_PATH = ROOT / "index.html"
 
@@ -143,7 +151,7 @@ def patch_index(cards_html: str) -> None:
         index_html,
         count=1,
     )
-    INDEX_PATH.write_text(updated, encoding="utf-8")
+    atomic_write_text(INDEX_PATH, updated, encoding="utf-8")
 
 
 def main() -> int:
@@ -152,10 +160,12 @@ def main() -> int:
     if card_count < 6:
         raise RuntimeError(f"Expected at least 6 carousel cards, got {card_count}")
     patch_index(cards_html)
-    import subprocess
-    import sys
 
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "verify-homepage-carousel.py")], check=True)
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "verify-homepage-carousel.py")],
+        check=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     print(f"Wrote {card_count} homepage job carousel cards to {INDEX_PATH.relative_to(ROOT)}")
     return 0
 

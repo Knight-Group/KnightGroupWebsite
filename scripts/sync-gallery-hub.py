@@ -20,7 +20,13 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from io_guards import atomic_write_text  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 GALLERIES_HTML = ROOT / "galleries.html"
 GALLERY_DIR = ROOT / "gallery"
 MANIFEST_JSON = ROOT / "GalleryImages" / "gallery-manifest.json"
@@ -40,13 +46,21 @@ def load_manifest_titles() -> dict[str, str]:
         return titles
     try:
         data = json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))
-        for g in data.get("groups", []):
-            gid = (g.get("id") or "").strip()
-            title = (g.get("title") or "").strip()
-            if gid and title:
-                titles[gid] = title
-    except Exception:
-        pass
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            f"Failed to load gallery manifest {MANIFEST_JSON}: {exc}"
+        ) from exc
+    if not isinstance(data, dict) or not isinstance(data.get("groups"), list):
+        raise RuntimeError(
+            f"Invalid gallery manifest structure in {MANIFEST_JSON}: expected object with 'groups' list"
+        )
+    for g in data["groups"]:
+        if not isinstance(g, dict):
+            continue
+        gid = (g.get("id") or "").strip()
+        title = (g.get("title") or "").strip()
+        if gid and title:
+            titles[gid] = title
     return titles
 
 
@@ -129,7 +143,7 @@ def main() -> int:
         return 0
 
     if original != updated:
-        GALLERIES_HTML.write_text(updated, encoding="utf-8", newline="\n")
+        atomic_write_text(GALLERIES_HTML, updated, encoding="utf-8", newline="\n")
         print(f"Updated galleries.html: {total_pages} total gallery pages, {generated_count} in GALLERY-INDEX, {len(orphans)} orphans.")
     else:
         print(f"Unchanged galleries.html: {total_pages} total gallery pages, {generated_count} in GALLERY-INDEX, {len(orphans)} orphans.")

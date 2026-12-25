@@ -8,6 +8,8 @@ const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const ACCOUNTS_API = 'https://mybusinessaccountmanagement.googleapis.com/v1/accounts';
 const LOCATIONS_API_ROOT = 'https://mybusinessbusinessinformation.googleapis.com/v1';
 const REVIEWS_API_ROOT = 'https://mybusiness.googleapis.com/v4';
+const FETCH_TIMEOUT_MS = 20_000;
+const MAX_PAGES = 50;
 const ROOT = path.resolve(__dirname, '..');
 const OUTPUT_PATH = path.join(ROOT, 'data', 'google-reviews.json');
 const ENTITY_PATH = path.join(ROOT, 'seo', 'knight-group-business-entity.json');
@@ -110,8 +112,45 @@ function normalizeLocationName(input) {
     return input.startsWith('locations/') ? input : `locations/${input}`;
 }
 
+function writeFileAtomicSync(filePath, content, encoding = 'utf8') {
+    const dir = path.dirname(filePath);
+    fs.mkdirSync(dir, { recursive: true });
+    const tmpPath = path.join(
+        dir,
+        `.${path.basename(filePath)}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`
+    );
+    let fd;
+    try {
+        fd = fs.openSync(tmpPath, 'wx');
+        fs.writeFileSync(fd, content, encoding);
+        fs.fsyncSync(fd);
+        fs.closeSync(fd);
+        fd = undefined;
+        fs.renameSync(tmpPath, filePath);
+    } catch (error) {
+        if (fd !== undefined) {
+            try {
+                fs.closeSync(fd);
+            } catch (_) {
+                // Ignore close error during failure cleanup.
+            }
+        }
+        try {
+            fs.unlinkSync(tmpPath);
+        } catch (_) {
+            // Ignore cleanup error if temp file was not created.
+        }
+        throw error;
+    }
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) {
+    const signal = options.signal || AbortSignal.timeout(timeoutMs);
+    return fetch(url, { ...options, signal });
+}
+
 async function apiGet(url, accessToken) {
-    const response = await fetch(url, {
+    const response = await fetchWithTimeout(url, {
         headers: {
             Authorization: `Bearer ${accessToken}`,
             Accept: 'application/json'
@@ -139,7 +178,7 @@ async function getAccessToken() {
         grant_type: 'refresh_token'
     });
 
-    const response = await fetch(OAUTH_TOKEN_URL, {
+    const response = await fetchWithTimeout(OAUTH_TOKEN_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body
@@ -156,9 +195,16 @@ async function getAccessToken() {
 
 async function listAllLocations(accessToken, accountName) {
     const locations = [];
+    const seenTokens = new Set();
     let pageToken = '';
+    let pages = 0;
 
     do {
+        pages += 1;
+        if (pages > MAX_PAGES) {
+            throw new Error(`GBP locations pagination exceeded MAX_PAGES (${MAX_PAGES}); aborting fail-closed.`);
+        }
+
         const query = new URLSearchParams({
             readMask: 'name,title,metadata'
         });
@@ -169,7 +215,14 @@ async function listAllLocations(accessToken, accountName) {
 
         const payload = await apiGet(`${LOCATIONS_API_ROOT}/${accountName}/locations?${query.toString()}`, accessToken);
         locations.push(...(payload.locations || []));
-        pageToken = payload.nextPageToken || '';
+        const nextToken = payload.nextPageToken || '';
+        if (nextToken) {
+            if (seenTokens.has(nextToken)) {
+                throw new Error(`GBP locations pagination repeated pageToken "${nextToken}"; aborting fail-closed.`);
+            }
+            seenTokens.add(nextToken);
+        }
+        pageToken = nextToken;
     } while (pageToken);
 
     return locations;
@@ -179,7 +232,13 @@ function selectAccount(accounts) {
     const preferred = normalizeAccountName(process.env.GBP_ACCOUNT_NAME || process.env.GBP_ACCOUNT_ID);
     if (preferred) {
         const exact = accounts.find((a) => a.name === preferred);
-        if (exact) return exact;
+        if (!exact) {
+            throw new Error(
+                `Configured GBP account ${preferred} not found in accessible accounts. ` +
+                `Available accounts: ${accounts.map((a) => `${a.name} (${a.accountName || 'no-label'})`).join(', ')}`
+            );
+        }
+        return exact;
     }
 
     if (accounts.length === 1) {
@@ -231,13 +290,30 @@ function assertKnightGroupLocation(location) {
             'Use KNIGHTGROUP_GBP_LOCATION_NAME or KG_GBP_LOCATION_ID.'
         );
     }
+    const explicitPreferred = knightGroupLocationNameFromEnv();
+    const normalizedName = normalizeLocationName(location.name);
+    const title = String(location.title || '').trim().toLowerCase();
+    const matchesExplicit = Boolean(explicitPreferred && normalizedName === explicitPreferred);
+    const matchesBrandTitle = title.includes('knight group');
+    if (!matchesExplicit && !matchesBrandTitle) {
+        throw new Error(
+            `Refusing to sync unverified location "${location.title || location.name}" onto the Knight Group site. ` +
+            'Expected title containing "Knight Group" or an explicit KNIGHTGROUP_GBP_LOCATION_NAME match.'
+        );
+    }
 }
 
 function selectLocation(locations) {
     const preferred = knightGroupLocationNameFromEnv();
     if (preferred) {
         const exact = locations.find((l) => l.name === preferred);
-        if (exact) return exact;
+        if (!exact) {
+            throw new Error(
+                `Configured Knight Group GBP location ${preferred} not found. ` +
+                `Available locations: ${locations.map((l) => `${l.name} (${l.title || 'no-title'})`).join(', ')}`
+            );
+        }
+        return exact;
     }
 
     const exactTitle = locations.find((l) => String(l.title || '').trim().toLowerCase() === 'knight group');
@@ -260,11 +336,18 @@ function selectLocation(locations) {
 
 async function listAllReviews(accessToken, accountName, locationName) {
     const reviews = [];
+    const seenTokens = new Set();
     let pageToken = '';
+    let pages = 0;
     let totalReviewCount = null;
     let averageRating = null;
 
     do {
+        pages += 1;
+        if (pages > MAX_PAGES) {
+            throw new Error(`GBP reviews pagination exceeded MAX_PAGES (${MAX_PAGES}); aborting fail-closed.`);
+        }
+
         const query = new URLSearchParams({ pageSize: '50' });
         if (pageToken) {
             query.set('pageToken', pageToken);
@@ -279,7 +362,14 @@ async function listAllReviews(accessToken, accountName, locationName) {
         if (payload.averageRating != null) {
             averageRating = Number(payload.averageRating);
         }
-        pageToken = payload.nextPageToken || '';
+        const nextToken = payload.nextPageToken || '';
+        if (nextToken) {
+            if (seenTokens.has(nextToken)) {
+                throw new Error(`GBP reviews pagination repeated pageToken "${nextToken}"; aborting fail-closed.`);
+            }
+            seenTokens.add(nextToken);
+        }
+        pageToken = nextToken;
     } while (pageToken);
 
     return { reviews, totalReviewCount, averageRating };
@@ -383,10 +473,42 @@ function looksLikeServiceDisabled(error) {
     return msg.includes('SERVICE_DISABLED') || msg.includes('API has not been used') || msg.includes('it is disabled');
 }
 
+function assertValidReviewPayload(payload, { existingFeedPath = OUTPUT_PATH, allowCountDrop = process.env.GBP_ALLOW_COUNT_DROP === '1' } = {}) {
+    if (!payload || typeof payload !== 'object') {
+        throw new Error('Refusing to write empty or non-object review payload.');
+    }
+    const ratingValue = Number(payload.ratingValue);
+    if (!Number.isFinite(ratingValue) || ratingValue < 1 || ratingValue > 5) {
+        throw new Error(`Refusing to write invalid ratingValue: ${payload.ratingValue}`);
+    }
+    const reviewCount = Number(payload.reviewCount);
+    if (!Number.isInteger(reviewCount) || reviewCount <= 0) {
+        throw new Error(`Refusing to write invalid reviewCount: ${payload.reviewCount}`);
+    }
+    if (!Array.isArray(payload.reviews) || payload.reviews.length === 0) {
+        throw new Error('Refusing to write review feed with zero reviews.');
+    }
+    if (!allowCountDrop && existingFeedPath && fs.existsSync(existingFeedPath)) {
+        let existing;
+        try {
+            existing = JSON.parse(fs.readFileSync(existingFeedPath, 'utf8'));
+        } catch (error) {
+            throw new Error(`Existing review feed at ${existingFeedPath} is unreadable/corrupt JSON: ${error.message}`);
+        }
+        const prevCount = Number(existing && existing.reviewCount);
+        if (Number.isInteger(prevCount) && prevCount >= 5 && reviewCount < Math.floor(prevCount * 0.5)) {
+            throw new Error(
+                `Refusing suspicious reviewCount drop from ${prevCount} to ${reviewCount}. ` +
+                'Set GBP_ALLOW_COUNT_DROP=1 to override intentionally.'
+            );
+        }
+    }
+}
+
 async function apiPatch(url, accessToken, body, updateMask) {
     const target = new URL(url);
     target.searchParams.set('updateMask', updateMask);
-    const response = await fetch(target, {
+    const response = await fetchWithTimeout(target, {
         method: 'PATCH',
         headers: {
             Authorization: `Bearer ${accessToken}`,
@@ -435,9 +557,9 @@ async function syncRegularHours(accessToken, location, dryRun) {
     return updated.regularHours || CANONICAL_REGULAR_HOURS;
 }
 
-function writeEntityRating(payload, dryRun) {
-    if (!fs.existsSync(ENTITY_PATH)) return;
-    const entity = JSON.parse(fs.readFileSync(ENTITY_PATH, 'utf8'));
+function writeEntityRating(payload, dryRun, entityPath = ENTITY_PATH) {
+    if (!fs.existsSync(entityPath)) return;
+    const entity = JSON.parse(fs.readFileSync(entityPath, 'utf8'));
     entity.aggregateRating = entity.aggregateRating || { '@type': 'AggregateRating' };
     entity.aggregateRating.ratingValue = Number(payload.ratingValue).toFixed(1);
     entity.aggregateRating.reviewCount = String(payload.reviewCount);
@@ -447,10 +569,10 @@ function writeEntityRating(payload, dryRun) {
         console.log('[dry-run] Would set entity aggregateRating to', entity.aggregateRating.ratingValue, entity.aggregateRating.reviewCount);
         return;
     }
-    fs.writeFileSync(ENTITY_PATH, `${JSON.stringify(entity, null, 2)}\n`, 'utf8');
+    writeFileAtomicSync(entityPath, `${JSON.stringify(entity, null, 2)}\n`, 'utf8');
 }
 
-function writeHomeReviews(payload, dryRun) {
+function writeHomeReviews(payload, dryRun, homeReviewsPath = HOME_REVIEWS_PATH) {
     const picked = (payload.reviews || [])
         .filter((review) => review.text)
         .slice(0, 3)
@@ -470,7 +592,7 @@ function writeHomeReviews(payload, dryRun) {
         console.log('[dry-run] Would write', picked.length, 'schema reviews');
         return;
     }
-    fs.writeFileSync(HOME_REVIEWS_PATH, `${JSON.stringify(picked, null, 2)}\n`, 'utf8');
+    writeFileAtomicSync(homeReviewsPath, `${JSON.stringify(picked, null, 2)}\n`, 'utf8');
 }
 
 function applyReviewCountToHtml(rootDir, payload, dryRun) {
@@ -500,22 +622,23 @@ function applyReviewCountToHtml(rootDir, payload, dryRun) {
         next = next.replace(/Google rating\s+\d+ reviews/g, `Google rating  ${count} reviews`);
         if (next !== original) {
             changed += 1;
-            if (!dryRun) fs.writeFileSync(file, next, 'utf8');
+            if (!dryRun) writeFileAtomicSync(file, next, 'utf8');
         }
     }
     console.log(`${dryRun ? '[dry-run] Would update' : 'Updated'} ${changed} HTML files with ${rating} / ${count} reviews.`);
 }
 
-function writeOutput(payload, dryRun) {
+function writeOutput(payload, dryRun, outputPath = OUTPUT_PATH) {
+    assertValidReviewPayload(payload, { existingFeedPath: outputPath });
     const json = `${JSON.stringify(payload, null, 2)}\n`;
     if (dryRun) {
-        console.log('[dry-run] Would write', OUTPUT_PATH);
+        console.log('[dry-run] Would write', outputPath);
         console.log('[dry-run] reviewCount =', payload.reviewCount, 'ratingValue =', payload.ratingValue);
         return;
     }
 
-    fs.writeFileSync(OUTPUT_PATH, json, 'utf8');
-    console.log('Wrote review feed:', OUTPUT_PATH);
+    writeFileAtomicSync(outputPath, json, 'utf8');
+    console.log('Wrote review feed:', outputPath);
     console.log('reviewCount =', payload.reviewCount, 'ratingValue =', payload.ratingValue);
 }
 
@@ -532,6 +655,7 @@ async function run() {
     if (applyOnly) {
         const feedPath = path.join(applyRoot, 'data', 'google-reviews.json');
         const payload = JSON.parse(fs.readFileSync(feedPath, 'utf8'));
+        assertValidReviewPayload(payload, { existingFeedPath: null });
         applyReviewCountToHtml(applyRoot, payload, dryRun);
         return;
     }
@@ -587,6 +711,7 @@ async function run() {
 
     const listed = await listAllReviews(accessToken, accountName, location.name);
     const payload = buildPayload(listed.reviews, location, listed);
+    assertValidReviewPayload(payload);
 
     writeOutput(payload, dryRun);
     writeEntityRating(payload, dryRun);
@@ -600,16 +725,37 @@ async function run() {
     }
 }
 
-run().catch((error) => {
-    if (looksLikeServiceDisabled(error)) {
-        const activationUrl = extractActivationUrl(error) ||
-            'https://console.cloud.google.com/apis/library/mybusiness.googleapis.com';
-        console.error(
-            'GBP review sync failed: enable Business Profile APIs in GCP. ' +
-            `See: ${activationUrl}`
-        );
-    } else {
-        console.error('GBP review sync failed:', error.message || error);
-    }
-    process.exitCode = 1;
-});
+module.exports = {
+    FETCH_TIMEOUT_MS,
+    MAX_PAGES,
+    writeFileAtomicSync,
+    fetchWithTimeout,
+    apiGet,
+    listAllLocations,
+    listAllReviews,
+    selectAccount,
+    selectLocation,
+    assertKnightGroupLocation,
+    assertValidReviewPayload,
+    buildPayload,
+    writeOutput,
+    writeEntityRating,
+    writeHomeReviews,
+    applyReviewCountToHtml,
+};
+
+if (require.main === module) {
+    run().catch((error) => {
+        if (looksLikeServiceDisabled(error)) {
+            const activationUrl = extractActivationUrl(error) ||
+                'https://console.cloud.google.com/apis/library/mybusiness.googleapis.com';
+            console.error(
+                'GBP review sync failed: enable Business Profile APIs in GCP. ' +
+                `See: ${activationUrl}`
+            );
+        } else {
+            console.error('GBP review sync failed:', error.message || error);
+        }
+        process.exitCode = 1;
+    });
+}

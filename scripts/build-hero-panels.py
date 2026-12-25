@@ -3,13 +3,19 @@
 
 from __future__ import annotations
 
-import json
 import re
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from io_guards import atomic_write_json  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 SOURCE_DIR = ROOT / "hero images"
 OUTPUT_DIR = ROOT / "Images" / "hero-panels"
 MANIFEST_PATH = OUTPUT_DIR / "manifest.json"
@@ -92,7 +98,7 @@ def main() -> int:
         "mobileCount": 2,
         "images": images,
     }
-    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(MANIFEST_PATH, manifest, indent=2)
     print(f"Wrote {len(images)} hero panel image(s) to {MANIFEST_PATH.relative_to(ROOT)}")
     return 0
 

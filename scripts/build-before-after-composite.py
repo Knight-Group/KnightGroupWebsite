@@ -503,7 +503,12 @@ def main() -> int:
         cmd = [sys.executable, str(publish), "--basename", base]
         if args.deploy:
             cmd.append("--deploy")
-        subprocess.run(cmd, cwd=str(ROOT), check=True)
+        subprocess.run(
+            cmd,
+            cwd=str(ROOT),
+            check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
 
     return 0
 

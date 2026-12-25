@@ -5,11 +5,18 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from io_guards import atomic_write_json  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 GALLERY_DIR = ROOT / "GalleryImages"
 MANIFEST_PATH = GALLERY_DIR / "gallery-manifest.json"
 DISPATCH_CATALOG_PATH = ROOT / "scripts" / "dispatch-gallery-catalog.json"
@@ -539,8 +546,16 @@ def merge_dispatch_catalog() -> int:
     if not DISPATCH_CATALOG_PATH.is_file():
         return 0
     dispatch = json.loads(DISPATCH_CATALOG_PATH.read_text(encoding="utf-8"))
+    if not isinstance(dispatch, dict):
+        raise RuntimeError(
+            f"Invalid dispatch gallery catalog in {DISPATCH_CATALOG_PATH}: expected JSON object"
+        )
     added = 0
     for filename, meta in dispatch.items():
+        if not isinstance(meta, dict):
+            raise RuntimeError(
+                f"Invalid dispatch gallery catalog entry for {filename!r}: expected JSON object"
+            )
         if filename not in IMAGE_CATALOG:
             IMAGE_CATALOG[filename] = meta
             added += 1
@@ -563,6 +578,9 @@ def main() -> None:
             continue
         images.append(build_image_entry(filename))
 
+    if not images:
+        raise SystemExit(f"Refusing to write empty gallery manifest: no images found in {GALLERY_DIR}")
+
     groups = build_groups(images)
     manifest = {
         "generated": True,
@@ -570,7 +588,7 @@ def main() -> None:
         "groups": groups,
         "images": images,
     }
-    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(MANIFEST_PATH, manifest, indent=2)
 
     print(f"Converted {converted} source file(s) to WebP.")
     print(f"Wrote {len(groups)} project group(s) / {len(images)} image(s) to {MANIFEST_PATH.name}.")

@@ -8,7 +8,13 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from io_guards import atomic_write_json  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 MANIFEST = ROOT / "seo" / "page-manifest.json"
 
 BASE_REQUIREMENTS = {
@@ -166,9 +172,11 @@ def main() -> int:
             report.append({"page": rel_path, "status": "ok", "types": sorted(types), "issues": []})
 
     report_path = ROOT / "seo" / "schema-verification-report.json"
-    report_path.write_text(
-        json.dumps({"pages": report, "failed": failures, "checked": len(seen)}, indent=2),
-        encoding="utf-8",
+    atomic_write_json(
+        report_path,
+        {"pages": report, "failed": failures, "checked": len(seen)},
+        indent=2,
+        trailing_newline=False,
     )
     print(f"\nChecked {len(seen)} pages. Failures: {failures}")
     print(f"Report written to {report_path.relative_to(ROOT)}")

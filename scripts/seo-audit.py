@@ -16,7 +16,15 @@ SCRIPTS = ROOT / "scripts"
 
 def run_script(name: str) -> int:
     path = SCRIPTS / name
-    result = subprocess.run([sys.executable, str(path)], capture_output=True, text=True)
+    if not path.is_file():
+        print(f"ERROR: audit script missing: {path}", file=sys.stderr)
+        return 1
+    result = subprocess.run(
+        [sys.executable, str(path)],
+        capture_output=True,
+        text=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     out = (result.stdout or "") + (result.stderr or "")
     if out.strip():
         print(out.rstrip())
@@ -42,10 +50,15 @@ def title_issues() -> list[tuple[str, int, str]]:
 def manifest_issues() -> int:
     manifest_path = ROOT / "seo" / "page-manifest.json"
     if not manifest_path.is_file():
-        return 0
+        print(f"ERROR: missing required manifest {manifest_path}", file=sys.stderr)
+        return 1
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    pages = manifest.get("pages") if isinstance(manifest, dict) else None
+    if not isinstance(pages, list) or not pages:
+        print(f"ERROR: invalid or empty manifest {manifest_path}", file=sys.stderr)
+        return 1
     issues = 0
-    for page in manifest.get("pages", []):
+    for page in pages:
         path = ROOT / page["path"]
         if not path.is_file():
             issues += 1

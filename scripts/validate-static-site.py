@@ -245,6 +245,7 @@ def tracked_files() -> list[Path]:
         cwd=ROOT,
         check=True,
         capture_output=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     return [
         ROOT / item.decode("utf-8")

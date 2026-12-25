@@ -12,6 +12,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from io_guards import atomic_write_json  # noqa: E402
 from page_meta import clip_meta  # noqa: E402
 from seo_page_data import NICHE_SERVICES, PRICING_PAGES, TRUST_PAGES  # noqa: E402
 
@@ -202,7 +203,7 @@ def main() -> int:
         repaired += 1
         print(f"repaired: {path}")
 
-    META_PATH.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    atomic_write_json(META_PATH, data, indent=2, trailing_newline=False)
     print(f"Done. {repaired} descriptions repaired.")
     return 0
 

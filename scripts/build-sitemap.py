@@ -4,13 +4,21 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from io_guards import atomic_write_bytes, atomic_write_json  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 MANIFEST = ROOT / "seo" / "page-manifest.json"
 SITEMAP = ROOT / "sitemap.xml"
 BASE = "https://www.knightgroup.com"
@@ -57,10 +65,20 @@ _git_ok: bool | None = None
 def _load_state() -> dict[str, dict[str, str]]:
     global _state
     if _state is None:
-        try:
-            _state = json.loads(LASTMOD_STATE.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+        if not LASTMOD_STATE.exists():
             _state = {}
+        else:
+            try:
+                loaded = json.loads(LASTMOD_STATE.read_text(encoding="utf-8"))
+            except ValueError as exc:
+                raise RuntimeError(
+                    f"Corrupt sitemap lastmod state in {LASTMOD_STATE}: {exc}"
+                ) from exc
+            if not isinstance(loaded, dict):
+                raise RuntimeError(
+                    f"Invalid sitemap lastmod state in {LASTMOD_STATE}: expected JSON object"
+                )
+            _state = loaded
     return _state
 
 
@@ -86,7 +104,11 @@ def _git_available() -> bool:
         try:
             subprocess.run(
                 ["git", "rev-parse", "--git-dir"],
-                cwd=ROOT, capture_output=True, text=True, check=True,
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             _git_ok = True
         except (OSError, subprocess.CalledProcessError):
@@ -100,7 +122,11 @@ def _git_date(path: Path) -> str | None:
     try:
         out = subprocess.run(
             ["git", "log", "-1", "--format=%cs", "--", str(path.relative_to(ROOT))],
-            cwd=ROOT, capture_output=True, text=True, check=True,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return None
@@ -143,7 +169,7 @@ def _save_state(locs: set[str]) -> None:
     state = _load_state()
     pruned = {loc: state[loc] for loc in sorted(state) if loc in locs}
     if _state_dirty or pruned != state:
-        LASTMOD_STATE.write_text(json.dumps(pruned, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        atomic_write_json(LASTMOD_STATE, pruned, indent=1, sort_keys=True)
 
 
 def add_url(urlset: ET.Element, loc: str, priority: str, changefreq: str) -> None:
@@ -170,21 +196,28 @@ def main() -> int:
             add_url(urlset, loc, "0.86", "monthly")
             seen.add(loc)
 
-    if MANIFEST.exists():
-        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        for page in data.get("pages", []):
-            if not page.get("indexable", True):
-                continue
-            loc = page.get("canonical") or f"{BASE}/{page['path'].replace('.html', '')}"
-            if loc in seen:
-                continue
-            add_url(urlset, loc, page.get("priority", "0.75"), "monthly")
-            seen.add(loc)
+    if not MANIFEST.is_file():
+        raise SystemExit(f"Missing required page manifest: {MANIFEST}")
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    pages = data.get("pages") if isinstance(data, dict) else None
+    if not isinstance(pages, list) or not pages:
+        raise SystemExit(f"Invalid or empty page manifest: {MANIFEST}")
+
+    for page in pages:
+        if not page.get("indexable", True):
+            continue
+        loc = page.get("canonical") or f"{BASE}/{page['path'].replace('.html', '')}"
+        if loc in seen:
+            continue
+        add_url(urlset, loc, page.get("priority", "0.75"), "monthly")
+        seen.add(loc)
 
     _save_state(seen)
     tree = ET.ElementTree(urlset)
     ET.indent(tree, space="  ")
-    tree.write(SITEMAP, encoding="UTF-8", xml_declaration=True)
+    buf = io.BytesIO()
+    tree.write(buf, encoding="UTF-8", xml_declaration=True)
+    atomic_write_bytes(SITEMAP, buf.getvalue())
     print(f"Wrote {len(seen)} URLs to {SITEMAP.relative_to(ROOT)}")
     return 0
 
