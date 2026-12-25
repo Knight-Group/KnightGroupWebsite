@@ -22,7 +22,7 @@ if str(SCRIPT_DIR) not in sys.path:
 import io_guards  # noqa: E402
 import schema_graph  # noqa: E402
 import smm_paths  # noqa: E402
-from seo_page_data import TRUST_PAGES  # noqa: E402
+from seo_page_data import NICHE_SERVICES, TRUST_PAGES  # noqa: E402
 from urllib.parse import unquote, urlparse
 from xml.etree import ElementTree as ET
 
@@ -1281,6 +1281,181 @@ class SchemaGraphVerificationTests(unittest.TestCase):
         twice = schema_graph.replace_schema_blocks(once, graph)
         self.assertEqual(once, twice)
         self.assertIn("\n    <meta name=\"robots\" content=\"index, follow\">\n", once)
+
+    def test_service_catalog_and_niche_service_images_exist_on_disk(self) -> None:
+        repo_root = SCRIPT_DIR.parent
+        mod = _load_script("verify-schema-graph.py", "test_verify_schema_catalog_live")
+        catalog = json.loads((repo_root / "seo" / "service-catalog.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(catalog["services"]), 10)
+        for item in catalog["services"]:
+            image = str(item["image"])
+            self.assertTrue(
+                image.startswith("services/"),
+                f"Service {item['slug']!r} should use Images/services/* asset, got {image!r}",
+            )
+            self.assertTrue(
+                mod._exists_exact_case(repo_root, f"Images/{image}"),
+                f"Service catalog image missing on disk: Images/{image}",
+            )
+        self.assertEqual(mod.verify_service_catalog_images(root=repo_root), [])
+
+        for defn in NICHE_SERVICES:
+            payload = schema_graph.niche_service_payload(defn, "Sample description", root=repo_root)
+            self.assertTrue(
+                payload["image"].startswith("services/"),
+                f"Niche service {defn['slug']!r} should resolve into services/*, got {payload['image']!r}",
+            )
+            self.assertTrue(
+                mod._exists_exact_case(repo_root, f"Images/{payload['image']}"),
+                f"Resolved niche service image missing on disk: Images/{payload['image']}",
+            )
+
+        with self.assertRaises(FileNotFoundError):
+            schema_graph.resolve_service_image("nonexistent-service-hero.webp", root=repo_root)
+
+        uss = _load_script("upgrade-service-schema.py", "test_upgrade_service_schema_images")
+        for slug, rel_img in uss.SERVICE_IMAGES.items():
+            self.assertTrue(
+                mod._exists_exact_case(repo_root, f"Images/{rel_img}"),
+                f"upgrade-service-schema.py image missing for {slug}: Images/{rel_img}",
+            )
+
+    def test_verify_schema_graph_image_existence_checks(self) -> None:
+        mod = _load_script("verify-schema-graph.py", "test_verify_schema_images")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            (root / "seo").mkdir()
+            (root / "PolicyPages").mkdir()
+            (root / "Services").mkdir()
+            (root / "Images" / "services").mkdir(parents=True)
+            (root / "GalleryImages").mkdir()
+
+            (root / "Images" / "services" / "plumbing-services.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+            (root / "GalleryImages" / "Refinished Bathroom_Window.webp").write_bytes(b"RIFF")
+
+            catalog_path = root / "seo" / "service-catalog.json"
+            catalog_path.write_text(
+                json.dumps(
+                    {
+                        "services": [
+                            {
+                                "slug": "plumbing-services",
+                                "name": "Plumbing Services",
+                                "image": "services/plumbing-services.jpg",
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            manifest_path = root / "seo" / "page-manifest.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "pages": [
+                            {
+                                "pageType": "gallery-project",
+                                "slug": "bathroom-tub-window-remodel",
+                                "path": "gallery/bathroom-tub-window-remodel.html",
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (root / "gallery").mkdir()
+
+            svc_url = "https://www.knightgroup.com/Services/plumbing-services"
+            svc_path = root / "Services" / "plumbing-services.html"
+            valid_svc_nodes = self._base_nodes(svc_url) + [
+                {
+                    "@type": "Service",
+                    "@id": f"{svc_url}#service",
+                    "image": "https://www.knightgroup.com/Images/services/plumbing-services.jpg",
+                },
+                {
+                    "@type": "ImageObject",
+                    "@id": f"{svc_url}#primary-image",
+                    "url": "https://www.knightgroup.com/Images/services/plumbing-services.jpg",
+                    "contentUrl": "https://www.knightgroup.com/Images/services/plumbing-services.jpg",
+                },
+            ]
+            svc_path.write_text(self._sample_html(svc_url, valid_svc_nodes), encoding="utf-8")
+
+            gal_url = "https://www.knightgroup.com/gallery/bathroom-tub-window-remodel"
+            gal_path = root / "gallery" / "bathroom-tub-window-remodel.html"
+            valid_gal_nodes = self._base_nodes(gal_url) + [
+                {"@type": ["CreativeWork", "ImageGallery"], "@id": f"{gal_url}#project"},
+                {
+                    "@type": "ImageObject",
+                    "@id": f"{gal_url}#primary-image",
+                    "url": "https://www.knightgroup.com/GalleryImages/Refinished%20Bathroom_Window.webp",
+                    "contentUrl": "https://www.knightgroup.com/GalleryImages/Refinished%20Bathroom_Window.webp",
+                },
+            ]
+            gal_path.write_text(self._sample_html(gal_url, valid_gal_nodes), encoding="utf-8")
+
+            with mock.patch.object(mod, "ROOT", root), mock.patch.object(
+                mod, "MANIFEST", manifest_path
+            ), mock.patch.object(mod, "CORE_REQUIREMENTS", {}):
+                # 1) Valid service asset + percent-encoded gallery asset pass
+                self.assertEqual(mod.main(["--check", "--quiet"]), 0)
+
+                # 2) Missing legacy /Images/plumbing.jpg fails closed
+                broken_nodes = self._base_nodes(svc_url) + [
+                    {
+                        "@type": "Service",
+                        "@id": f"{svc_url}#service",
+                        "image": "https://www.knightgroup.com/Images/plumbing.jpg",
+                    },
+                    {
+                        "@type": "ImageObject",
+                        "@id": f"{svc_url}#primary-image",
+                        "url": "https://www.knightgroup.com/Images/plumbing.jpg",
+                    },
+                ]
+                svc_path.write_text(self._sample_html(svc_url, broken_nodes), encoding="utf-8")
+                _, issues = mod.load_types(svc_path, root=root)
+                self.assertTrue(any("missing JSON-LD image asset" in issue for issue in issues))
+                self.assertEqual(mod.main(["--check", "--quiet"]), 1)
+
+                # 3) Exact-case mismatch fails even on case-insensitive Windows NTFS
+                wrong_case_nodes = self._base_nodes(svc_url) + [
+                    {
+                        "@type": "Service",
+                        "@id": f"{svc_url}#service",
+                        "image": "https://www.knightgroup.com/images/services/plumbing-services.jpg",
+                    },
+                    {"@type": "ImageObject", "@id": f"{svc_url}#primary-image"},
+                ]
+                svc_path.write_text(self._sample_html(svc_url, wrong_case_nodes), encoding="utf-8")
+                self.assertEqual(mod.main(["--check", "--quiet"]), 1)
+
+                # 4) Path traversal URL fails closed
+                traversal_err = mod.validate_schema_image_url(
+                    "https://www.knightgroup.com/Images/../../etc/passwd",
+                    root=root,
+                )
+                self.assertIsNotNone(traversal_err)
+
+                # 5) Restore valid HTML, then break seo/service-catalog.json -> fails closed
+                svc_path.write_text(self._sample_html(svc_url, valid_svc_nodes), encoding="utf-8")
+                self.assertEqual(mod.main(["--check", "--quiet"]), 0)
+                catalog_path.write_text(
+                    json.dumps(
+                        {
+                            "services": [
+                                {
+                                    "slug": "plumbing-services",
+                                    "name": "Plumbing Services",
+                                    "image": "plumbing.jpg",
+                                }
+                            ]
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                self.assertEqual(mod.main(["--check", "--quiet"]), 1)
 
     def test_ci_workflow_gates_verify_schema_graph(self) -> None:
         workflow = (SCRIPT_DIR.parent / ".github" / "workflows" / "static-site.yml").read_text(

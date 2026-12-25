@@ -10,18 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SERVICES = ROOT / "Services"
 BUSINESS_ENTITY_PATH = ROOT / "seo" / "knight-group-business-entity.json"
+SERVICE_CATALOG_PATH = ROOT / "seo" / "service-catalog.json"
 
 SERVICE_IMAGES = {
-    "handyman": "handyman.jpg",
-    "plumbing-services": "plumbing.jpg",
-    "electrical-work": "electrical.jpg",
-    "painting-finishing": "painting.jpg",
-    "carpentry-framing": "carpentry.jpg",
-    "doors-windows": "doors-windows.jpg",
-    "home-renovations": "renovations.jpg",
-    "general-repairs": "general-repairs.jpg",
-    "custom-projects": "custom-projects.jpg",
-    "emergency-services": "emergency.jpg",
+    item["slug"]: item["image"]
+    for item in json.loads(SERVICE_CATALOG_PATH.read_text(encoding="utf-8"))["services"]
 }
 
 AREA_SERVED = [
@@ -88,7 +81,7 @@ def load_business_entity() -> dict:
 
 def service_image_url(canonical: str) -> str:
     slug = canonical.rstrip("/").split("/")[-1]
-    filename = SERVICE_IMAGES.get(slug, "handyman.jpg")
+    filename = SERVICE_IMAGES.get(slug, "services/handyman.jpg")
     return f"https://www.knightgroup.com/Images/{filename}"
 
 

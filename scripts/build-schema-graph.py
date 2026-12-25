@@ -16,6 +16,7 @@ from schema_graph import (  # noqa: E402
     build_graph_for_page,
     extract_meta,
     extract_page_faq,
+    niche_service_payload,
     replace_schema_blocks,
     service_by_slug,
     trust_service_payload,
@@ -59,16 +60,6 @@ PAGE_TYPE_TO_KEY = {
 }
 
 
-def niche_service_payload(defn: dict, description: str) -> dict[str, str]:
-    hero = defn.get("hero", "handyman.webp")
-    return {
-        "name": defn["h1"],
-        "serviceType": defn["h1"],
-        "description": description,
-        "image": hero.replace(".webp", ".jpg"),
-    }
-
-
 def service_from_html(path: Path, meta: dict[str, str]) -> dict[str, str] | None:
     slug = path.stem
     try:
@@ -76,7 +67,7 @@ def service_from_html(path: Path, meta: dict[str, str]) -> dict[str, str] | None
     except KeyError:
         pass
     if slug in NICHE_BY_SLUG:
-        return niche_service_payload(NICHE_BY_SLUG[slug], meta["description"])
+        return niche_service_payload(NICHE_BY_SLUG[slug], meta["description"], root=ROOT)
     return None
 
 
@@ -156,7 +147,11 @@ def main() -> int:
                 html = path.read_text(encoding="utf-8") if path.is_file() else ""
                 meta = extract_meta(html) if html else {"description": ""}
                 if page_type == "niche-service" and slug in NICHE_BY_SLUG:
-                    service = niche_service_payload(NICHE_BY_SLUG[slug], meta.get("description", ""))
+                    service = niche_service_payload(
+                        NICHE_BY_SLUG[slug],
+                        meta.get("description", ""),
+                        root=ROOT,
+                    )
                 elif page_type in {"city", "county", "city-service"}:
                     service = {
                         "name": meta.get("title", slug).split("|")[0].strip(),

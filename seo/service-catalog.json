@@ -5,70 +5,70 @@
       "name": "Handyman Services",
       "serviceType": "Handyman services",
       "description": "Registered and insured home repairs, drywall, carpentry, doors, painting, punch-list work, and licensed-trade coordination across Pinellas County.",
-      "image": "handyman.jpg"
+      "image": "services/handyman.jpg"
     },
     {
       "slug": "general-repairs",
       "name": "General Repairs",
       "serviceType": "General home repairs",
       "description": "Drywall patching, trim repair, caulking, sealing, door adjustments, screens, punch-list corrections, and mixed repair work for Pinellas County homes.",
-      "image": "general-repairs.jpg"
+      "image": "services/general-repairs.jpg"
     },
     {
       "slug": "plumbing-services",
       "name": "Plumbing Services",
       "serviceType": "Handyman plumbing fixture repair and minor plumbing repair",
       "description": "Faucet, toilet, sink, shutoff, and fixture repairs on existing connections. Repipes, sewer mains, gas, and new rough-in are referred.",
-      "image": "plumbing.jpg"
+      "image": "services/plumbing-services.jpg"
     },
     {
       "slug": "electrical-work",
       "name": "Electrical Work",
       "serviceType": "Electrical fixture, fan, switch and outlet service",
       "description": "Ceiling fans, light fixtures, switches, and like-for-like outlet swaps on existing circuits. New circuits and panel work are referred.",
-      "image": "electrical.jpg"
+      "image": "services/electrical-work.jpg"
     },
     {
       "slug": "carpentry-framing",
       "name": "Carpentry & Framing",
       "serviceType": "Carpentry and framing repairs",
       "description": "Trim, shelving, framing repairs, subfloor corrections, custom carpentry, and structural woodwork support for residential repair projects.",
-      "image": "carpentry.jpg"
+      "image": "services/carpentry-framing.jpg"
     },
     {
       "slug": "painting-finishing",
       "name": "Painting & Finishing",
       "serviceType": "Painting and finishing",
       "description": "Interior paint touch-ups, texture matching, trim painting, room refreshes, and finish restoration after repairs in Pinellas County homes.",
-      "image": "painting.jpg"
+      "image": "services/painting-finishing.jpg"
     },
     {
       "slug": "home-renovations",
       "name": "Home Renovations",
       "serviceType": "Small home renovations",
       "description": "Bathroom refreshes, flooring updates, tile work, room remodel support, and smaller renovation scopes for occupied Florida homes.",
-      "image": "renovations.jpg"
+      "image": "services/home-renovations.jpg"
     },
     {
       "slug": "doors-windows",
       "name": "Doors & Windows",
       "serviceType": "Door and window repair",
       "description": "Door adjustments, locks/hardware, screens, weatherstripping and eligible maintenance. Full window-unit and new exterior-door replacement is referred when licensed work is required.",
-      "image": "doors-windows.jpg"
+      "image": "services/doors-windows.jpg"
     },
     {
       "slug": "custom-projects",
       "name": "Custom Projects",
       "serviceType": "Custom handyman projects",
       "description": "Built-ins, custom shelving, accent walls, specialty installs, and one-off homeowner projects that need a dependable local handyman.",
-      "image": "custom-projects.jpg"
+      "image": "services/custom-projects.jpg"
     },
     {
       "slug": "emergency-services",
       "name": "Urgent Property-Damage Response",
       "serviceType": "Urgent property-damage response",
       "description": "Posted-hours and after-hours callback for unsecured openings, temporary weatherproofing, handyman-scope damage stabilization, storm follow-up, and licensed-trade coordination. Not a 24/7 dispatch service.",
-      "image": "emergency.jpg"
+      "image": "services/emergency-services.jpg"
     }
   ]
 }

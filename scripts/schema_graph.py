@@ -77,15 +77,64 @@ def canonical_slug_for_rel_path(rel_path: str) -> str:
     return normalized.strip("/")
 
 
-def trust_service_payload(defn: dict[str, Any], description: str, *, root: Path = ROOT) -> dict[str, str]:
-    """Build a consistent Service payload for generator-owned trust-guide pages."""
-    hero = str(defn.get("hero", "handyman.webp"))
-    image = f"services/{hero}" if (root / "Images" / "services" / hero).is_file() else hero
+def resolve_service_image(
+    hero_or_image: str,
+    *,
+    root: Path = ROOT,
+    prefer_jpg: bool = True,
+) -> str:
+    """Resolve a service image or hero filename to an existing path under Images/."""
+    raw = str(hero_or_image or "").strip().replace("\\", "/").lstrip("/")
+    if raw.startswith("Images/"):
+        raw = raw[len("Images/") :]
+    if not raw:
+        raw = "handyman.webp"
+    images_root = root / "Images"
+
+    candidates: list[str] = []
+    if "/" in raw:
+        if prefer_jpg and raw.lower().endswith(".webp"):
+            candidates.append(raw[:-5] + ".jpg")
+        candidates.append(raw)
+        if not prefer_jpg and raw.lower().endswith(".webp"):
+            candidates.append(raw[:-5] + ".jpg")
+    else:
+        stem_jpg = raw[:-5] + ".jpg" if raw.lower().endswith(".webp") else raw
+        if prefer_jpg and stem_jpg != raw:
+            candidates.extend([f"services/{stem_jpg}", f"services/{raw}", stem_jpg, raw])
+        else:
+            candidates.extend([f"services/{raw}", raw])
+            if stem_jpg != raw:
+                candidates.extend([f"services/{stem_jpg}", stem_jpg])
+
+    for rel in candidates:
+        if (images_root / rel).is_file():
+            return rel
+
+    raise FileNotFoundError(
+        f"Service image {hero_or_image!r} not found under {images_root} (tried: {', '.join(candidates)})"
+    )
+
+
+def niche_service_payload(defn: dict[str, Any], description: str, *, root: Path = ROOT) -> dict[str, str]:
+    """Build a consistent Service payload for generator-owned niche service pages."""
+    hero = str(defn.get("hero") or "handyman.webp")
     return {
         "name": str(defn["h1"]),
         "serviceType": str(defn["h1"]),
         "description": description,
-        "image": image,
+        "image": resolve_service_image(hero, root=root, prefer_jpg=True),
+    }
+
+
+def trust_service_payload(defn: dict[str, Any], description: str, *, root: Path = ROOT) -> dict[str, str]:
+    """Build a consistent Service payload for generator-owned trust-guide pages."""
+    hero = str(defn.get("hero") or "handyman.webp")
+    return {
+        "name": str(defn["h1"]),
+        "serviceType": str(defn["h1"]),
+        "description": description,
+        "image": resolve_service_image(hero, root=root, prefer_jpg=False),
     }
 
 AREA_SERVED = overall_area_served()

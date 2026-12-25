@@ -33,7 +33,11 @@ from geo_expansions import (  # noqa: E402
 )
 from geo_seo_copy import city_copy, combo_copy, county_copy  # noqa: E402
 from service_sidebar import render_service_sidebar  # noqa: E402
-from schema_graph import build_graph_for_page, service_by_slug, trust_service_payload  # noqa: E402
+from schema_graph import (  # noqa: E402
+    build_graph_for_page,
+    niche_service_payload,
+    trust_service_payload,
+)
 from page_meta import clip_meta, clip_title, resolve_description, social_tags  # noqa: E402
 from niche_detail import NICHE_BOOKING, NICHE_DETAIL, NICHE_LOCAL  # noqa: E402
 from page_copy_helpers import cta_lead, ensure_section_heading, faq_intro, insert_gallery_images_before_first_h2, scope_disclaimer_html  # noqa: E402
@@ -501,19 +505,7 @@ def generate_niche(defn: dict, manifest: list) -> None:
     description = resolve_description(rel_path, defn["lead"])
     parent_label = PARENT_LABELS.get(defn["parent"], defn["parent"])
     faqs = NICHE_FAQ.get(slug) or default_faqs(defn["h1"].lower())
-    try:
-        service = service_by_slug(defn["parent"])
-    except KeyError:
-        service = {
-            "slug": slug,
-            "name": defn["h1"],
-            "serviceType": defn["h1"],
-            "description": description,
-            "image": defn["hero"].replace(".webp", ".jpg"),
-        }
-    service = dict(service)
-    service["name"] = defn["h1"]
-    service["description"] = description
+    service = niche_service_payload(defn, description, root=ROOT)
     meta = {"title": defn["title"], "description": description, "canonical": canonical}
     graph = build_graph_for_page(
         page_key="service-detail",
