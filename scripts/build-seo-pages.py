@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -13,6 +14,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from io_guards import atomic_write_json, atomic_write_text  # noqa: E402
 from gallery_longform import build_gallery_longform  # noqa: E402
 from gallery_scope import gallery_should_index, is_regulated_gallery_group  # noqa: E402
 from gallery_pool import (  # noqa: E402
@@ -466,8 +468,7 @@ def faq_entities(items: list[tuple[str, str]]) -> list[dict]:
 
 
 def write_page(output: Path, html_text: str) -> None:
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(html_text, encoding="utf-8")
+    atomic_write_text(output, html_text, encoding="utf-8")
     print(f"wrote {output.relative_to(ROOT)}")
 
 
@@ -1016,8 +1017,18 @@ def build_manifest() -> list[dict]:
     ]
     for args in extra_combos:
         generate_combo(*args, manifest)
-    manifest_data = json.loads((ROOT / "GalleryImages" / "gallery-manifest.json").read_text(encoding="utf-8"))
-    groups_by_id = {g["id"]: g for g in manifest_data.get("groups", [])}
+    gallery_manifest_path = ROOT / "GalleryImages" / "gallery-manifest.json"
+    if not gallery_manifest_path.is_file():
+        raise RuntimeError(f"Missing required gallery manifest: {gallery_manifest_path}")
+    try:
+        manifest_data = json.loads(gallery_manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Invalid JSON in {gallery_manifest_path}: {exc}") from exc
+    if not isinstance(manifest_data, dict) or not isinstance(manifest_data.get("groups"), list):
+        raise RuntimeError(
+            f"Invalid gallery manifest shape in {gallery_manifest_path}: expected object with 'groups' list"
+        )
+    groups_by_id = {g["id"]: g for g in manifest_data["groups"]}
     # Curated legacy pages stay explicit.  Dispatch composites use a stable
     # privacy hash in the group id; every such job needs a real destination
     # because the live gallery and Social Ops link to /gallery/<group-id>.
@@ -1054,15 +1065,20 @@ def build_manifest() -> list[dict]:
 
 def main() -> int:
     manifest = build_manifest()
-    (SEO / "page-manifest.json").write_text(
-        json.dumps({"generated": True, "version": VERSION, "pages": manifest}, indent=2),
-        encoding="utf-8",
+    if not manifest:
+        raise SystemExit("Refusing to write empty seo/page-manifest.json")
+    atomic_write_json(
+        SEO / "page-manifest.json",
+        {"generated": True, "version": VERSION, "pages": manifest},
+        indent=2,
     )
     print(f"Wrote {len(manifest)} pages to manifest.")
-    import subprocess
-    import sys
 
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "encode-asset-paths.py")], check=True)
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "encode-asset-paths.py")],
+        check=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     from audit_gallery_refs import main as audit_gallery_refs
     from audit_image_refs import main as audit_image_refs
 

@@ -6,6 +6,7 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -226,6 +227,158 @@ class SeoAuditGuardTests(unittest.TestCase):
             self.assertEqual(mod.run_script("does-not-exist.py"), 1)
 
 
+class BuildSeoPagesGuardTests(unittest.TestCase):
+    def test_write_page_writes_atomically_without_temp_residue(self) -> None:
+        mod = _load_script("build-seo-pages.py", "test_build_seo_pages_write")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            mod.ROOT = tmp_dir
+            target = tmp_dir / "Services" / "sample.html"
+            mod.write_page(target, "<!DOCTYPE html><html></html>\n")
+            self.assertEqual(target.read_text(encoding="utf-8"), "<!DOCTYPE html><html></html>\n")
+            self.assertEqual([p.name for p in target.parent.iterdir()], ["sample.html"])
+
+    def test_main_refuses_empty_manifest_overwrite(self) -> None:
+        mod = _load_script("build-seo-pages.py", "test_build_seo_pages_empty")
+        with tempfile.TemporaryDirectory() as tmp:
+            seo_dir = Path(tmp) / "seo"
+            seo_dir.mkdir()
+            manifest_path = seo_dir / "page-manifest.json"
+            manifest_path.write_text('{"keep": true}\n', encoding="utf-8")
+            mod.SEO = seo_dir
+            with mock.patch.object(mod, "build_manifest", return_value=[]):
+                with self.assertRaises(SystemExit):
+                    mod.main()
+            self.assertEqual(manifest_path.read_text(encoding="utf-8"), '{"keep": true}\n')
+
+    def test_main_writes_page_manifest_atomically_and_passes_creationflags(self) -> None:
+        mod = _load_script("build-seo-pages.py", "test_build_seo_pages_main")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            seo_dir = tmp_dir / "seo"
+            seo_dir.mkdir()
+            mod.ROOT = tmp_dir
+            mod.SEO = seo_dir
+            sample_pages = [
+                {
+                    "pageType": "city",
+                    "slug": "clearwater-handyman",
+                    "path": "clearwater-handyman.html",
+                    "canonical": "https://www.knightgroup.com/clearwater-handyman",
+                    "priority": "0.82",
+                }
+            ]
+            with (
+                mock.patch.object(mod, "build_manifest", return_value=sample_pages),
+                mock.patch.object(mod.subprocess, "run") as run_mock,
+                mock.patch("audit_gallery_refs.main", return_value=0),
+                mock.patch("audit_image_refs.main", return_value=0),
+            ):
+                rc = mod.main()
+
+            self.assertEqual(rc, 0)
+            manifest_path = seo_dir / "page-manifest.json"
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(data["generated"], True)
+            self.assertEqual(data["pages"], sample_pages)
+            self.assertEqual([p.name for p in seo_dir.iterdir()], ["page-manifest.json"])
+            run_mock.assert_called_once()
+            _, kwargs = run_mock.call_args
+            self.assertEqual(kwargs.get("check"), True)
+            self.assertEqual(
+                kwargs.get("creationflags"),
+                getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+
+    def test_build_manifest_fails_closed_on_missing_or_corrupt_gallery_manifest(self) -> None:
+        mod = _load_script("build-seo-pages.py", "test_build_seo_pages_gallery_manifest")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            mod.ROOT = tmp_dir
+            with (
+                mock.patch.object(mod, "NICHE_SERVICES", []),
+                mock.patch.object(mod, "COUNTY_REGIONS", []),
+                mock.patch.object(mod, "PRICING_PAGES", []),
+                mock.patch.object(mod, "TRUST_PAGES", []),
+                mock.patch.object(mod, "CITY_COMBOS", []),
+                mock.patch.object(mod, "generate_combo"),
+            ):
+                with self.assertRaises(RuntimeError):
+                    mod.build_manifest()
+
+                gallery_dir = tmp_dir / "GalleryImages"
+                gallery_dir.mkdir()
+                manifest_file = gallery_dir / "gallery-manifest.json"
+                manifest_file.write_text("{corrupt", encoding="utf-8")
+                with self.assertRaises(RuntimeError):
+                    mod.build_manifest()
+
+                manifest_file.write_text('{"groups": "bad"}', encoding="utf-8")
+                with self.assertRaises(RuntimeError):
+                    mod.build_manifest()
+
+
+class PublishBeforeAfterGuardTests(unittest.TestCase):
+    def test_gallery_run_passes_creationflags(self) -> None:
+        mod = _load_script("publish-before-after-gallery.py", "test_publish_gallery_run")
+        with mock.patch.object(mod.subprocess, "run") as run_mock:
+            mod.run(["python", "--version"])
+        run_mock.assert_called_once_with(
+            ["python", "--version"],
+            cwd=str(mod.ROOT),
+            check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+
+    def test_gallery_main_rejects_empty_basename(self) -> None:
+        mod = _load_script("publish-before-after-gallery.py", "test_publish_gallery_basename")
+        with mock.patch.object(sys, "argv", ["publish-before-after-gallery.py", "--basename", "!!!"]):
+            with self.assertRaises(SystemExit) as ctx:
+                mod.main()
+        self.assertIn("Invalid or empty --basename", str(ctx.exception))
+
+    def test_gallery_main_fails_closed_on_corrupt_manifest(self) -> None:
+        mod = _load_script("publish-before-after-gallery.py", "test_publish_gallery_manifest")
+        with tempfile.TemporaryDirectory() as tmp:
+            gallery_dir = Path(tmp) / "GalleryImages"
+            gallery_dir.mkdir()
+            (gallery_dir / "sample-job.webp").write_bytes(b"webp")
+            (gallery_dir / "sample-job-social.jpg").write_bytes(b"jpg")
+            (gallery_dir / "gallery-manifest.json").write_text("{broken json", encoding="utf-8")
+            mod.GALLERY_DIR = gallery_dir
+            with (
+                mock.patch.object(mod, "run"),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    ["publish-before-after-gallery.py", "--basename", "sample-job", "--skip-drive"],
+                ),
+            ):
+                with self.assertRaises(SystemExit) as ctx:
+                    mod.main()
+            self.assertIn("Invalid JSON", str(ctx.exception))
+
+    def test_batch_run_passes_creationflags(self) -> None:
+        mod = _load_script("publish-before-after-batch.py", "test_publish_batch_run")
+        with mock.patch.object(mod.subprocess, "run") as run_mock:
+            mod.run(["python", "--version"])
+        run_mock.assert_called_once_with(
+            ["python", "--version"],
+            cwd=str(mod.ROOT),
+            check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+
+    def test_batch_main_fails_closed_on_missing_pipeline_script(self) -> None:
+        mod = _load_script("publish-before-after-batch.py", "test_publish_batch_missing")
+        with tempfile.TemporaryDirectory() as tmp:
+            mod.ROOT = Path(tmp)
+            with mock.patch.object(sys, "argv", ["publish-before-after-batch.py", "--skip-drive"]):
+                with self.assertRaises(SystemExit) as ctx:
+                    mod.main()
+            self.assertIn("Required pipeline script missing", str(ctx.exception))
+
+
 class WindowsSubprocessHygieneTests(unittest.TestCase):
     HARDENED_SCRIPTS = (
         "build-sitemap.py",
@@ -233,6 +386,9 @@ class WindowsSubprocessHygieneTests(unittest.TestCase):
         "seo-audit.py",
         "build-before-after-composite.py",
         "build-homepage-job-carousel.py",
+        "build-seo-pages.py",
+        "publish-before-after-gallery.py",
+        "publish-before-after-batch.py",
     )
 
     def test_hardened_scripts_pass_creationflags_on_every_subprocess_call(self) -> None:

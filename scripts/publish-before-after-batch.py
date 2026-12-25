@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -26,7 +27,12 @@ SCRIPTS = [
 
 def run(cmd: list[str]) -> None:
     print("+", " ".join(cmd))
-    subprocess.run(cmd, cwd=str(ROOT), check=True)
+    subprocess.run(
+        cmd,
+        cwd=str(ROOT),
+        check=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
 
 
 def main() -> int:
@@ -37,15 +43,16 @@ def main() -> int:
     args = parser.parse_args()
 
     for name in SCRIPTS:
-        run([sys.executable, str(ROOT / "scripts" / name)])
+        script_path = ROOT / "scripts" / name
+        if not script_path.is_file():
+            raise SystemExit(f"Required pipeline script missing: {script_path}")
+        run([sys.executable, str(script_path)])
 
     social_files = sorted(GALLERY_DIR.glob("before-after-*-social.jpg"))
     KG_MEDIA_LIB.mkdir(parents=True, exist_ok=True)
     for src in social_files:
         dest = KG_MEDIA_LIB / src.name
         if not dest.exists() or dest.stat().st_mtime < src.stat().st_mtime:
-            import shutil
-
             shutil.copy2(src, dest)
             print(f"Copied {src.name} -> media_library/kg/")
 

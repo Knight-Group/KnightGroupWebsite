@@ -34,7 +34,12 @@ KG_MEDIA_LIB = SMM_ROOT / "scheduled_brand_posting" / "media_library" / "kg"
 
 def run(cmd: list[str], *, cwd: Path | None = None) -> None:
     print("+", " ".join(cmd))
-    subprocess.run(cmd, cwd=str(cwd or ROOT), check=True)
+    subprocess.run(
+        cmd,
+        cwd=str(cwd or ROOT),
+        check=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
 
 
 def webp_basename(basename: str) -> str:
@@ -58,6 +63,8 @@ def main() -> int:
     args = parser.parse_args()
 
     base = re.sub(r"[^\w\-]+", "-", args.basename.strip()).strip("-").lower()
+    if not base:
+        raise SystemExit(f"Invalid or empty --basename: {args.basename!r}")
     webp = GALLERY_DIR / webp_basename(base)
     social = GALLERY_DIR / f"{base}-social.jpg"
     webp_640 = GALLERY_DIR / f"{base}-640w.webp"
@@ -68,8 +75,16 @@ def main() -> int:
 
     run([sys.executable, str(BUILD_MANIFEST)])
 
-    manifest = json.loads((GALLERY_DIR / "gallery-manifest.json").read_text(encoding="utf-8"))
-    groups = {g["id"]: g for g in manifest.get("groups", [])}
+    manifest_path = GALLERY_DIR / "gallery-manifest.json"
+    if not manifest_path.is_file():
+        raise SystemExit(f"Missing gallery manifest: {manifest_path}")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Invalid JSON in {manifest_path}: {exc}") from exc
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("groups"), list):
+        raise SystemExit(f"Invalid gallery manifest shape in {manifest_path}: expected object with 'groups' list")
+    groups = {g["id"]: g for g in manifest["groups"] if isinstance(g, dict) and g.get("id")}
     catalog_name = webp.name
     group_id = None
     for g in groups.values():
@@ -77,6 +92,8 @@ def main() -> int:
             if img.get("filename") == catalog_name:
                 group_id = g["id"]
                 break
+        if group_id:
+            break
     if not group_id:
         raise SystemExit(
             f"{catalog_name} not in gallery-manifest.json — add IMAGE_CATALOG entry in "
