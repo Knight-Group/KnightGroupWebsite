@@ -2125,6 +2125,66 @@ class OpsPathsAndHelperScriptsTests(unittest.TestCase):
                 f"{script_name} still contains hardcoded drive-letter path(s): {matches}",
             )
 
+    def test_operational_docs_use_c_knightapps_and_env_conventions_not_e_drive(self) -> None:
+        repo_root = SCRIPT_DIR.parent
+        legacy_e_pattern = re.compile(r"\b[Ee]:[/\\]")
+        ops_docs = (
+            "AGENTS.md",
+            "docs/AUTOMATION.md",
+            "docs/GBP-GSC-AUTOMATION-SETUP.md",
+            "docs/MONTHLY-SEO-MONITOR.md",
+            "docs/SEO-AUTHORITY-REPORTING.md",
+            "docs/QUERY-PAGE-MAP.md",
+        )
+        for rel_path in ops_docs:
+            content = (repo_root / rel_path).read_text(encoding="utf-8")
+            matches = legacy_e_pattern.findall(content)
+            self.assertEqual(
+                matches,
+                [],
+                f"{rel_path} still contains legacy E: drive path reference(s): {matches}",
+            )
+
+        agents_md = (repo_root / "AGENTS.md").read_text(encoding="utf-8")
+        for expected in (
+            r"C:\KnightApps\Website Audit\GSC",
+            r"C:\KnightApps\All Client Websites\KnightGroupWebsite",
+            "KG_WEBSITE_ROOT",
+            "KG_HTM_ROOT",
+            "KG_GROWTH_ROOT",
+            "KG_SMM_ROOT",
+            "scripts/ops_paths.py",
+            "scripts/Resolve-OpsPaths.ps1",
+            "scripts/smm_paths.py",
+        ):
+            self.assertIn(expected, agents_md, f"AGENTS.md missing expected convention: {expected}")
+
+        automation_md = (repo_root / "docs/AUTOMATION.md").read_text(encoding="utf-8")
+        for expected in (
+            r"C:\KnightApps\All Client Websites\KnightGroupWebsite",
+            r"C:\KnightApps\HandymanTicketManager",
+            r"C:\KnightApps\KnightLogics-Growth-System",
+            "KG_WEBSITE_ROOT",
+            "KG_HTM_ROOT",
+            "KG_GROWTH_ROOT",
+            "KG_SMM_ROOT",
+            "scripts/ops_paths.py",
+            "scripts/Resolve-OpsPaths.ps1",
+            "scripts/smm_paths.py",
+        ):
+            self.assertIn(expected, automation_md, f"docs/AUTOMATION.md missing expected convention: {expected}")
+
+        monthly_md = (repo_root / "docs/MONTHLY-SEO-MONITOR.md").read_text(encoding="utf-8")
+        self.assertIn(r"C:\KnightApps\Website Audit\GSC", monthly_md)
+        self.assertIn("gsc-audit/2026-08-19/CONTROL-GROUP.md", monthly_md)
+
+        authority_md = (repo_root / "docs/SEO-AUTHORITY-REPORTING.md").read_text(encoding="utf-8")
+        self.assertIn(r"C:\KnightApps\Website Audit\GSC", authority_md)
+        self.assertNotIn("GSC Auditer", authority_md)
+
+        query_map_md = (repo_root / "docs/QUERY-PAGE-MAP.md").read_text(encoding="utf-8")
+        self.assertIn("gsc-audit/2026-08-19/CONTROL-GROUP.md", query_map_md)
+
     def test_powershell_ops_path_resolver_and_syntax_on_windows(self) -> None:
         if os.name != "nt":
             self.skipTest("PowerShell Windows path resolution test runs on Windows hosts")

@@ -10,7 +10,7 @@ Reuse the same Google Cloud OAuth app as Knight Logics (`GSC-Analytics-Tracker` 
 | GBP review sync | `KnightLogics-Growth-System\MainSite\scripts\sync-google-reviews.js` |
 | Weekly bundle | `KnightLogics-Growth-System\MainSite\scripts\seo_weekly_baseline.py` |
 
-Knight Group now has its **own** review sync script in this repo. GSC pulls still run from Knight Logics MainSite with a property override (below). Both weekly PowerShell scripts (`scripts/knight-group-weekly-seo.ps1` and `scripts/knight-group-weekly-growth.ps1`) auto-detect `KnightLogics-Growth-System` from repo ancestors (`C:\KnightApps`, `E:\`, or sibling checkouts) and support `-MainSiteRoot` / `-OutreachRoot` flags or env vars (`KG_MAINSITE_ROOT`, `KG_OUTREACH_ROOT`, `KG_GROWTH_ROOT`).
+Knight Group now has its **own** review sync script in this repo. GSC pulls still run from Knight Logics MainSite with a property override (below). Both weekly PowerShell scripts (`scripts/knight-group-weekly-seo.ps1` and `scripts/knight-group-weekly-growth.ps1`) auto-detect `KnightLogics-Growth-System` from repo ancestors (`C:\KnightApps`, legacy fallback roots, or sibling checkouts) and support `-MainSiteRoot` / `-OutreachRoot` flags or env vars (`KG_MAINSITE_ROOT`, `KG_OUTREACH_ROOT`, `KG_GROWTH_ROOT`).
 
 ---
 

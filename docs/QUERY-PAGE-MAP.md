@@ -1,6 +1,6 @@
 # Knight Group Query-To-Page Map
 
-Source audits: `gsc-audit/2026-07-08` (map draft) and **`gsc-audit/2026-08-19` (control group)**. After recrawl, compare clusters against `E:\All Client Websites\KnightGroupWebsite\gsc-audit\2026-08-19\CONTROL-GROUP.md`.
+Source audits: `gsc-audit/2026-07-08` (map draft) and **`gsc-audit/2026-08-19` (control group)**. After recrawl, compare clusters against `gsc-audit/2026-08-19/CONTROL-GROUP.md`.
 
 Use this map when editing SEO copy, internal links, schema names, and CTAs. Each high-value query cluster should have one primary landing page and a small set of supporting pages. Do not create a new URL when this map already assigns ownership.
 

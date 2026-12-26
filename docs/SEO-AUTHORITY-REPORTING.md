@@ -15,7 +15,8 @@ Use this after each site deployment and each full GSC audit.
 1. Run the full audit when changes have been deployed and Google has had time to crawl:
 
 ```powershell
-node E:\GSC Auditer\tools\audit.mjs --ui
+$gscRoot = if ($env:KG_GSC_ROOT) { $env:KG_GSC_ROOT } else { "C:\KnightApps\Website Audit\GSC" }
+node "$gscRoot\tools\audit.mjs" --ui
 ```
 
 1. Read `.gsc-audit-latest.json`, then open the latest `gsc-audit/<date>/report.md`, `analysis.json`, and `api/performance.json`.

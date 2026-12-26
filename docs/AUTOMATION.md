@@ -1,9 +1,9 @@
 # Knight Group — automation (operations)
 
-**Canonical website:** `E:\All Client Websites\KnightGroupWebsite`  
-**Do not use:** `E:\KnightGroupWebsite_STALE_DO_NOT_USE`
+**Canonical website:** `C:\KnightApps\All Client Websites\KnightGroupWebsite` (env override: `KG_WEBSITE_ROOT`)  
+**Do not use:** Any `*_STALE_DO_NOT_USE` duplicate checkout (automation refuses `_STALE_DO_NOT_USE` paths)
 
-This doc is the single source of truth for automated review emails, gallery composites, and social posting. For field photo workflow details see `E:\Handyman Ticket Manager\docs\GALLERY-MARKETING-PIPELINE.md`.
+This doc is the single source of truth for automated review emails, gallery composites, and social posting. For field photo workflow details see `<KG_HTM_ROOT>\docs\GALLERY-MARKETING-PIPELINE.md` (default: `C:\KnightApps\HandymanTicketManager\docs\GALLERY-MARKETING-PIPELINE.md`).
 
 ---
 
@@ -12,7 +12,8 @@ This doc is the single source of truth for automated review emails, gallery comp
 Run once after path changes or on a new PC:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "E:\Handyman Ticket Manager\deploy\install-kg-automation-tasks.ps1"
+$htmRoot = if ($env:KG_HTM_ROOT) { $env:KG_HTM_ROOT } else { "C:\KnightApps\HandymanTicketManager" }
+powershell -NoProfile -ExecutionPolicy Bypass -File "$htmRoot\deploy\install-kg-automation-tasks.ps1"
 ```
 
 ---
@@ -32,11 +33,11 @@ Dispatch also starts at logon via `KnightGroupDispatchAndTunnel` (`install-all.p
 
 ## 1. Review follow-up emails
 
-**Code:** `E:\KnightLogics-Growth-System\CRM\KnightGroupReviewFollowUp\`
+**Code:** `C:\KnightApps\KnightLogics-Growth-System\CRM\KnightGroupReviewFollowUp\` (under `KG_GROWTH_ROOT`)
 
 | Step | Detail |
 |------|--------|
-| Source | Completed jobs in `E:\Handyman Ticket Manager\state\tickets.db` |
+| Source | Completed jobs in `<KG_HTM_ROOT>\state\tickets.db` (default: `C:\KnightApps\HandymanTicketManager\state\tickets.db`) |
 | Sends | Initial ask + one 14-day follow-up per email (max) |
 | Skips | No email, test tickets, agitation keywords in notes, `pending_review` jobs, customers who already left a GBP review (name match), inbox replies saying they reviewed |
 | Log | `state\review_sends.db` |
@@ -44,7 +45,8 @@ Dispatch also starts at logon via `KnightGroupDispatchAndTunnel` (`install-all.p
 **Manual check (dry-run):**
 
 ```powershell
-cd "E:\KnightLogics-Growth-System\CRM\KnightGroupReviewFollowUp"
+$growthRoot = if ($env:KG_GROWTH_ROOT) { $env:KG_GROWTH_ROOT } else { "C:\KnightApps\KnightLogics-Growth-System" }
+Set-Location "$growthRoot\CRM\KnightGroupReviewFollowUp"
 python send_review_batch.py --dry-run --include-followups --skip-sync
 ```
 
@@ -71,20 +73,25 @@ Dispatch upload (before / process / after)
   → populate_kg_gallery.py → media_library/kg + queues
 ```
 
-**Env overrides** (Handyman `.env` and `publish-before-after-*.py`):
+**Env overrides** (Handyman `.env`, `publish-before-after-*.py`, and repo ops helpers):
 
 ```
-KG_WEBSITE_ROOT=E:\All Client Websites\KnightGroupWebsite
-KG_SMM_ROOT=E:\KnightLogics-Growth-System\Social\Social-Media-Manager
+KG_WEBSITE_ROOT=C:\KnightApps\All Client Websites\KnightGroupWebsite
+KG_HTM_ROOT=C:\KnightApps\HandymanTicketManager
+KG_GROWTH_ROOT=C:\KnightApps\KnightLogics-Growth-System
+KG_SMM_ROOT=C:\KnightApps\KnightLogics-Growth-System\Social\Social-Media-Manager
 KG_MARKETING_DELAY_MINUTES=120
 ```
 
-`publish-before-after-gallery.py` and `publish-before-after-batch.py` resolve the Social Media Manager root in order: `--smm-root` -> `KG_SMM_ROOT` -> `SMM_ROOT` -> auto-detection from repo ancestors (`C:\KnightApps`, `E:\`, or sibling checkouts). Pass `--skip-drive --skip-media-lib` in CI or headless runs without a local SMM checkout.
+`publish-before-after-gallery.py` and `publish-before-after-batch.py` resolve the Social Media Manager root via `scripts/smm_paths.py` in order: `--smm-root` -> `KG_SMM_ROOT` -> `SMM_ROOT` -> auto-detection from repo ancestors (`C:\KnightApps`, legacy fallback roots, or sibling checkouts). Pass `--skip-drive --skip-media-lib` in CI or headless runs without a local SMM checkout.
+
+Other ops helpers in `scripts/` use `scripts/ops_paths.py` and `scripts/Resolve-OpsPaths.ps1` with the same CLI -> env var (`KG_HTM_ROOT`, `KG_VENDOR_INFO_DIR`, `KG_GROWTH_ROOT`, `KG_MAINSITE_ROOT`, `KG_OUTREACH_ROOT`, `KG_SERPER_ENV_FILE`) -> repo-ancestor -> `C:\KnightApps` resolution order (including legacy `Handyman Ticket Manager` folder names if present).
 
 **Manual worker run:**
 
 ```powershell
-cd "E:\Handyman Ticket Manager"
+$htmRoot = if ($env:KG_HTM_ROOT) { $env:KG_HTM_ROOT } else { "C:\KnightApps\HandymanTicketManager" }
+Set-Location $htmRoot
 .\.venv\Scripts\python scripts\run-marketing-worker.py --fan-out --social-status ready --limit 5
 ```
 
@@ -94,7 +101,7 @@ cd "E:\Handyman Ticket Manager"
 
 ## 3. Social publishing (gallery posts)
 
-**Code:** `E:\KnightLogics-Growth-System\Social\Social-Media-Manager\scheduled_brand_posting\`
+**Code:** `C:\KnightApps\KnightLogics-Growth-System\Social\Social-Media-Manager\scheduled_brand_posting\` (under `KG_SMM_ROOT`)
 
 | Rule | Value |
 |------|-------|
@@ -107,7 +114,8 @@ cd "E:\Handyman Ticket Manager"
 **Dry-run next post:**
 
 ```powershell
-cd "E:\KnightLogics-Growth-System\Social\Social-Media-Manager"
+$smmRoot = if ($env:KG_SMM_ROOT) { $env:KG_SMM_ROOT } else { "C:\KnightApps\KnightLogics-Growth-System\Social\Social-Media-Manager" }
+Set-Location $smmRoot
 poster\.venv\Scripts\python.exe scheduled_brand_posting\run_scheduled_publish.py --brand kg
 ```
 
@@ -138,8 +146,8 @@ Log: `scheduled_brand_posting/logs/publish_execution.jsonl`
 
 | Doc | Location |
 |-----|----------|
-| Gallery pipeline (detailed) | `E:\Handyman Ticket Manager\docs\GALLERY-MARKETING-PIPELINE.md` |
-| Dispatch field app | `E:\Handyman Ticket Manager\deploy\README.md` |
-| Social posting strategy | `E:\KnightLogics-Growth-System\Social\Social-Media-Manager\docs\scheduled-brand-posting-strategy.md` |
+| Gallery pipeline (detailed) | `C:\KnightApps\HandymanTicketManager\docs\GALLERY-MARKETING-PIPELINE.md` (under `KG_HTM_ROOT`) |
+| Dispatch field app | `C:\KnightApps\HandymanTicketManager\deploy\README.md` (under `KG_HTM_ROOT`) |
+| Social posting strategy | `C:\KnightApps\KnightLogics-Growth-System\Social\Social-Media-Manager\docs\scheduled-brand-posting-strategy.md` (under `KG_SMM_ROOT`) |
 | GSC audits | [AGENTS.md](../AGENTS.md) |
 | Archived manual review strategy | [archive/REVIEW-FOLLOW-UP-STRATEGY-manual-2026-03.md](archive/REVIEW-FOLLOW-UP-STRATEGY-manual-2026-03.md) |

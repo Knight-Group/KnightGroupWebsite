@@ -3,15 +3,16 @@
 Run on the first business day of each month from this machine:
 
 ```powershell
-node "E:\Website Audit\GSC\tools\audit.mjs" --site knightgroup.com --api-only --skip-inspection
-node "E:\Website Audit\GSC\tools\resubmit-sitemaps.mjs" --site knightgroup.com --ui
+$gscRoot = if ($env:KG_GSC_ROOT) { $env:KG_GSC_ROOT } else { "C:\KnightApps\Website Audit\GSC" }
+node "$gscRoot\tools\audit.mjs" --site knightgroup.com --api-only --skip-inspection
+node "$gscRoot\tools\resubmit-sitemaps.mjs" --site knightgroup.com --ui
 ```
 
-If the GSC API token is expired (`invalid_grant`), finish `npm run auth` in `E:\Website Audit\GSC` first.
+If the GSC API token is expired (`invalid_grant`), finish `npm run auth` in `$gscRoot` (default: `C:\KnightApps\Website Audit\GSC`) first.
 
 Compare every new run against the **2026-08-19 control group** (May 21–Aug 16, pre site changes):
 
-`E:\All Client Websites\KnightGroupWebsite\gsc-audit\2026-08-19\CONTROL-GROUP.md`
+`gsc-audit/2026-08-19/CONTROL-GROUP.md`
 
 Site totals to beat: **119 clicks / 36,453 impressions / 0.33% CTR / 21.1 position**. Re-measure the same pages and query clusters (Clearwater, Temple Terrace, Tarpon Springs, Largo, home repair, commercial handyman, fixtures/plumbing). Do not judge Home Watch or Lutz from that baseline.
 
@@ -33,6 +34,6 @@ AI / search visibility while the site evolves:
 - Do not dump `seoTarget` keywords into sentences.
 - Hillsborough/Pasco pages must not claim Pinellas daily-route density.
 - Keep Temple Terrace in the geographic graph if we accept jobs there.
-- Re-auth GSC (`npm run auth` in `E:\Website Audit\GSC`) before relying on a 3–6 month query→URL map.
+- Re-auth GSC (`npm run auth` in `C:\KnightApps\Website Audit\GSC` or `$env:KG_GSC_ROOT`) before relying on a 3–6 month query→URL map.
 
 Do not add Windows Task Scheduler jobs for this monitor. Run it from this machine on the first business day.
