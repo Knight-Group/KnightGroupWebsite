@@ -191,7 +191,8 @@
             params.get('fbclid') ||
             params.get('wbraid') ||
             params.get('gbraid') ||
-            params.get('utm_source')
+            params.get('utm_source') ||
+            params.get('utm_medium')
         );
 
         if (existing && existing.landing_page) {
@@ -493,6 +494,38 @@
         }
     }
 
+    var PAID_MEDIUM_RE = /^(?:cpc|paid|paid_social)$/i;
+
+    function hasPaidClickParams(params) {
+        if (!params || typeof params.forEach !== 'function') return false;
+        var found = false;
+        params.forEach(function (val, key) {
+            if (found) return;
+            var k = String(key || '').toLowerCase();
+            var v = String(val || '').trim();
+            if (!v) return;
+            if (k === 'gclid' || k === 'gbraid' || k === 'wbraid' || k === 'fbclid') {
+                found = true;
+            } else if (k === 'utm_medium' && PAID_MEDIUM_RE.test(v)) {
+                found = true;
+            }
+        });
+        return found;
+    }
+
+    function isPaidClick() {
+        if (hasPaidClickParams(readSearch())) return true;
+        var ref = document.referrer || '';
+        if (ref) {
+            try {
+                if (hasPaidClickParams(new URL(ref).searchParams)) return true;
+            } catch (error) {
+                // Ignore malformed referrer URLs.
+            }
+        }
+        return false;
+    }
+
     var analyticsScheduled = false;
     var analyticsBooted = false;
 
@@ -521,6 +554,14 @@
             });
             ensureAnalytics();
         }
+        if (isPaidClick()) {
+            if (document.readyState === 'loading' && typeof document.addEventListener === 'function') {
+                document.addEventListener('DOMContentLoaded', bootNow, { once: true });
+            } else {
+                bootNow();
+            }
+            return;
+        }
         events.forEach(function (ev) {
             window.addEventListener(ev, bootNow, { passive: true, once: true });
         });
@@ -538,6 +579,7 @@
     window.kgEnsureAnalytics = scheduleAnalytics;
     window.kgAttribution = attribution;
     window.kgCreateEventId = createEventId;
+    window.kgIsPaidClick = isPaidClick;
     if (typeof window.kgTrackLeadEvent !== 'function') {
         window.kgTrackLeadEvent = track;
     }

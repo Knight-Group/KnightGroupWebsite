@@ -29,17 +29,20 @@ function createSandbox({
   search = '',
   referrer = 'https://www.google.com/',
   cookie = '_fbp=fb.1.1700000000.1234567890; _fbc=fb.1.1700000000.TESTFBCLID',
+  readyState = 'complete',
   sessionStorage = createStorage(),
   localStorage = createStorage(),
   scriptsInDom = []
 } = {}) {
   const appendedScripts = [];
   const listeners = new Map();
+  const docListeners = new Map();
+  const timeouts = [];
   const documentObj = {
     title: 'Contact | Knight Group',
     referrer,
     cookie,
-    readyState: 'complete',
+    readyState,
     head: {
       appendChild(el) {
         appendedScripts.push(el);
@@ -52,6 +55,14 @@ function createSandbox({
     },
     createElement(tag) {
       return { tagName: tag.toUpperCase(), src: '', async: false };
+    },
+    addEventListener(ev, fn) {
+      if (!docListeners.has(ev)) docListeners.set(ev, []);
+      docListeners.get(ev).push(fn);
+    },
+    removeEventListener(ev, fn) {
+      if (!docListeners.has(ev)) return;
+      docListeners.set(ev, docListeners.get(ev).filter((f) => f !== fn));
     },
     querySelector(sel) {
       if (sel.includes('kg-analytics.')) {
@@ -87,13 +98,19 @@ function createSandbox({
     crypto: { randomUUID: () => '11111111-2222-3333-4444-555555555555' },
     URL,
     URLSearchParams,
-    setTimeout() { return 1; },
+    setTimeout(fn, delay) {
+      timeouts.push({ fn, delay });
+      return timeouts.length;
+    },
     clearTimeout() {},
     addEventListener(ev, fn) {
       if (!listeners.has(ev)) listeners.set(ev, []);
       listeners.get(ev).push(fn);
     },
-    removeEventListener() {}
+    removeEventListener(ev, fn) {
+      if (!listeners.has(ev)) return;
+      listeners.set(ev, listeners.get(ev).filter((f) => f !== fn));
+    }
   };
   windowObj.window = windowObj;
 
@@ -116,7 +133,12 @@ function createSandbox({
     clearTimeout: windowObj.clearTimeout
   });
 
-  return { ctx, windowObj, documentObj, appendedScripts, sessionStorage, localStorage };
+  function dispatchDocEvent(ev) {
+    const fns = (docListeners.get(ev) || []).slice();
+    fns.forEach((fn) => fn());
+  }
+
+  return { ctx, windowObj, documentObj, appendedScripts, listeners, docListeners, timeouts, dispatchDocEvent, sessionStorage, localStorage };
 }
 
 test('canonical-redirect.js and includes.js do not duplicate-load when kg-analytics.min.js is already present', () => {
@@ -319,4 +341,133 @@ test('internal/test traffic is suppressed from dataLayer', () => {
   sb.windowObj.kgAnalyticsTrack('phone_click', { phone_href: 'tel:+18136493341' });
   const custom = sb.windowObj.dataLayer.filter((x) => x && x.event === 'phone_click');
   assert.equal(custom.length, 0);
+});
+
+test('paid clicks via URL params boot GTM immediately at DOMContentLoaded without 4000ms delay (both source and min)', () => {
+  const paidQueries = [
+    '?gclid=GCLID_TEST_1',
+    '?gbraid=GBRAID_TEST_1',
+    '?wbraid=WBRAID_TEST_1',
+    '?fbclid=FBCLID_TEST_1',
+    '?utm_source=google&utm_medium=cpc',
+    '?utm_source=google&utm_medium=CPC',
+    '?utm_source=meta&utm_medium=paid',
+    '?utm_source=meta&utm_medium=paid_social'
+  ];
+
+  for (const [label, src] of [['kg-analytics.js', ANALYTICS_SRC], ['kg-analytics.min.js', ANALYTICS_MIN_SRC]]) {
+    for (const search of paidQueries) {
+      // Defer-script / interactive DOM state: boots immediately (0ms delay, no 4000ms timer)
+      const sbInteractive = createSandbox({
+        pathname: '/clearwater-handyman',
+        search,
+        referrer: 'https://www.google.com/',
+        readyState: 'interactive'
+      });
+      vm.runInContext(src, sbInteractive.ctx);
+      const gtmScripts = sbInteractive.appendedScripts.filter((s) => (s.src || '').includes('googletagmanager.com/gtm.js?id=GTM-MNHVDBHG'));
+      assert.equal(gtmScripts.length, 1, `${label} ${search} must boot GTM immediately when interactive`);
+      assert.equal(sbInteractive.windowObj._gtmLoaded, true, `${label} ${search} must set window._gtmLoaded to prevent inline double-load`);
+      assert.equal(sbInteractive.timeouts.some((t) => t.delay === 4000), false, `${label} ${search} must NOT schedule 4000ms delay`);
+
+      // Loading DOM state (non-defer head script): waits for DOMContentLoaded, then boots immediately
+      const sbLoading = createSandbox({
+        pathname: '/clearwater-handyman',
+        search,
+        referrer: '',
+        readyState: 'loading'
+      });
+      vm.runInContext(src, sbLoading.ctx);
+      assert.equal(sbLoading.appendedScripts.filter((s) => (s.src || '').includes('gtm.js')).length, 0, `${label} ${search} waits for DOMContentLoaded while loading`);
+      assert.equal(sbLoading.timeouts.some((t) => t.delay === 4000), false, `${label} ${search} must NOT schedule 4000ms timer while loading`);
+      sbLoading.documentObj.readyState = 'interactive';
+      sbLoading.dispatchDocEvent('DOMContentLoaded');
+      assert.equal(sbLoading.appendedScripts.filter((s) => (s.src || '').includes('googletagmanager.com/gtm.js?id=GTM-MNHVDBHG')).length, 1, `${label} ${search} must boot GTM immediately on DOMContentLoaded`);
+    }
+  }
+});
+
+test('paid clicks via document.referrer boot GTM immediately without 4000ms delay', () => {
+  const paidReferrers = [
+    'https://www.knightgroup.com/clearwater-handyman?gclid=REF_GC_1',
+    'https://ads.example.com/click?gbraid=REF_GB_1',
+    'https://ads.example.com/click?wbraid=REF_WB_1',
+    'https://l.facebook.com/?fbclid=REF_FB_1',
+    'https://www.knightgroup.com/pricing?utm_medium=cpc',
+    'https://www.knightgroup.com/pricing?utm_medium=paid',
+    'https://www.knightgroup.com/pricing?utm_medium=paid_social'
+  ];
+
+  for (const referrer of paidReferrers) {
+    const sb = createSandbox({
+      pathname: '/contact',
+      search: '',
+      referrer,
+      readyState: 'interactive'
+    });
+    vm.runInContext(ANALYTICS_MIN_SRC, sb.ctx);
+    const gtmScripts = sb.appendedScripts.filter((s) => (s.src || '').includes('googletagmanager.com/gtm.js?id=GTM-MNHVDBHG'));
+    assert.equal(gtmScripts.length, 1, `referrer ${referrer} must trigger immediate GTM boot`);
+    assert.equal(sb.timeouts.some((t) => t.delay === 4000), false, `referrer ${referrer} must bypass 4000ms timer`);
+  }
+});
+
+test('organic and direct visitors preserve 4000ms lazy-load GTM performance', () => {
+  const organicCases = [
+    { search: '', referrer: '' },
+    { search: '', referrer: 'https://www.google.com/search?q=clearwater+handyman' },
+    { search: '?utm_source=google&utm_medium=organic', referrer: 'https://www.google.com/' },
+    { search: '?utm_source=facebook&utm_medium=social', referrer: 'https://www.facebook.com/' },
+    { search: '?gclid=', referrer: 'not-a-valid-url' }
+  ];
+
+  for (const { search, referrer } of organicCases) {
+    const sb = createSandbox({
+      pathname: '/clearwater-handyman',
+      search,
+      referrer,
+      readyState: 'complete'
+    });
+    vm.runInContext(ANALYTICS_MIN_SRC, sb.ctx);
+    const gtmScripts = sb.appendedScripts.filter((s) => (s.src || '').includes('googletagmanager.com/gtm.js'));
+    assert.equal(gtmScripts.length, 0, `organic case (${search} | ${referrer}) must NOT eagerly inject GTM`);
+    assert.equal(sb.timeouts.some((t) => t.delay === 4000), true, `organic case (${search} | ${referrer}) must preserve 4000ms lazy timer`);
+    assert.ok((sb.listeners.get('pointerdown') || []).length >= 1, 'organic case must preserve user-interaction boot listeners');
+  }
+});
+
+test('all public HTML forms use kg-contact-turnstile with zero legacy formspree.io endpoints', () => {
+  const legacy7 = [
+    'gallery/6-locksets-and-2-fake-3b657bc-before-after.html',
+    'gallery/change-3-521baf7-before-after.html',
+    'gallery/change-lock-set-on-2-with-4-matching-key-03d49fa-before-after.html',
+    'gallery/handyman-repair-669cf03-before-after.html',
+    'gallery/replace-air-filters-return-8a1a34c-before-after.html',
+    'gallery/replace-battery-7750705-before-after.html',
+    'gallery/work-scope-33fc78f-before-after.html'
+  ];
+
+  for (const rel of legacy7) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.equal(html.includes('formspree.io'), false, `${rel} must not contain formspree.io`);
+    assert.ok(html.includes('action="https://kg-contact-turnstile.knightlogics.workers.dev"'), `${rel} must post to kg-contact-turnstile`);
+    assert.ok(html.includes('/JS/kg-site-config.js?v=20261221-turnstile'), `${rel} must load kg-site-config.js`);
+    assert.ok(html.includes('/JS/kg-form-guard.js?v=20261221-turnstile'), `${rel} must load kg-form-guard.js`);
+    assert.ok(html.includes('autocomplete="new-password"'), `${rel} must harden honeypot autocomplete`);
+  }
+
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      const rel = path.relative(ROOT, full).replace(/\\/g, '/');
+      if (entry.isDirectory()) {
+        if (['.git', '.github', 'scripts', 'Chess-Game-main', 'node_modules', 'workers', 'gsc-audit'].includes(entry.name)) continue;
+        walk(full);
+      } else if (entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(full, 'utf8');
+        assert.equal(html.includes('formspree.io'), false, `Public HTML ${rel} still references formspree.io`);
+      }
+    }
+  }
+  walk(ROOT);
 });
