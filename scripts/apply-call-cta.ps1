@@ -1,4 +1,14 @@
-$root = "e:\All Client Websites\KnightGroupWebsite"
+param(
+    [string]$SiteRoot = $(if ($env:KG_WEBSITE_ROOT) { $env:KG_WEBSITE_ROOT } else { Split-Path -Parent $PSScriptRoot })
+)
+
+$ErrorActionPreference = "Stop"
+
+if (-not (Test-Path -LiteralPath $SiteRoot -PathType Container)) {
+    throw "Configured SiteRoot does not exist or is not a directory: $SiteRoot"
+}
+
+$root = (Resolve-Path -LiteralPath $SiteRoot).Path
 
 $ctaDark = @'
 <a href="tel:+18136493341" class="header-btn-primary kg-header-call" title="Click to call or text (813) 649-3341" aria-label="Call or text (813) 649-3341">

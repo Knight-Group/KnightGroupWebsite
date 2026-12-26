@@ -1,10 +1,18 @@
+const fs = require('fs');
+const path = require('path');
 const { chromium } = require('playwright');
 
+const BASE_URL = (process.env.KG_DEBUG_BASE_URL || 'http://127.0.0.1:8083').replace(/\/+$/, '');
+const SCREENSHOT_DIR = process.env.KG_DEBUG_SCREENSHOT_DIR
+  ? path.resolve(process.env.KG_DEBUG_SCREENSHOT_DIR)
+  : path.join(__dirname, 'screenshots');
+
 (async () => {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
   const browser = await chromium.launch();
   for (const [w, h] of [[1440, 900], [1366, 768], [1280, 800]]) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
-    await page.goto('http://127.0.0.1:8083/?v=hero-faithworks-' + w, { waitUntil: 'networkidle' });
+    await page.goto(`${BASE_URL}/?v=hero-faithworks-${w}`, { waitUntil: 'networkidle' });
     await page.waitForSelector('.kg-hero.kg-hero-panels-ready', { timeout: 15000 });
     await page.waitForTimeout(2500);
     const d = await page.evaluate(() => {
@@ -37,7 +45,7 @@ const { chromium } = require('playwright');
     });
     console.log(w + 'x' + h, JSON.stringify(d));
     if (w === 1440) {
-      await page.screenshot({ path: 'E:/All Client Websites/KnightGroupWebsite/scripts/screenshots/hero-faithworks-1440.png' });
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'hero-faithworks-1440.png') });
     }
     await page.close();
   }

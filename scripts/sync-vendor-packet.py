@@ -1,20 +1,35 @@
 #!/usr/bin/env python3
 """Copy the public vendor packet onto the Knight Group site.
 
-Source of truth: E:\\Handyman Ticket Manager\\Vendor Info
-Public dest:     website/vendor/
+Source of truth: Vendor Info inside Handyman Ticket Manager (resolved via
+`--vendor-info`, `--htm-root`, `KG_VENDOR_INFO_DIR`, `KG_HTM_ROOT` / `HTM_ROOT`,
+or ancestor auto-detection).
+Public dest:     vendor/
 
 Never copies ACH, bank secrets, driver's licenses, wallet cards, or the full policy PDF.
 """
 
 from __future__ import annotations
 
+import argparse
+import os
+import sys
+import tempfile
 import zipfile
 from datetime import date
 from pathlib import Path
 
-VENDOR_INFO = Path(r"E:\Handyman Ticket Manager\Vendor Info")
-SITE_VENDOR = Path(__file__).resolve().parents[1] / "vendor"
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from io_guards import atomic_write_bytes, atomic_write_text  # noqa: E402
+from ops_paths import resolve_vendor_info_dir  # noqa: E402
+
+# Optional module-level override for callers/tests; otherwise resolved via ops_paths.
+VENDOR_INFO: Path | None = None
+SITE_VENDOR = ROOT / "vendor"
 TODAY = date.today().isoformat()
 
 # (source filename in Vendor Info, public filename)
@@ -102,12 +117,37 @@ def redact_personal_gmail(pdf_bytes: bytes) -> bytes:
     return out
 
 
+def _write_zip_atomic(zip_path: Path, readme_text: str, doc_paths: list[Path]) -> None:
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Path | None = None
+    try:
+        fd, tmp_name = tempfile.mkstemp(
+            prefix=f".{zip_path.name}.",
+            suffix=".tmp",
+            dir=str(zip_path.parent),
+        )
+        os.close(fd)
+        tmp_path = Path(tmp_name)
+        with zipfile.ZipFile(tmp_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("README.txt", readme_text)
+            for doc in doc_paths:
+                zf.write(doc, doc.name)
+        os.replace(tmp_path, zip_path)
+        tmp_path = None
+    finally:
+        if tmp_path is not None:
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+
+
 def copy_public_doc(src: Path, dest: Path, dest_name: str) -> None:
     data = src.read_bytes()
     if dest_name == "knight-group-wc-exemption-nicholas-knight.pdf":
         data = redact_personal_gmail(data)
         print(f"redacted gmail on {dest_name}")
-    dest.write_bytes(data)
+    atomic_write_bytes(dest, data)
 
 
 def refresh_readme_only() -> int:
@@ -115,25 +155,57 @@ def refresh_readme_only() -> int:
 
     Used when only the README wording changes (no access to Vendor Info needed).
     """
+    SITE_VENDOR.mkdir(parents=True, exist_ok=True)
+    doc_paths: list[Path] = []
+    for _src, dest_name, _label in PUBLIC_DOCS:
+        dest = SITE_VENDOR / dest_name
+        if not dest.is_file():
+            raise FileNotFoundError(f"Missing public packet file: {dest}")
+        doc_paths.append(dest)
+
     readme = SITE_VENDOR / "README.txt"
-    readme.write_text(README, encoding="utf-8")
+    atomic_write_text(readme, README, encoding="utf-8")
     zip_path = SITE_VENDOR / ZIP_NAME
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("README.txt", README)
-        for _src, dest_name, _label in PUBLIC_DOCS:
-            dest = SITE_VENDOR / dest_name
-            if not dest.is_file():
-                raise FileNotFoundError(f"Missing public packet file: {dest}")
-            zf.write(dest, dest.name)
+    _write_zip_atomic(zip_path, README, doc_paths)
     print(f"refreshed vendor/README.txt and vendor/{ZIP_NAME}")
     return 0
 
 
-def main() -> int:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Copy the public vendor packet onto the Knight Group site.")
+    parser.add_argument(
+        "--readme-only",
+        action="store_true",
+        help="Rewrite vendor/README.txt and rebuild the zip from existing files in vendor/ without Vendor Info.",
+    )
+    parser.add_argument(
+        "--vendor-info",
+        help="Path to the Vendor Info source directory (overrides KG_VENDOR_INFO_DIR / auto-detection).",
+    )
+    parser.add_argument(
+        "--htm-root",
+        help="Path to Handyman Ticket Manager root containing 'Vendor Info' (overrides KG_HTM_ROOT / HTM_ROOT).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    if args.readme_only:
+        return refresh_readme_only()
+
+    vendor_info = resolve_vendor_info_dir(
+        cli_dir=args.vendor_info if args.vendor_info else VENDOR_INFO,
+        cli_htm_root=args.htm_root,
+        repo_root=ROOT,
+        required=True,
+    )
+    assert vendor_info is not None
+
     SITE_VENDOR.mkdir(parents=True, exist_ok=True)
     copied: list[Path] = []
     for src_name, dest_name, _label in PUBLIC_DOCS:
-        src = VENDOR_INFO / src_name
+        src = vendor_info / src_name
         if not src.is_file():
             raise FileNotFoundError(f"Missing packet file: {src}")
         dest = SITE_VENDOR / dest_name
@@ -142,20 +214,13 @@ def main() -> int:
         print(f"copied {src_name} -> vendor/{dest_name} ({dest.stat().st_size} bytes)")
 
     readme = SITE_VENDOR / "README.txt"
-    readme.write_text(README, encoding="utf-8")
+    atomic_write_text(readme, README, encoding="utf-8")
 
     zip_path = SITE_VENDOR / ZIP_NAME
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("README.txt", README)
-        for dest in copied:
-            zf.write(dest, dest.name)
+    _write_zip_atomic(zip_path, README, copied)
     print(f"wrote vendor/{ZIP_NAME} ({zip_path.stat().st_size} bytes)")
     return 0
 
 
 if __name__ == "__main__":
-    import sys
-
-    if "--readme-only" in sys.argv:
-        raise SystemExit(refresh_readme_only())
     raise SystemExit(main())

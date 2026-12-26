@@ -1,17 +1,29 @@
 # Knight Group weekly growth loop: GSC pull + optional Serper + action report
+param(
+    [string]$MainSiteRoot,
+    [string]$OutreachRoot
+)
+
 $ErrorActionPreference = "Stop"
 
+. (Join-Path $PSScriptRoot "Resolve-OpsPaths.ps1")
+
 $siteRoot = Split-Path -Parent $PSScriptRoot
-$mainSite = "E:\KnightLogics-Growth-System\MainSite"
-$outreach = "E:\KnightLogics-Growth-System\CRM\OutreachEngine"
+$mainSite = Resolve-KgMainSiteRoot -ExplicitRoot $MainSiteRoot -SiteRoot $siteRoot
+$outreach = Resolve-KgOutreachRoot -ExplicitRoot $OutreachRoot -SiteRoot $siteRoot -Optional
 $date = Get-Date -Format "yyyy-MM-dd"
 $outDir = Join-Path $siteRoot "seo-audit\$date"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
-$env:KNIGHTGROUP_GSC_SITE_URL = "https://www.knightgroup.com/"
-$env:GSC_SITE_URL = $env:KNIGHTGROUP_GSC_SITE_URL
+$gscSite = if ($env:KNIGHTGROUP_GSC_SITE_URL) { $env:KNIGHTGROUP_GSC_SITE_URL } else { "https://www.knightgroup.com/" }
+$env:KNIGHTGROUP_GSC_SITE_URL = $gscSite
+$env:GSC_SITE_URL = $gscSite
 
 Write-Host "=== Knight Group weekly growth ($date) ==="
+Write-Host "  MainSite: $mainSite"
+if ($outreach) {
+    Write-Host "  Outreach: $outreach"
+}
 
 # 1) GSC API
 Push-Location $mainSite
@@ -39,9 +51,9 @@ finally {
     Pop-Location
 }
 
-# 3) Serper SERP snapshot (uses SERPER_API_KEY from OutreachEngine .env)
+# 3) Serper SERP snapshot (uses SERPER_API_KEY from env or OutreachEngine .env)
 $serpConfig = Join-Path $siteRoot "seo\knight-group-serp-config.json"
-if ((Test-Path $serpConfig) -and (Test-Path $outreach)) {
+if ((Test-Path $serpConfig) -and $outreach -and (Test-Path $outreach)) {
     Push-Location $outreach
     try {
         python serp_intel.py --config $serpConfig --report --json --notes "knightgroup-$date"

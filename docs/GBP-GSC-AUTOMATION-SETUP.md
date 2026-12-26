@@ -4,13 +4,13 @@ Reuse the same Google Cloud OAuth app as Knight Logics (`GSC-Analytics-Tracker` 
 
 ## What is already automated (Knight Logics)
 
-| Tool | Path |
+| Tool | Relative Path (under `C:\KnightApps\` or `KG_GROWTH_ROOT`) |
 | --- | --- |
-| GSC API weekly pull | `E:\KnightLogics-Growth-System\MainSite\scripts\gsc_api.py` |
-| GBP review sync | `E:\KnightLogics-Growth-System\MainSite\scripts\sync-google-reviews.js` |
-| Weekly bundle | `MainSite\scripts\seo_weekly_baseline.py` |
+| GSC API weekly pull | `KnightLogics-Growth-System\MainSite\scripts\gsc_api.py` |
+| GBP review sync | `KnightLogics-Growth-System\MainSite\scripts\sync-google-reviews.js` |
+| Weekly bundle | `KnightLogics-Growth-System\MainSite\scripts\seo_weekly_baseline.py` |
 
-Knight Group now has its **own** review sync script in this repo. GSC pulls still run from Knight Logics MainSite with a property override (below).
+Knight Group now has its **own** review sync script in this repo. GSC pulls still run from Knight Logics MainSite with a property override (below). Both weekly PowerShell scripts (`scripts/knight-group-weekly-seo.ps1` and `scripts/knight-group-weekly-growth.ps1`) auto-detect `KnightLogics-Growth-System` from repo ancestors (`C:\KnightApps`, `E:\`, or sibling checkouts) and support `-MainSiteRoot` / `-OutreachRoot` flags or env vars (`KG_MAINSITE_ROOT`, `KG_OUTREACH_ROOT`, `KG_GROWTH_ROOT`).
 
 ---
 
@@ -45,7 +45,7 @@ KNIGHTGROUP_GSC_SITE_URL=https://www.knightgroup.com/
 
 ## Step 2 — Find GBP location IDs (one time)
 
-From `E:\All Client Websites\KnightGroupWebsite`:
+From the Knight Group website repo root (e.g. `C:\KnightApps\All Client Websites\KnightGroupWebsite`):
 
 ```powershell
 npm run reviews:sync-google:dry-run
@@ -54,7 +54,7 @@ npm run reviews:sync-google:dry-run
 If discovery works, the error or log lists available `accounts/...` and `locations/...`. If you get **429 quota** on account discovery, set `KNIGHTGROUP_GBP_ACCOUNT_NAME` and `KNIGHTGROUP_GBP_LOCATION_NAME` manually:
 
 1. Open [Google Business Profile](https://business.google.com/) → Knight Group location.
-2. Or use the Knight Logics doc: `E:\KnightLogics-Growth-System\MainSite\docs\GOOGLE-REVIEWS-DYNAMIC-SYNC.md`
+2. Or use the Knight Logics doc: `KnightLogics-Growth-System\MainSite\docs\GOOGLE-REVIEWS-DYNAMIC-SYNC.md`
 
 Then run:
 
@@ -68,15 +68,15 @@ Output: `data/google-reviews.json`
 
 ## Step 3 — Weekly Knight Group SEO pull (GSC)
 
-From PowerShell:
+From PowerShell (repo root):
 
 ```powershell
-& "E:\All Client Websites\KnightGroupWebsite\scripts\knight-group-weekly-seo.ps1"
+.\scripts\knight-group-weekly-seo.ps1
 ```
 
-Writes JSON under `E:\All Client Websites\KnightGroupWebsite\seo-audit\<date>\`.
+Writes JSON under `seo-audit\<date>\` inside the repo.
 
-Requires Knight Logics GSC auth once: `python E:\KnightLogics-Growth-System\MainSite\scripts\gsc_api.py auth` (same Google account that owns knightgroup.com in Search Console).
+Requires Knight Logics GSC auth once: `python <MainSite>\scripts\gsc_api.py auth` (same Google account that owns knightgroup.com in Search Console). Override paths with `-MainSiteRoot`, `KG_MAINSITE_ROOT`, or `KG_GROWTH_ROOT` if needed.
 
 ---
 
@@ -92,7 +92,6 @@ Requires Knight Logics GSC auth once: `python E:\KnightLogics-Growth-System\Main
 ## Weekly growth script (audit → report → next actions)
 
 ```powershell
-cd E:\All Client Websites\KnightGroupWebsite
 .\scripts\knight-group-weekly-growth.ps1
 ```
 
@@ -111,7 +110,7 @@ Knight Logics already uses Serper in `CRM/OutreachEngine` (`serp_intel.py`). Kni
 
 - `seo/knight-group-serp-config.json` — handyman keywords for Pinellas / Clearwater / Safety Harbor
 
-Requires `SERPER_API_KEY` in `E:\KnightLogics-Growth-System\CRM\OutreachEngine\.env`.
+`scripts/serp-meta-research.py` reads `SERPER_API_KEY` directly from the environment, or from `--env-file`, `KG_SERPER_ENV_FILE`, `KG_OUTREACH_ROOT`, `KG_GROWTH_ROOT`, or an auto-detected sibling `KnightLogics-Growth-System\CRM\OutreachEngine\.env`.
 
 Use Serper to see **who ranks above you** for target terms (not to spam links). Compare titles and page types, then adjust Knight Group pages manually or via approved copy changes.
 

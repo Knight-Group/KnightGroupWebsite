@@ -20,6 +20,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import io_guards  # noqa: E402
+import ops_paths  # noqa: E402
 import schema_graph  # noqa: E402
 import smm_paths  # noqa: E402
 from seo_page_data import NICHE_SERVICES, TRUST_PAGES  # noqa: E402
@@ -1789,8 +1790,8 @@ class TabletHeaderBrandLockupCssTests(unittest.TestCase):
                 f"{name} missing overflow:visible guard for tablet .logo-section",
             )
 
-        header_css = re.sub(r"\s+", "", (self.CSS_DIR / "header.css").read_text(encoding="utf-8"))
-        header_min = re.sub(r"\s+", "", (self.CSS_DIR / "header.min.css").read_text(encoding="utf-8"))
+        header_css = re.sub(r";}", "}", re.sub(r"\s+", "", (self.CSS_DIR / "header.css").read_text(encoding="utf-8")))
+        header_min = re.sub(r";}", "}", re.sub(r"\s+", "", (self.CSS_DIR / "header.min.css").read_text(encoding="utf-8")))
         for label, compact in (("header.css", header_css), ("header.min.css", header_min)):
             self.assertNotIn("max-width:190px", compact, f"{label} still caps .company-name at 190px")
             self.assertIn(
@@ -1798,6 +1799,405 @@ class TabletHeaderBrandLockupCssTests(unittest.TestCase):
                 compact,
                 f"{label} broke mobile <=600px .company-name hiding rule",
             )
+
+
+class OpsPathsAndHelperScriptsTests(unittest.TestCase):
+    def test_htm_and_vendor_info_resolution_precedence_and_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo_root = base / "All Client Websites" / "KnightGroupWebsite"
+            repo_root.mkdir(parents=True)
+
+            auto_htm = base / "HandymanTicketManager"
+            (auto_htm / "ticket_manager").mkdir(parents=True)
+            auto_vendor = auto_htm / "Vendor Info"
+            auto_vendor.mkdir(parents=True)
+
+            legacy_htm = base / "Handyman Ticket Manager"
+            (legacy_htm / "ticket_manager").mkdir(parents=True)
+            (legacy_htm / "Vendor Info").mkdir(parents=True)
+
+            cli_htm = base / "cli-htm"
+            (cli_htm / "Vendor Info").mkdir(parents=True)
+            env_htm = base / "env-htm"
+            (env_htm / "Vendor Info").mkdir(parents=True)
+            cli_vendor = base / "cli-vendor"
+            cli_vendor.mkdir()
+            env_vendor = base / "env-vendor"
+            env_vendor.mkdir()
+
+            self.assertEqual(
+                ops_paths.resolve_htm_root(
+                    cli_root=cli_htm,
+                    env={"KG_HTM_ROOT": str(env_htm)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                cli_htm,
+            )
+            self.assertEqual(
+                ops_paths.resolve_htm_root(
+                    env={"KG_HTM_ROOT": str(env_htm), "HTM_ROOT": str(cli_htm)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                env_htm,
+            )
+            self.assertEqual(
+                ops_paths.resolve_htm_root(
+                    env={"KG_HTM_ROOT": "", "HTM_ROOT": str(env_htm)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                env_htm,
+            )
+            # Prefers HandymanTicketManager over legacy spaced name when both exist.
+            self.assertEqual(
+                ops_paths.resolve_htm_root(
+                    env={},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                auto_htm.resolve(),
+            )
+
+            # Vendor Info precedence: --vendor-info > KG_VENDOR_INFO_DIR > --htm-root > KG_HTM_ROOT > auto
+            self.assertEqual(
+                ops_paths.resolve_vendor_info_dir(
+                    cli_dir=cli_vendor,
+                    cli_htm_root=cli_htm,
+                    env={"KG_VENDOR_INFO_DIR": str(env_vendor), "KG_HTM_ROOT": str(env_htm)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                cli_vendor,
+            )
+            self.assertEqual(
+                ops_paths.resolve_vendor_info_dir(
+                    cli_htm_root=cli_htm,
+                    env={"KG_VENDOR_INFO_DIR": str(env_vendor)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                env_vendor,
+            )
+            self.assertEqual(
+                ops_paths.resolve_vendor_info_dir(
+                    cli_htm_root=cli_htm,
+                    env={},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                cli_htm / "Vendor Info",
+            )
+            self.assertEqual(
+                ops_paths.resolve_vendor_info_dir(
+                    env={"KG_HTM_ROOT": str(env_htm)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                env_htm / "Vendor Info",
+            )
+            self.assertEqual(
+                ops_paths.resolve_vendor_info_dir(
+                    env={},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                ),
+                auto_vendor.resolve(),
+            )
+
+            missing = base / "does-not-exist"
+            with self.assertRaises(FileNotFoundError):
+                ops_paths.resolve_htm_root(
+                    cli_root=missing,
+                    env={},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                )
+            with self.assertRaises(FileNotFoundError):
+                ops_paths.resolve_vendor_info_dir(
+                    env={"KG_VENDOR_INFO_DIR": str(missing)},
+                    repo_root=repo_root,
+                    include_platform_defaults=False,
+                )
+
+    def test_ops_paths_platform_defaults_prefer_c_knightapps_and_skip_on_posix(self) -> None:
+        fake_repo = Path("/workspace/All Client Websites/KnightGroupWebsite")
+        htm_posix = [str(p).replace("\\", "/") for p in ops_paths.iter_htm_candidates(fake_repo, is_windows=False)]
+        self.assertNotIn("C:/KnightApps/HandymanTicketManager", htm_posix)
+        self.assertNotIn("E:/Handyman Ticket Manager", htm_posix)
+
+        htm_win = [str(p).replace("\\", "/") for p in ops_paths.iter_htm_candidates(fake_repo, is_windows=True)]
+        self.assertLess(
+            htm_win.index("C:/KnightApps/HandymanTicketManager"),
+            htm_win.index("E:/Handyman Ticket Manager"),
+        )
+
+        outreach_posix = [
+            str(p).replace("\\", "/")
+            for p in ops_paths.iter_outreach_candidates(fake_repo, is_windows=False)
+        ]
+        self.assertNotIn("C:/KnightApps/KnightLogics-Growth-System/CRM/OutreachEngine", outreach_posix)
+        self.assertNotIn("E:/KnightLogics-Growth-System/CRM/OutreachEngine", outreach_posix)
+
+        outreach_win = [
+            str(p).replace("\\", "/")
+            for p in ops_paths.iter_outreach_candidates(fake_repo, is_windows=True)
+        ]
+        self.assertLess(
+            outreach_win.index("C:/KnightApps/KnightLogics-Growth-System/CRM/OutreachEngine"),
+            outreach_win.index("E:/KnightLogics-Growth-System/CRM/OutreachEngine"),
+        )
+
+        mainsite_win = [
+            str(p).replace("\\", "/")
+            for p in ops_paths.iter_mainsite_candidates(fake_repo, is_windows=True)
+        ]
+        self.assertLess(
+            mainsite_win.index("C:/KnightApps/KnightLogics-Growth-System/MainSite"),
+            mainsite_win.index("E:/KnightLogics-Growth-System/MainSite"),
+        )
+
+    def test_sync_vendor_packet_supports_cli_vendor_info_and_readme_only(self) -> None:
+        import zipfile
+
+        mod = _load_script("sync-vendor-packet.py", "test_sync_vendor_packet_portable")
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            vendor_src = base / "Vendor Info"
+            vendor_src.mkdir()
+            for src_name, _dest_name, _label in mod.PUBLIC_DOCS:
+                (vendor_src / src_name).write_bytes(b"%PDF-1.4\n%%EOF\n")
+
+            site_vendor = base / "site" / "vendor"
+            mod.ROOT = base / "site"
+            mod.SITE_VENDOR = site_vendor
+            mod.VENDOR_INFO = None
+
+            with mock.patch.object(mod, "redact_personal_gmail", side_effect=lambda b: b):
+                self.assertEqual(mod.main(["--vendor-info", str(vendor_src)]), 0)
+
+            zip_path = site_vendor / mod.ZIP_NAME
+            self.assertTrue(zip_path.is_file())
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                names = set(zf.namelist())
+            self.assertIn("README.txt", names)
+            for _src_name, dest_name, _label in mod.PUBLIC_DOCS:
+                self.assertIn(dest_name, names)
+
+            # --readme-only succeeds without any Vendor Info directory available
+            with mock.patch.object(
+                mod,
+                "resolve_vendor_info_dir",
+                side_effect=AssertionError("should not resolve Vendor Info in --readme-only mode"),
+            ):
+                self.assertEqual(mod.main(["--readme-only"]), 0)
+
+            # Missing --vendor-info fails closed
+            with self.assertRaises(FileNotFoundError):
+                mod.main(["--vendor-info", str(base / "missing-vendor")])
+
+    def test_serp_meta_research_loads_key_from_env_var_cli_file_and_autodetect(self) -> None:
+        mod = _load_script("serp-meta-research.py", "test_serp_meta_research_portable")
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo_root = base / "All Client Websites" / "KnightGroupWebsite"
+            repo_root.mkdir(parents=True)
+            auto_outreach = base / "KnightLogics-Growth-System" / "CRM" / "OutreachEngine"
+            auto_outreach.mkdir(parents=True)
+            (auto_outreach / ".env").write_text('SERPER_API_KEY="auto-key-123"\n', encoding="utf-8")
+
+            cli_env = base / "custom.env"
+            cli_env.write_text("SERPER_API_KEY=cli-key-456\n", encoding="utf-8")
+
+            mod.ROOT = repo_root
+            mod.OUTREACH_ENV = None
+
+            # Direct SERPER_API_KEY env var works with zero external checkout
+            self.assertEqual(
+                mod.load_serper_key(
+                    env={"SERPER_API_KEY": "direct-env-token"},
+                    include_platform_defaults=False,
+                ),
+                "direct-env-token",
+            )
+            # --env-file overrides SERPER_API_KEY env var
+            self.assertEqual(
+                mod.load_serper_key(
+                    cli_env_file=cli_env,
+                    env={"SERPER_API_KEY": "direct-env-token"},
+                    include_platform_defaults=False,
+                ),
+                "cli-key-456",
+            )
+            # Ancestor auto-detection finds OutreachEngine/.env
+            self.assertEqual(
+                mod.load_serper_key(
+                    env={},
+                    include_platform_defaults=False,
+                ),
+                "auto-key-123",
+            )
+            # Explicit missing --env-file fails closed
+            with self.assertRaises(FileNotFoundError):
+                mod.load_serper_key(
+                    cli_env_file=base / "missing.env",
+                    env={"SERPER_API_KEY": "direct-env-token"},
+                    include_platform_defaults=False,
+                )
+
+    def test_export_gallery_after_stills_imports_cleanly_and_loads_htm_lazily(self) -> None:
+        mod = _load_script("export_gallery_after_stills.py", "test_export_after_stills_portable")
+        self.assertEqual(mod.group_hash("before-after-demo-1234abc"), "1234abc")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo_root = base / "All Client Websites" / "KnightGroupWebsite"
+            repo_root.mkdir(parents=True)
+            htm_root = base / "HandymanTicketManager"
+            pkg = htm_root / "ticket_manager"
+            pkg.mkdir(parents=True)
+            (pkg / "__init__.py").write_text("", encoding="utf-8")
+            (pkg / "photos.py").write_text(
+                "from pathlib import Path\n"
+                "def photo_file_path(ticket, name):\n"
+                "    return Path(ticket) / name\n",
+                encoding="utf-8",
+            )
+            (pkg / "state_paths.py").write_text(
+                "from pathlib import Path\n"
+                "def tickets_db_path():\n"
+                "    return Path('synthetic.db')\n",
+                encoding="utf-8",
+            )
+
+            mod.ROOT = repo_root
+            mod.HTM_ROOT = None
+
+            saved_modules = {
+                name: sys.modules.pop(name)
+                for name in list(sys.modules)
+                if name == "ticket_manager" or name.startswith("ticket_manager.")
+            }
+            saved_path = list(sys.path)
+            try:
+                resolved, photo_fn, db_fn = mod.load_ticket_manager(
+                    env={},
+                    include_platform_defaults=False,
+                )
+                self.assertEqual(resolved, htm_root.resolve())
+                self.assertEqual(photo_fn("T-1", "a.jpg"), Path("T-1") / "a.jpg")
+                self.assertEqual(db_fn(), Path("synthetic.db"))
+
+                with self.assertRaises(FileNotFoundError):
+                    mod.load_ticket_manager(
+                        htm_root=base / "missing-htm",
+                        env={},
+                        include_platform_defaults=False,
+                    )
+            finally:
+                sys.path[:] = saved_path
+                for name in list(sys.modules):
+                    if name == "ticket_manager" or name.startswith("ticket_manager."):
+                        sys.modules.pop(name, None)
+                sys.modules.update(saved_modules)
+
+    def test_ops_helper_scripts_contain_no_hardcoded_drive_letter_paths(self) -> None:
+        drive_pattern = re.compile(r"""['"][A-Za-z]:[/\\]""")
+        target_scripts = (
+            "sync-vendor-packet.py",
+            "serp-meta-research.py",
+            "export_gallery_after_stills.py",
+            "knight-group-weekly-growth.ps1",
+            "knight-group-weekly-seo.ps1",
+            "apply-call-cta.ps1",
+            "debug-hero-faithworks.js",
+            "debug-hero-layout.js",
+            "run-gbp-review-sync_hidden.vbs",
+        )
+        for script_name in target_scripts:
+            source = (SCRIPT_DIR / script_name).read_text(encoding="utf-8")
+            matches = drive_pattern.findall(source)
+            self.assertEqual(
+                matches,
+                [],
+                f"{script_name} still contains hardcoded drive-letter path(s): {matches}",
+            )
+
+    def test_powershell_ops_path_resolver_and_syntax_on_windows(self) -> None:
+        if os.name != "nt":
+            self.skipTest("PowerShell Windows path resolution test runs on Windows hosts")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            site_root = base / "All Client Websites" / "KnightGroupWebsite"
+            site_root.mkdir(parents=True)
+            mainsite = base / "KnightLogics-Growth-System" / "MainSite"
+            (mainsite / "scripts").mkdir(parents=True)
+            (mainsite / "scripts" / "gsc_api.py").write_text("# stub\n", encoding="utf-8")
+            outreach = base / "KnightLogics-Growth-System" / "CRM" / "OutreachEngine"
+            outreach.mkdir(parents=True)
+            (outreach / "serp_intel.py").write_text("# stub\n", encoding="utf-8")
+
+            env_mainsite = base / "env-mainsite"
+            env_mainsite.mkdir()
+            env_outreach = base / "env-outreach"
+            env_outreach.mkdir()
+
+            resolver_path = SCRIPT_DIR / "Resolve-OpsPaths.ps1"
+            ps_scripts = [
+                str(SCRIPT_DIR / name)
+                for name in (
+                    "Resolve-OpsPaths.ps1",
+                    "knight-group-weekly-growth.ps1",
+                    "knight-group-weekly-seo.ps1",
+                    "apply-call-cta.ps1",
+                )
+            ]
+            ps_command = (
+                "$ErrorActionPreference = 'Stop'; "
+                f"$scripts = @({', '.join(repr(p) for p in ps_scripts)}); "
+                "foreach ($p in $scripts) { "
+                "  $tokens = $null; $errs = $null; "
+                "  [void][System.Management.Automation.Language.Parser]::ParseFile($p, [ref]$tokens, [ref]$errs); "
+                "  if ($errs.Count -gt 0) { throw \"Parse error in ${p}: $($errs[0].Message)\" } "
+                "}; "
+                f". {repr(str(resolver_path))}; "
+                f"$autoMain = Resolve-KgMainSiteRoot -SiteRoot {repr(str(site_root))} -NoPlatformDefaults; "
+                f"$autoOut = Resolve-KgOutreachRoot -SiteRoot {repr(str(site_root))} -NoPlatformDefaults; "
+                f"$env:KG_MAINSITE_ROOT = {repr(str(env_mainsite))}; "
+                f"$env:KG_OUTREACH_ROOT = {repr(str(env_outreach))}; "
+                f"$envMain = Resolve-KgMainSiteRoot -SiteRoot {repr(str(site_root))} -NoPlatformDefaults; "
+                f"$envOut = Resolve-KgOutreachRoot -SiteRoot {repr(str(site_root))} -NoPlatformDefaults; "
+                "Write-Output (@{autoMain=$autoMain; autoOut=$autoOut; envMain=$envMain; envOut=$envOut} | ConvertTo-Json -Compress)"
+            )
+            clean_env = {
+                k: v
+                for k, v in os.environ.items()
+                if k
+                not in {
+                    "KG_MAINSITE_ROOT",
+                    "KL_MAINSITE_ROOT",
+                    "KG_OUTREACH_ROOT",
+                    "OUTREACH_ROOT",
+                    "KG_GROWTH_ROOT",
+                    "KNIGHTLOGICS_GROWTH_ROOT",
+                }
+            }
+            result = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_command],
+                capture_output=True,
+                text=True,
+                env=clean_env,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            self.assertEqual(result.returncode, 0, f"stdout={result.stdout}\nstderr={result.stderr}")
+            parsed = json.loads(result.stdout.strip())
+            self.assertEqual(Path(parsed["autoMain"]).resolve(), mainsite.resolve())
+            self.assertEqual(Path(parsed["autoOut"]).resolve(), outreach.resolve())
+            self.assertEqual(Path(parsed["envMain"]).resolve(), env_mainsite.resolve())
+            self.assertEqual(Path(parsed["envOut"]).resolve(), env_outreach.resolve())
 
 
 if __name__ == "__main__":
