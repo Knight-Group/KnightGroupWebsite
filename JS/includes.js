@@ -55,7 +55,8 @@ class HTMLInclude {
     }
 
     ensureHeaderStyles() {
-        const headerVersion = '20261005-nav';
+        const headerVersion = '20261226-header-sync';
+        const partialVersion = '20261005-nav';
         const desiredHref = '/CSS/header.min.css?v=' + headerVersion;
         const existing = document.getElementById('kg-header-css') || document.querySelector('link[href*="header.min.css"]');
         if (existing) {
@@ -84,8 +85,8 @@ class HTMLInclude {
             document.head.appendChild(link);
         }
 
-        this.prefetchPartial('/header.html?v=' + headerVersion, 'kg-preload-header');
-        this.prefetchPartial('/footer.html?v=' + headerVersion, 'kg-preload-footer');
+        this.prefetchPartial('/header.html?v=' + partialVersion, 'kg-preload-header');
+        this.prefetchPartial('/footer.html?v=' + partialVersion, 'kg-preload-footer');
     }
 
     prefetchPartial(url, marker) {
@@ -101,13 +102,13 @@ class HTMLInclude {
     }
 
     ensureKgMotionAssets() {
-        const motionVersion = '20260701-unified-includes';
+        const motionVersion = '20261226-header-sync';
 
-        if (!document.getElementById('kg-redesign-css') && !document.querySelector('link[href*="kg-redesign.css"]')) {
+        if (!document.getElementById('kg-redesign-css') && !document.querySelector('link[href*="kg-redesign.min.css"], link[href*="kg-redesign.css"]')) {
             const link = document.createElement('link');
             link.id = 'kg-redesign-css';
             link.rel = 'stylesheet';
-            link.href = '/CSS/kg-redesign.css?v=' + motionVersion;
+            link.href = '/CSS/kg-redesign.min.css?v=' + motionVersion;
             document.head.appendChild(link);
         }
     }

@@ -2200,5 +2200,132 @@ class OpsPathsAndHelperScriptsTests(unittest.TestCase):
             self.assertEqual(Path(parsed["envOut"]).resolve(), env_outreach.resolve())
 
 
+class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
+    REPO_ROOT = SCRIPT_DIR.parent
+
+    def setUp(self) -> None:
+        self.sync_mod = _load_script("sync-css-versions.py", "sync_css_versions_test_mod")
+        self.versions_mod = _load_script("asset_versions.py", "asset_versions_test_mod")
+
+    def test_sync_html_content_normalizes_versions_and_inline_critical_styles_idempotently(self) -> None:
+        sample_index = (
+            '<!DOCTYPE html><html><head>'
+            '<link rel="preload" as="style" href="/CSS/header.min.css?v=20261005-nav">'
+            '<link rel="stylesheet" href="../CSS/kg-redesign.css?v=20261205-tier0">'
+            '<style>'
+            + self.sync_mod.LEGACY_BASE_COMPANY_NAME
+            + "@media (max-width:1200px){"
+            + self.sync_mod.LEGACY_INDEX_TABLET_LOCKUP
+            + "{.hamburger{display:none!important}}"
+            + "</style>"
+            '<script src="../JS/includes.min.js?v=20261221-turnstile" defer></script>'
+            "</head><body></body></html>"
+        )
+        synced = self.sync_mod.sync_html_content(sample_index)
+        self.assertIn(f'href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}"', synced)
+        self.assertIn(f'href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}"', synced)
+        self.assertIn(f'src="/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}"', synced)
+        self.assertNotIn("max-width:190px", synced)
+        self.assertIn("max-width:none", synced)
+        self.assertIn(".company-name__suffix{", synced)
+        self.assertIn("#header-include .logo-section .company-name{display:inline-flex", synced)
+        self.assertIn(
+            "@media (max-width:600px){#header-include .header-actions .kg-header-estimate{display:none!important}"
+            "#header-include .logo-section .company-name{display:none!important}}",
+            synced,
+        )
+        self.assertEqual(self.sync_mod.check_inline_critical_invariants("index.html", synced), [])
+        # Idempotent on second pass.
+        self.assertEqual(self.sync_mod.sync_html_content(synced), synced)
+
+        sample_shared = (
+            '<html><head><link rel="stylesheet" href="/CSS/header.min.css">'
+            "<style>"
+            + self.sync_mod.LEGACY_BASE_COMPANY_NAME
+            + "@media (max-width:1200px){"
+            + self.sync_mod.LEGACY_SHARED_TABLET_LOCKUP
+            + "{.hamburger{display:none!important}}</style></head></html>"
+        )
+        synced_shared = self.sync_mod.sync_html_content(sample_shared)
+        self.assertIn(f'href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}"', synced_shared)
+        self.assertEqual(self.sync_mod.check_inline_critical_invariants("galleries.html", synced_shared), [])
+
+    def test_sync_all_check_mode_fails_closed_on_drift_and_passes_after_sync(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "JS").mkdir()
+            (root / "index.html").write_text(
+                '<!DOCTYPE html><html><head>'
+                '<link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">'
+                '<link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">'
+                "<style>"
+                + self.sync_mod.LEGACY_BASE_COMPANY_NAME
+                + "@media (max-width:1200px){"
+                + self.sync_mod.LEGACY_INDEX_TABLET_LOCKUP
+                + "{}}</style>"
+                '<script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>'
+                "</head><body></body></html>",
+                encoding="utf-8",
+            )
+            (root / "JS" / "includes.js").write_text(
+                f"const headerVersion = '{self.versions_mod.HEADER_CSS_VERSION}';\n"
+                f"const motionVersion = '{self.versions_mod.REDESIGN_CSS_VERSION}';\n"
+                "document.querySelector('link[href*=\"kg-redesign.min.css\"]');\n",
+                encoding="utf-8",
+            )
+            (root / "JS" / "includes.min.js").write_text(
+                f'const a="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}";'
+                f'const b="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}";'
+                'document.querySelector(\'link[href*="kg-redesign.min.css"]\');',
+                encoding="utf-8",
+            )
+
+            changed, drift = self.sync_mod.sync_all(root, check_only=True)
+            self.assertEqual(changed, 0)
+            self.assertGreaterEqual(len(drift), 2)
+
+            changed, drift = self.sync_mod.sync_all(root, check_only=False)
+            self.assertEqual(changed, 1)
+            self.assertEqual(drift, [])
+
+            changed, drift = self.sync_mod.sync_all(root, check_only=True)
+            self.assertEqual(changed, 0)
+            self.assertEqual(drift, [])
+
+            # Corrupt JS/includes.min.js to verify runtime parity fails closed.
+            (root / "JS" / "includes.min.js").write_text(
+                'const a="/CSS/header.min.css?v=20261005-nav";',
+                encoding="utf-8",
+            )
+            _, runtime_drift = self.sync_mod.sync_all(root, check_only=True)
+            self.assertTrue(any("JS/includes.min.js" in item for item in runtime_drift))
+
+    def test_live_repo_css_versions_inline_critical_css_and_ci_gate(self) -> None:
+        changed, drift = self.sync_mod.sync_all(self.REPO_ROOT, check_only=True)
+        self.assertEqual(changed, 0)
+        self.assertEqual(drift, [], f"Live repo CSS version / inline critical CSS drift: {drift[:10]}")
+
+        workflow = (self.REPO_ROOT / ".github" / "workflows" / "static-site.yml").read_text(encoding="utf-8")
+        self.assertIn(
+            "python -B scripts/sync-css-versions.py --check",
+            workflow,
+            "static-site.yml must gate sync-css-versions.py --check",
+        )
+
+        for generator in (
+            "build-seo-pages.py",
+            "build-home-watch-pages.py",
+            "migrate-service-pages.py",
+            "patch-policy-pages.py",
+        ):
+            src = (SCRIPT_DIR / generator).read_text(encoding="utf-8")
+            self.assertIn("from asset_versions import", src, f"{generator} should import canonical asset_versions")
+            self.assertNotIn(
+                "header.min.css?v=20261005-nav",
+                src,
+                f"{generator} still hardcodes legacy header.min.css?v=20261005-nav",
+            )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

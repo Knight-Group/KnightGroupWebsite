@@ -14,6 +14,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from asset_versions import (  # noqa: E402
+    HEADER_CSS_VERSION,
+    INCLUDES_JS_VERSION,
+    REDESIGN_CSS_VERSION,
+)
 from io_guards import atomic_write_json, atomic_write_text  # noqa: E402
 from gallery_longform import build_gallery_longform  # noqa: E402
 from gallery_scope import gallery_should_index, is_regulated_gallery_group  # noqa: E402
@@ -64,7 +69,8 @@ from trust_content import build_trust_prose, trust_faqs, trust_related_links  # 
 ROOT = SCRIPT_DIR.parent
 SEO = ROOT / "seo"
 VERSION = "20261205-tier0"
-INCLUDES_VERSION = "20261221-turnstile"
+TURNSTILE_VERSION = "20261221-turnstile"
+INCLUDES_VERSION = INCLUDES_JS_VERSION
 ANALYTICS_VERSION = "20261205-tier0"
 BASE = "https://www.knightgroup.com"
 
@@ -403,12 +409,12 @@ def page_shell(
     <script type="application/ld+json">
 {graph_json}
     </script>
-    <link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
-    <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={VERSION}">
+    <link rel="stylesheet" href="/CSS/header.min.css?v={HEADER_CSS_VERSION}">
+    <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
     <script src="/JS/kg-redesign.min.js?v={VERSION}" defer></script>
     <script src="/JS/kg-analytics.min.js?v={ANALYTICS_VERSION}" defer></script>
-    <script src="/JS/kg-site-config.js?v={INCLUDES_VERSION}" defer></script>
-    <script src="/JS/kg-form-guard.js?v={INCLUDES_VERSION}" defer></script>
+    <script src="/JS/kg-site-config.js?v={TURNSTILE_VERSION}" defer></script>
+    <script src="/JS/kg-form-guard.js?v={TURNSTILE_VERSION}" defer></script>
 </head>
 <body class="kg-page kg-service">
     <div id="header-include"></div>

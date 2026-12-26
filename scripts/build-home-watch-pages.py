@@ -12,6 +12,11 @@ BASE = "https://www.knightgroup.com"
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
+from asset_versions import (  # noqa: E402
+    HEADER_CSS_VERSION,
+    INCLUDES_JS_VERSION,
+    REDESIGN_CSS_VERSION,
+)
 from io_guards import atomic_write_text  # noqa: E402
 from schema_graph import business_entity, website_entity  # noqa: E402
 from service_related import render_related_cards  # noqa: E402
@@ -393,8 +398,8 @@ def page(
     <meta name="twitter:description" content="{description}">
     <meta name="twitter:image" content="https://www.knightgroup.com/Images/knightgroup-twitter-card-1200x628-phone.png">
     <meta name="twitter:url" content="{page_id}">
-<link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">
-    <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">
+<link rel="stylesheet" href="/CSS/header.min.css?v={HEADER_CSS_VERSION}">
+    <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
     <script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>
     <script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>
     <script src="/JS/kg-site-config.js?v=20261221-turnstile" defer></script>
@@ -497,7 +502,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         </div>
     </main>
     <div id="footer-include"></div>
-    <script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>
+    <script src="/JS/includes.min.js?v={INCLUDES_JS_VERSION}" defer></script>
 </body>
 </html>
 """

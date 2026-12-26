@@ -4,16 +4,27 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from asset_versions import (  # noqa: E402
+    HEADER_CSS_VERSION,
+    INCLUDES_JS_VERSION,
+    REDESIGN_CSS_VERSION,
+)
+
+ROOT = SCRIPT_DIR.parent
 POLICY_DIR = ROOT / "PolicyPages"
-INCLUDE_VERSION = "20260701-unified-includes"
-ASSET_VERSION = "20260701-unified-includes"
+INCLUDE_VERSION = INCLUDES_JS_VERSION
+ASSET_VERSION = REDESIGN_CSS_VERSION
 
 HEAD_ASSETS = f"""
-    <link rel="stylesheet" href="/CSS/header.min.css?v={ASSET_VERSION}">
-    <link rel="stylesheet" href="/CSS/kg-redesign.css?v={ASSET_VERSION}">
+    <link rel="stylesheet" href="/CSS/header.min.css?v={HEADER_CSS_VERSION}">
+    <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
     <script src="/JS/kg-redesign.js?v={ASSET_VERSION}" defer></script>
 """.strip()
 

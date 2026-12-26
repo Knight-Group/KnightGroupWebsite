@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Synchronize and verify Knight Group CSS/includes cache-busting versions and inline critical header CSS.
+
+Usage:
+    python scripts/sync-css-versions.py          # apply updates idempotently
+    python scripts/sync-css-versions.py --check  # exit 0 if in sync, 1 if drift found
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from asset_versions import (  # noqa: E402
+    HEADER_CSS_VERSION,
+    INCLUDES_JS_VERSION,
+    REDESIGN_CSS_VERSION,
+)
+from io_guards import atomic_write_text  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
+NONPUBLIC_DIRS = frozenset({
+    ".git",
+    ".github",
+    "Chess-Game-main",
+    "admin",
+    "docs",
+    "gsc-audit",
+    "node_modules",
+    "scripts",
+})
+PARTIAL_HTML_FILES = frozenset({
+    "footer.html",
+    "head-gtm.html",
+    "header.html",
+})
+
+# Canonical header.min.css inline-critical brand lockup rules (aligned with CSS/header.min.css).
+LEGACY_BASE_COMPANY_NAME = (
+    '.company-name{color:#efe3de;font-family:"Playfair Display",Georgia,serif;'
+    "font-size:1.02rem;font-weight:700;line-height:1.12;letter-spacing:.01em;max-width:190px}"
+)
+CANONICAL_BASE_COMPANY_NAME = (
+    ".company-name{display:inline-flex;flex-direction:column;align-items:flex-start;"
+    'color:#efe3de;font-family:"Playfair Display",Georgia,serif;'
+    "font-size:1.02rem;font-weight:700;line-height:1.12;letter-spacing:.01em;max-width:none}"
+    ".company-name__line{display:block}"
+    ".company-name__suffix{display:block;font-size:.68rem;font-weight:600;letter-spacing:.03em;"
+    "line-height:1.15;color:rgba(239,227,222,.86);white-space:nowrap}"
+)
+
+LEGACY_INDEX_TABLET_LOCKUP = (
+    ".logo-section{position:static;transform:none;pointer-events:auto;min-width:0;flex:0 0 auto}"
+    ".logo-section img{height:50px}"
+    ".logo-section .kg-logo-coin--header .kg-logo-coin__scene{width:50px;height:50px}"
+    ".logo-section .kg-logo-coin--header .kg-logo-coin__face img{height:100%;width:100%}"
+    ".company-name{display:none}}@media (min-width:1201px)"
+)
+CANONICAL_INDEX_TABLET_LOCKUP = (
+    ".logo-section{position:static;transform:none;pointer-events:auto;min-width:0;flex:0 1 auto;overflow:visible}"
+    "#header-include .logo-section{overflow:visible}"
+    "#header-include .logo-section .company-name{display:inline-flex;font-size:clamp(.78rem,2.1vw,.92rem);max-width:none;line-height:1.1}"
+    "#header-include .logo-section .company-name__suffix{font-size:clamp(.6rem,1.7vw,.68rem);white-space:nowrap}"
+    ".logo-section img{height:50px}"
+    ".logo-section .kg-logo-coin--header .kg-logo-coin__scene{width:50px;height:50px}"
+    ".logo-section .kg-logo-coin--header .kg-logo-coin__face img{height:100%;width:100%}}"
+    "@media (max-width:600px){#header-include .header-actions .kg-header-estimate{display:none!important}"
+    "#header-include .logo-section .company-name{display:none!important}}@media (min-width:1201px)"
+)
+
+LEGACY_SHARED_TABLET_LOCKUP = (
+    ".logo-section{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;min-width:0}"
+    ".logo-section a,.logo-section picture{pointer-events:auto}"
+    ".logo-section img{height:56px}"
+    ".company-name{display:none}}@media (min-width:1201px)"
+)
+CANONICAL_SHARED_TABLET_LOCKUP = (
+    ".logo-section{position:static;transform:none;pointer-events:auto;min-width:0;flex:0 1 auto;overflow:visible}"
+    "#header-include .logo-section{overflow:visible}"
+    "#header-include .logo-section .company-name{display:inline-flex;font-size:clamp(.78rem,2.1vw,.92rem);max-width:none;line-height:1.1}"
+    "#header-include .logo-section .company-name__suffix{font-size:clamp(.6rem,1.7vw,.68rem);white-space:nowrap}"
+    ".logo-section img{height:50px}"
+    ".logo-section .kg-logo-coin--header .kg-logo-coin__scene{width:50px;height:50px}}"
+    "@media (max-width:600px){#header-include .header-actions .kg-header-estimate{display:none!important}"
+    "#header-include .logo-section .company-name{display:none!important}}@media (min-width:1201px)"
+)
+
+HEADER_CSS_HREF_RE = re.compile(
+    r'href=(["\'])(?:\.\./|/)?CSS/header\.min\.css(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
+REDESIGN_CSS_HREF_RE = re.compile(
+    r'href=(["\'])(?:\.\./|/)?CSS/kg-redesign(?:\.min)?\.css(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
+INCLUDES_JS_SRC_RE = re.compile(
+    r'src=(["\'])(?:\.\./|/)?JS/includes\.min\.js(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
+STYLE_BLOCK_RE = re.compile(r"(<style[^>]*>)(.*?)(</style>)", re.DOTALL | re.IGNORECASE)
+
+
+def iter_public_html_files(root: Path = ROOT) -> list[Path]:
+    files: list[Path] = []
+    for path in sorted(root.rglob("*.html")):
+        rel = path.relative_to(root)
+        parts = set(rel.parts[:-1])
+        if parts & NONPUBLIC_DIRS:
+            continue
+        if len(rel.parts) >= 2 and rel.parts[0] == "seo" and rel.parts[1] == "geo-proof":
+            continue
+        if len(rel.parts) == 1 and rel.name in PARTIAL_HTML_FILES:
+            continue
+        files.append(path)
+    return files
+
+
+def sync_inline_critical_style(style_body: str) -> str:
+    updated = style_body
+    if LEGACY_BASE_COMPANY_NAME in updated:
+        updated = updated.replace(LEGACY_BASE_COMPANY_NAME, CANONICAL_BASE_COMPANY_NAME)
+    if LEGACY_INDEX_TABLET_LOCKUP in updated:
+        updated = updated.replace(LEGACY_INDEX_TABLET_LOCKUP, CANONICAL_INDEX_TABLET_LOCKUP)
+    if LEGACY_SHARED_TABLET_LOCKUP in updated:
+        updated = updated.replace(LEGACY_SHARED_TABLET_LOCKUP, CANONICAL_SHARED_TABLET_LOCKUP)
+    return updated
+
+
+def sync_html_content(text: str) -> str:
+    updated = HEADER_CSS_HREF_RE.sub(
+        lambda m: f'href={m.group(1)}/CSS/header.min.css?v={HEADER_CSS_VERSION}{m.group(1)}',
+        text,
+    )
+    updated = REDESIGN_CSS_HREF_RE.sub(
+        lambda m: f'href={m.group(1)}/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}{m.group(1)}',
+        updated,
+    )
+    updated = INCLUDES_JS_SRC_RE.sub(
+        lambda m: f'src={m.group(1)}/JS/includes.min.js?v={INCLUDES_JS_VERSION}{m.group(1)}',
+        updated,
+    )
+
+    def _replace_style(match: re.Match[str]) -> str:
+        body = match.group(2)
+        if ".company-name" not in body:
+            return match.group(0)
+        return f"{match.group(1)}{sync_inline_critical_style(body)}{match.group(3)}"
+
+    updated = STYLE_BLOCK_RE.sub(_replace_style, updated)
+    return updated
+
+
+def check_inline_critical_invariants(rel_label: str, text: str) -> list[str]:
+    issues: list[str] = []
+    for match in STYLE_BLOCK_RE.finditer(text):
+        body = match.group(2)
+        if ".company-name" not in body:
+            continue
+        compact = re.sub(r"\s+", "", body)
+        if "max-width:190px" in compact:
+            issues.append(f"{rel_label}: inline critical CSS still caps .company-name at max-width:190px")
+        if "max-width:none" not in compact:
+            issues.append(f"{rel_label}: inline critical CSS missing .company-name max-width:none")
+        if ".company-name__suffix{" not in compact:
+            issues.append(f"{rel_label}: inline critical CSS missing .company-name__suffix rule")
+        if "@media(max-width:600px){#header-include.header-actions.kg-header-estimate{display:none!important}#header-include.logo-section.company-name{display:none!important}}" not in compact:
+            issues.append(f"{rel_label}: inline critical CSS missing <=600px mobile .company-name hide rule")
+        if "#header-include.logo-section.company-name{display:inline-flex" not in compact:
+            issues.append(f"{rel_label}: inline critical CSS missing <=1200px tablet .company-name lockup rule")
+    return issues
+
+
+def check_includes_runtime(root: Path = ROOT) -> list[str]:
+    issues: list[str] = []
+    expected_header = f"/CSS/header.min.css?v={HEADER_CSS_VERSION}"
+    expected_redesign = f"/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}"
+
+    includes_js = root / "JS" / "includes.js"
+    if includes_js.is_file():
+        src = includes_js.read_text(encoding="utf-8")
+        if f"headerVersion = '{HEADER_CSS_VERSION}'" not in src and f'headerVersion = "{HEADER_CSS_VERSION}"' not in src:
+            issues.append(f"JS/includes.js: headerVersion does not match {HEADER_CSS_VERSION}")
+        if f"motionVersion = '{REDESIGN_CSS_VERSION}'" not in src and f'motionVersion = "{REDESIGN_CSS_VERSION}"' not in src:
+            issues.append(f"JS/includes.js: motionVersion does not match {REDESIGN_CSS_VERSION}")
+        if "kg-redesign.min.css" not in src:
+            issues.append("JS/includes.js: ensureKgMotionAssets does not check/load kg-redesign.min.css")
+    else:
+        issues.append("JS/includes.js: file missing")
+
+    includes_min = root / "JS" / "includes.min.js"
+    if includes_min.is_file():
+        min_src = includes_min.read_text(encoding="utf-8")
+        if expected_header not in min_src:
+            issues.append(f"JS/includes.min.js: missing {expected_header}")
+        if expected_redesign not in min_src:
+            issues.append(f"JS/includes.min.js: missing {expected_redesign}")
+        if 'link[href*="kg-redesign.min.css"]' not in min_src and "link[href*='kg-redesign.min.css']" not in min_src:
+            issues.append("JS/includes.min.js: ensureKgMotionAssets missing kg-redesign.min.css selector")
+    else:
+        issues.append("JS/includes.min.js: file missing")
+
+    return issues
+
+
+def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[str]]:
+    html_files = iter_public_html_files(root)
+    if not html_files:
+        return 0, [f"No public HTML files found under {root}"]
+
+    changed = 0
+    drift: list[str] = []
+
+    for path in html_files:
+        rel_label = path.relative_to(root).as_posix()
+        original = path.read_text(encoding="utf-8")
+        updated = sync_html_content(original)
+        if updated != original:
+            if check_only:
+                drift.append(f"{rel_label}: out-of-sync CSS/includes version or inline critical header CSS")
+            else:
+                atomic_write_text(path, updated)
+                changed += 1
+        final_text = original if check_only else updated
+        drift.extend(check_inline_critical_invariants(rel_label, final_text))
+
+    drift.extend(check_includes_runtime(root))
+    return changed, drift
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Synchronize header/redesign CSS cache-busting versions and inline critical header CSS."
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify all public HTML files and JS/includes runtime without modifying files.",
+    )
+    args = parser.parse_args(argv)
+
+    changed, drift = sync_all(ROOT, check_only=args.check)
+    if drift:
+        for item in drift[:40]:
+            print(f"FAIL: {item}", file=sys.stderr)
+        if len(drift) > 40:
+            print(f"... and {len(drift) - 40} more issue(s).", file=sys.stderr)
+        print(
+            f"CSS version & inline critical sync failed ({len(drift)} issue(s)). "
+            "Run: python scripts/sync-css-versions.py",
+            file=sys.stderr,
+        )
+        return 1
+
+    if args.check:
+        print(
+            f"OK: {len(iter_public_html_files(ROOT))} public HTML files and JS/includes runtime "
+            f"in sync (header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, includes={INCLUDES_JS_VERSION})."
+        )
+    else:
+        print(
+            f"Synced {changed} HTML file(s) "
+            f"(header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, includes={INCLUDES_JS_VERSION})."
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

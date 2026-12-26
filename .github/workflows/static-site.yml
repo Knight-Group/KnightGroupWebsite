@@ -49,6 +49,8 @@ jobs:
           node --test scripts/test_sync_google_reviews.mjs
       - name: Verify gallery hub index sync
         run: python -B scripts/sync-gallery-hub.py --check
+      - name: Verify CSS cache-busting versions and inline critical header CSS
+        run: python -B scripts/sync-css-versions.py --check
       - name: Verify JSON-LD schema graph
         run: python -B scripts/verify-schema-graph.py --check --quiet
       - name: Audit strict JSON-LD schema

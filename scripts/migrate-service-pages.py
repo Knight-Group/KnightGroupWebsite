@@ -13,6 +13,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from asset_versions import (  # noqa: E402
+    HEADER_CSS_VERSION,
+    INCLUDES_JS_VERSION,
+    REDESIGN_CSS_VERSION,
+)
 from gallery_pool import (  # noqa: E402
     SERVICE_PARENT_TO_CATEGORY,
     prose_with_inline_gallery,
@@ -375,8 +380,8 @@ def render_page(slug: str, page_html: str) -> str:
     <link rel="preload" as="font" href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKeiunDXbtM.woff2" crossorigin>
     <style>@font-face{{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:optional;src:url('https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKeiunDXbtM.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}}</style>
 
-    <link rel="stylesheet" href="../CSS/header.min.css?v={VERSION}">
-    <link rel="stylesheet" href="../CSS/kg-redesign.css?v={VERSION}">
+    <link rel="stylesheet" href="/CSS/header.min.css?v={HEADER_CSS_VERSION}">
+    <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
     <script src="../JS/kg-redesign.js?v={VERSION}" defer></script>
     <script>window.addEventListener('load',function(){{setTimeout(function(){{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional';document.head.appendChild(l)}},1500)}})</script>
 </head>
@@ -435,7 +440,7 @@ def render_page(slug: str, page_html: str) -> str:
 
     <div id="footer-include"></div>
 
-    <script src="../JS/includes.min.js?v={VERSION}" defer></script>
+    <script src="/JS/includes.min.js?v={INCLUDES_JS_VERSION}" defer></script>
 </body>
 </html>
 """
