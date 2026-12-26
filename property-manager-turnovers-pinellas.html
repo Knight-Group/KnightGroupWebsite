@@ -68,8 +68,8 @@
                 "Drywall repair",
                 "Interior door and trim carpentry",
                 "Specialty wall mounting and installations",
-                "Property maintenance",
-                "Pinellas County home repair"
+                "Pinellas County home repair",
+                "Property maintenance"
             ]
         },
         {
@@ -281,9 +281,9 @@
                 "Painting and finishing",
                 "Interior door and screen maintenance",
                 "Specialty wall mounting and shelving installations",
-                "Property-manager turnover punch lists",
                 "Home Watch",
-                "Vacant property checks"
+                "Vacant property checks",
+                "Property-manager turnover punch lists"
             ],
             "sameAs": [
                 "https://www.facebook.com/KnightGroupServices/",
@@ -319,7 +319,7 @@
                 "@id": "https://www.knightgroup.com/#business"
             },
             "url": "https://www.knightgroup.com/property-manager-turnovers-pinellas",
-            "image": "https://www.knightgroup.com/Images/services/general-repairs.webp",
+            "image": "https://www.knightgroup.com/GalleryImages/after-change-lock-set-on-2-with-4-matching-key-03d49fa.webp",
             "areaServed": [
                 {
                     "@type": "City",
@@ -385,9 +385,9 @@
         {
             "@type": "ImageObject",
             "@id": "https://www.knightgroup.com/property-manager-turnovers-pinellas#primary-image",
-            "url": "https://www.knightgroup.com/Images/services/general-repairs.webp",
-            "contentUrl": "https://www.knightgroup.com/Images/services/general-repairs.webp",
-            "name": "Pinellas property manager turnover repair project photo",
+            "url": "https://www.knightgroup.com/GalleryImages/after-change-lock-set-on-2-with-4-matching-key-03d49fa.webp",
+            "contentUrl": "https://www.knightgroup.com/GalleryImages/after-change-lock-set-on-2-with-4-matching-key-03d49fa.webp",
+            "name": "Pinellas property manager turnover lockset replacement project photo",
             "description": "Pinellas rental turnover and punch-list crew for property managers. Experienced, registered, and insured with W-9, $1M/$2M COI, and $150 first hour rates.",
             "creditText": "Knight Group Handyman Services LLC",
             "copyrightNotice": "Copyright 2026 Knight Group Handyman Services LLC. All rights reserved.",
@@ -627,18 +627,38 @@
     color: #e8dfd9;
 }
 .kg-service-prose .kg-lp-offer-card ul {
+    list-style: none;
     margin: 6px 0 0;
-    padding-left: 18px;
+    padding-left: 0;
     display: grid;
-    gap: 6px;
+    gap: 7px;
 }
 .kg-service-prose .kg-lp-offer-card li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0;
     font-size: 0.94rem;
     line-height: 1.45;
     color: #1e222e;
 }
+.kg-service-prose .kg-lp-offer-card:not(.kg-lp-offer-card--featured) li::before {
+    content: "¹3";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #8b2323;
+    font-weight: 800;
+}
 .kg-service-prose .kg-lp-offer-card--featured li {
     color: #f3ece8;
+}
+.kg-service-prose .kg-lp-offer-card--featured li::before {
+    content: "¹3";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #b7f59c;
+    font-weight: 800;
 }
 .kg-service-prose .kg-lp-offer-card__cta {
     margin-top: auto;
@@ -689,15 +709,35 @@
     color: #14161d;
 }
 .kg-service-prose .kg-lp-scope-box ul {
+    list-style: none;
     margin: 0;
-    padding-left: 18px;
+    padding-left: 0;
     display: grid;
     gap: 7px;
 }
 .kg-service-prose .kg-lp-scope-box li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0;
     font-size: 0.94rem;
     line-height: 1.45;
     color: #1e222e;
+}
+.kg-service-prose .kg-lp-scope-box--in li::before {
+    content: "¹3";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #14532d;
+    font-weight: 800;
+}
+.kg-service-prose .kg-lp-scope-box--out li::before {
+    content: "¹5";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #9a2f2f;
+    font-weight: 800;
 }
 .kg-service-prose .kg-lp-compliance-note {
     background: #faf7f5;
@@ -950,6 +990,23 @@
     font-family: inherit;
     font-size: 0.96rem;
 }
+.kg-service-sidebar .kg-pricing-sidebar-form .kg-contact-form .kg-field .kg-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 8px;
+}
+.kg-service-sidebar .kg-pricing-sidebar-form .kg-contact-form .kg-field .kg-check input[type="checkbox"] {
+    width: 18px;
+    min-width: 18px;
+    max-width: 18px;
+    height: 18px;
+    min-height: 18px;
+    padding: 0;
+    margin: 2px 0 0;
+    flex: 0 0 18px;
+    accent-color: #9a2f2f;
+}
 .kg-service-sidebar .kg-lp-sidebar-sub {
     margin: 18px 0 8px;
     font-size: 1.05rem;
@@ -1024,7 +1081,7 @@
 }
     </style>
     <script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>
-    <script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>
+    <script src="/JS/kg-analytics.min.js?v=20261226-datalayer" defer></script>
     <script src="/JS/kg-site-config.js?v=20261221-turnstile" defer></script>
     <script src="/JS/kg-form-guard.js?v=20261221-turnstile" defer></script>
 </head>
@@ -1323,7 +1380,7 @@
                             <span class="kg-service-related-card__label">Rental turnover guide</span>
                         </a>
                         <a class="kg-service-related-card" href="/Services/painting-finishing">
-                            <img src="/GalleryImages/Refinished_Bathroom.webp" alt="Interior painting and finish touch-ups in Pinellas" width="960" height="1280" loading="lazy" decoding="async">
+                            <img src="/Images/services/painting-finishing.webp" alt="Interior painting and finish touch-ups in Pinellas County" width="800" height="600" loading="lazy" decoding="async">
                             <span class="kg-service-related-card__label">Painting &amp; touch-ups</span>
                         </a>
                         <a class="kg-service-related-card" href="/handyman-scope-florida">
@@ -1448,21 +1505,29 @@
     <script src="/JS/includes.min.js?v=20261226-header-sync" defer></script>
 <script>
 (function () {
-    var ATTR_FIELDS = [
-        'utm_source',
-        'utm_medium',
-        'utm_campaign',
-        'utm_term',
-        'utm_content',
-        'gclid',
-        'fbclid',
-        'gbraid',
-        'wbraid'
-    ];
+    var ATTR_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+    var UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    var CLICK_FIELDS = ['gclid', 'fbclid', 'gbraid', 'wbraid'];
+    var ALL_FIELDS = UTM_FIELDS.concat(CLICK_FIELDS);
 
-    function readJson(storage, key) {
+    function cleanVal(val, maxLen) {
+        var s = String(val || '').trim().slice(0, maxLen || 160);
+        if (!s || /^(?:null|undefined)$/i.test(s)) return '';
+        return s;
+    }
+
+    function readStorageJson(storageName, key, enforceTtl) {
         try {
-            return JSON.parse(storage.getItem(key) || 'null') || {};
+            var store = window[storageName];
+            if (!store || typeof store.getItem !== 'function') return {};
+            var parsed = JSON.parse(store.getItem(key) || 'null');
+            if (!parsed || typeof parsed !== 'object') return {};
+            if (enforceTtl) {
+                var ts = Date.parse(parsed.captured_at || '');
+                var age = Date.now() - ts;
+                if (isNaN(ts) || age < 0 || age >= ATTR_TTL_MS) return {};
+            }
+            return parsed;
         } catch (err) {
             return {};
         }
@@ -1475,32 +1540,72 @@
         } catch (err) {
             params = new URLSearchParams();
         }
-        var apiAttr = (typeof window.kgAttribution === 'function') ? (window.kgAttribution() || {}) : {};
-        var firstTouch = readJson(window.sessionStorage, 'kg:firstTouch');
-        var persist = readJson(window.localStorage, 'kg:firstTouchPersist');
-        var guardAttr = readJson(window.sessionStorage, 'kg_attr');
+        var apiAttr = {};
+        try {
+            if (typeof window.kgAttribution === 'function') {
+                apiAttr = window.kgAttribution() || {};
+            }
+        } catch (err) {
+            apiAttr = {};
+        }
+        var firstTouch = readStorageJson('sessionStorage', 'kg:firstTouch', false);
+        var persist = readStorageJson('localStorage', 'kg:firstTouchPersist', true);
+        var guardAttr = readStorageJson('sessionStorage', 'kg_attr', false);
+
+        var hasFreshPaidClick = !!(
+            cleanVal(params.get('gclid')) ||
+            cleanVal(params.get('fbclid')) ||
+            cleanVal(params.get('gbraid')) ||
+            cleanVal(params.get('wbraid')) ||
+            cleanVal(params.get('utm_source')) ||
+            cleanVal(params.get('utm_medium'))
+        );
 
         var out = {
-            landing_page: (apiAttr.landing_page || firstTouch.landing_page || guardAttr.landing_page || window.location.pathname || '/').slice(0, 160),
-            referrer: (apiAttr.referrer || firstTouch.referrer || guardAttr.initial_referrer || document.referrer || '').slice(0, 200)
+            landing_page: cleanVal(
+                hasFreshPaidClick
+                    ? (window.location.pathname || '/')
+                    : (apiAttr.landing_page || firstTouch.landing_page || guardAttr.landing_page || persist.landing_page || window.location.pathname || '/'),
+                160
+            ) || '/',
+            referrer: cleanVal(
+                hasFreshPaidClick
+                    ? (document.referrer || '')
+                    : (apiAttr.referrer || firstTouch.referrer || guardAttr.initial_referrer || persist.referrer || document.referrer || ''),
+                200
+            )
         };
-        ATTR_FIELDS.forEach(function (key) {
-            var val = params.get(key) || apiAttr[key] || firstTouch[key] || guardAttr[key] || persist[key] || '';
-            var clean = String(val || '').trim().slice(0, 160);
-            if (clean && !/^(?:null|undefined)$/i.test(clean)) {
-                out[key] = clean;
+
+        ALL_FIELDS.forEach(function (key) {
+            if (hasFreshPaidClick) {
+                // Fresh paid click: bind strictly to current URL params to avoid mixing stale cross-channel click IDs.
+                out[key] = cleanVal(params.get(key), 160);
+            } else {
+                out[key] = cleanVal(
+                    params.get(key) || apiAttr[key] || firstTouch[key] || guardAttr[key] || persist[key] || '',
+                    160
+                );
             }
         });
+
+        // Google Data Manager OCI rejects rows that populate both gbraid and wbraid simultaneously.
+        if (out.gbraid && out.wbraid) {
+            if (cleanVal(params.get('wbraid')) && !cleanVal(params.get('gbraid'))) {
+                out.gbraid = '';
+            } else {
+                out.wbraid = '';
+            }
+        }
         return out;
     }
 
     function hydratePaidForms() {
         var data = collectAttribution();
         document.querySelectorAll('form[data-kg-paid-form]').forEach(function (form) {
-            Object.keys(data).forEach(function (key) {
+            ['landing_page', 'referrer'].concat(ALL_FIELDS).forEach(function (key) {
                 var input = form.querySelector('input[type="hidden"][name="' + key + '"]');
-                if (input && data[key]) {
-                    input.value = data[key];
+                if (input) {
+                    input.value = data[key] || '';
                 }
             });
         });
