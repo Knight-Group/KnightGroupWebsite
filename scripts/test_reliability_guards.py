@@ -1750,5 +1750,55 @@ class WindowsSubprocessHygieneTests(unittest.TestCase):
             self.assertTrue(found_call, f"Expected subprocess call in {script_name}")
 
 
+class TabletHeaderBrandLockupCssTests(unittest.TestCase):
+    CSS_DIR = SCRIPT_DIR.parent / "CSS"
+
+    def test_tablet_header_brand_lockup_is_not_clipped_in_source_or_minified_css(self) -> None:
+        css_files = (
+            "header.css",
+            "header.min.css",
+            "kg-redesign.css",
+            "kg-redesign.min.css",
+        )
+        for name in css_files:
+            content = (self.CSS_DIR / name).read_text(encoding="utf-8")
+            compact = re.sub(r"\s+", "", content)
+            self.assertNotIn(
+                "max-width:min(140px,34vw)",
+                compact,
+                f"{name} re-introduced 140px tablet .company-name clip cap",
+            )
+            self.assertNotIn(
+                "#header-include.logo-section{min-width:0;flex:01auto;overflow:hidden}",
+                compact,
+                f"{name} re-introduced overflow:hidden on tablet #header-include .logo-section",
+            )
+            self.assertIn(
+                ".company-name",
+                content,
+                f"{name} missing .company-name rule",
+            )
+            self.assertIn(
+                "max-width:none",
+                compact,
+                f"{name} missing uncapped max-width:none for .company-name",
+            )
+            self.assertIn(
+                "overflow:visible",
+                compact,
+                f"{name} missing overflow:visible guard for tablet .logo-section",
+            )
+
+        header_css = re.sub(r"\s+", "", (self.CSS_DIR / "header.css").read_text(encoding="utf-8"))
+        header_min = re.sub(r"\s+", "", (self.CSS_DIR / "header.min.css").read_text(encoding="utf-8"))
+        for label, compact in (("header.css", header_css), ("header.min.css", header_min)):
+            self.assertNotIn("max-width:190px", compact, f"{label} still caps .company-name at 190px")
+            self.assertIn(
+                "@media(max-width:600px){#header-include.header-actions.kg-header-estimate{display:none!important}#header-include.logo-section.company-name{display:none!important}}",
+                compact,
+                f"{label} broke mobile <=600px .company-name hiding rule",
+            )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

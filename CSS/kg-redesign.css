@@ -4871,7 +4871,7 @@ body:has(main.kg-home) {
   #header-include .logo-section {
     min-width: 0;
     flex: 0 1 auto;
-    overflow: hidden;
+    overflow: visible;
   }
 
   #header-include .logo-home-link {
@@ -5216,12 +5216,13 @@ header.kg-header-scrolled {
   #header-include .logo-section .company-name {
     display: inline-flex;
     font-size: clamp(0.78rem, 2.1vw, 0.92rem);
-    max-width: min(140px, 34vw);
+    max-width: none;
     line-height: 1.1;
   }
 
   #header-include .logo-section .company-name__suffix {
     font-size: clamp(0.6rem, 1.7vw, 0.68rem);
+    white-space: nowrap;
   }
 }
 

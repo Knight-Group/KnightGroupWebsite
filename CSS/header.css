@@ -84,13 +84,28 @@ header .container {
     width: 100%;
 }
 .company-name {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
     color: #efe3de;
     font-family: "Playfair Display", Georgia, serif;
     font-size: 1.02rem;
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: 0.01em;
-    max-width: 190px;
+    max-width: none;
+}
+.company-name__line {
+    display: block;
+}
+.company-name__suffix {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    color: rgba(239, 227, 222, 0.86);
+    white-space: nowrap;
 }
 .logo-home-link:hover .company-name,
 .logo-home-link:focus-visible .company-name {
@@ -472,6 +487,9 @@ header .container {
     line-height: 1.2;
     overflow-wrap: anywhere;
 }
+.mm-logo .company-name__suffix {
+    white-space: normal;
+}
 .mm-logo img { height: 38px; width: auto; }
 .mm-logo .kg-logo-coin--menu .kg-logo-coin__face img {
     height: 100%;
@@ -627,7 +645,21 @@ header .container {
         transform: none;
         pointer-events: auto;
         min-width: 0;
-        flex: 0 0 auto;
+        flex: 0 1 auto;
+        overflow: visible;
+    }
+    #header-include .logo-section {
+        overflow: visible;
+    }
+    #header-include .logo-section .company-name {
+        display: inline-flex;
+        font-size: clamp(0.78rem, 2.1vw, 0.92rem);
+        max-width: none;
+        line-height: 1.1;
+    }
+    #header-include .logo-section .company-name__suffix {
+        font-size: clamp(0.6rem, 1.7vw, 0.68rem);
+        white-space: nowrap;
     }
     .logo-section img { height: 50px; }
     .logo-section .kg-logo-coin--header .kg-logo-coin__scene {
