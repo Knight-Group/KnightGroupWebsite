@@ -12,6 +12,7 @@ BASE = "https://www.knightgroup.com"
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
+from io_guards import atomic_write_text  # noqa: E402
 from schema_graph import business_entity, website_entity  # noqa: E402
 from service_related import render_related_cards  # noqa: E402
 
@@ -334,7 +335,7 @@ def page(
         *article_nodes,
         faq_schema(page_id, faqs),
     ]
-    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=4)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=4, ensure_ascii=False)
     related_html = related_grid(related)
     css = f"    <style>{extra_css}</style>\n" if extra_css else ""
     og_type = "article" if is_article else "website"
@@ -846,6 +847,7 @@ SERVICE_NODE = {
     "provider": {"@id": f"{BASE}/#business"},
     "areaServed": {"@type": "AdministrativeArea", "name": "Pinellas County, Florida"},
     "url": f"{BASE}/home-watch-pinellas",
+    "image": f"{BASE}/Images/KGHero.webp",
     "description": "Scheduled visual Home Watch services in Pinellas County for snowbirds, vacation homes, second homes, and vacant houses. Photo-documented reports. Not a licensed home inspection, house sitter, or private security service.",
     "hasOfferCatalog": {"@id": f"{BASE}/home-watch-pricing#offer-catalog"},
 }
@@ -1020,7 +1022,7 @@ def main() -> int:
     }
     for name, html in pages.items():
         path = ROOT / name
-        path.write_text(html, encoding="utf-8")
+        atomic_write_text(path, html, encoding="utf-8")
         print(f"Wrote {path.name} ({len(html):,} bytes)")
     return 0
 

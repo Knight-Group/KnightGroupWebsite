@@ -15,8 +15,10 @@ IMG_RE = re.compile(r'src="([^"]*GalleryImages/[^"]+)"', re.I)
 
 def main() -> int:
     missing: list[tuple[str, str]] = []
-    for html in ROOT.rglob("*.html"):
-        if "node_modules" in html.parts or "scripts" in html.parts:
+    skip_parts = {"node_modules", "scripts", ".git", ".venv"}
+    for html in sorted(ROOT.rglob("*.html")):
+        rel_html = html.relative_to(ROOT)
+        if any(part in skip_parts for part in rel_html.parts):
             continue
         text = html.read_text(encoding="utf-8", errors="ignore")
         for match in IMG_RE.finditer(text):
@@ -25,15 +27,16 @@ def main() -> int:
             if rel.lower().startswith("galleryimages/"):
                 rel = "GalleryImages/" + rel.split("/", 1)[1]
             if not (ROOT / rel).is_file():
-                missing.append((str(html.relative_to(ROOT)), src))
+                missing.append((rel_html.as_posix(), src))
 
     empty_figures = 0
     figure_re = re.compile(
         r'<figure class="kg-service-gallery__item">\s*</figure>',
         re.I | re.S,
     )
-    for html in ROOT.rglob("*.html"):
-        if "node_modules" in html.parts or "scripts" in html.parts:
+    for html in sorted(ROOT.rglob("*.html")):
+        rel_html = html.relative_to(ROOT)
+        if any(part in skip_parts for part in rel_html.parts):
             continue
         text = html.read_text(encoding="utf-8", errors="ignore")
         empty_figures += len(figure_re.findall(text))

@@ -20,7 +20,7 @@ def run_script(name: str) -> int:
         print(f"ERROR: audit script missing: {path}", file=sys.stderr)
         return 1
     result = subprocess.run(
-        [sys.executable, str(path)],
+        [sys.executable, "-B", str(path)],
         capture_output=True,
         text=True,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
@@ -33,9 +33,10 @@ def run_script(name: str) -> int:
 
 def title_issues() -> list[tuple[str, int, str]]:
     rows: list[tuple[str, int, str]] = []
-    skip = {"scripts", "legacy", "Chess-Game-main", "admin", "page-template.html"}
+    skip = {"scripts", "legacy", "Chess-Game-main", "admin", "node_modules", ".venv", "seo", "page-template.html"}
     for path in sorted(ROOT.rglob("*.html")):
-        if any(part in skip for part in path.parts):
+        rel_path = path.relative_to(ROOT)
+        if any(part in skip for part in rel_path.parts):
             continue
         content = path.read_text(encoding="utf-8", errors="ignore")
         match = re.search(r"<title>([^<]+)</title>", content, re.I)
@@ -43,7 +44,7 @@ def title_issues() -> list[tuple[str, int, str]]:
             continue
         title = unescape(match.group(1).strip())
         if len(title) > 60:
-            rows.append((str(path.relative_to(ROOT)), len(title), title))
+            rows.append((rel_path.as_posix(), len(title), title))
     return rows
 
 
@@ -81,6 +82,7 @@ def main() -> int:
         "audit-image-alt.py",
         "audit-meta-lengths.py",
         "audit-meta-keywords.py",
+        "audit_schema_strict.py",
         "scan-encoding.py",
     ]
     print("=== SEO audit suite ===")
@@ -97,6 +99,8 @@ def main() -> int:
         print(f"  {length:3d} {rel}: {title[:70]}")
     if len(long_titles) > 20:
         print(f"  ... and {len(long_titles) - 20} more")
+    if long_titles:
+        failures += 1
 
     print("\n--- manifest page meta/og ---")
     manifest_failures = manifest_issues()

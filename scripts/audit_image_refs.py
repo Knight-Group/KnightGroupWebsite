@@ -3,14 +3,15 @@
 
 from __future__ import annotations
 
+import os
 import re
-import sys
 from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_RE = re.compile(r'src="([^"]+)"', re.I)
 SKIP_PREFIXES = ("http://", "https://", "//", "data:", "tel:", "mailto:", "#")
+SKIP_PARTS = frozenset({"node_modules", "scripts", ".git", ".venv"})
 
 
 def normalize_src(src: str) -> str | None:
@@ -29,18 +30,50 @@ def normalize_src(src: str) -> str | None:
     return rel
 
 
+def exists_exact_case(
+    root: Path,
+    rel_path: str,
+    dir_cache: dict[Path, set[str]] | None = None,
+) -> bool:
+    parts = [part for part in rel_path.replace("\\", "/").split("/") if part]
+    if not parts or any(part in {".", ".."} for part in parts):
+        return False
+    current = root
+    for part in parts:
+        if dir_cache is not None and current in dir_cache:
+            entries = dir_cache[current]
+        else:
+            try:
+                entries = set(os.listdir(current))
+            except OSError:
+                entries = set()
+            if dir_cache is not None:
+                dir_cache[current] = entries
+        if part not in entries:
+            return False
+        current = current / part
+    try:
+        resolved_root = root.resolve()
+        resolved_target = current.resolve()
+    except OSError:
+        return False
+    return resolved_target.is_relative_to(resolved_root) and current.is_file()
+
+
 def main() -> int:
     missing: list[tuple[str, str]] = []
-    for html in ROOT.rglob("*.html"):
-        if any(part in html.parts for part in ("node_modules", "scripts", ".git")):
+    dir_cache: dict[Path, set[str]] = {}
+    for html in sorted(ROOT.rglob("*.html")):
+        rel_html = html.relative_to(ROOT)
+        if any(part in SKIP_PARTS for part in rel_html.parts):
             continue
         text = html.read_text(encoding="utf-8", errors="ignore")
         for match in SRC_RE.finditer(text):
             rel = normalize_src(match.group(1))
             if not rel:
                 continue
-            if not (ROOT / rel.replace("/", "\\")).is_file():
-                missing.append((str(html.relative_to(ROOT)), rel))
+            if not exists_exact_case(ROOT, rel, dir_cache):
+                missing.append((rel_html.as_posix(), rel))
 
     if missing:
         print(f"Missing image refs: {len(missing)}")

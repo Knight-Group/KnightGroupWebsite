@@ -51,7 +51,11 @@ jobs:
         run: python -B scripts/sync-gallery-hub.py --check
       - name: Verify JSON-LD schema graph
         run: python -B scripts/verify-schema-graph.py --check --quiet
+      - name: Audit strict JSON-LD schema
+        run: python -B scripts/audit_schema_strict.py
       - name: Audit SERP title and meta description lengths
         run: python -B scripts/audit-meta-lengths.py
+      - name: Run full SEO audit suite
+        run: python -B scripts/seo-audit.py
       - name: Validate public output
         run: python -B scripts/validate-static-site.py

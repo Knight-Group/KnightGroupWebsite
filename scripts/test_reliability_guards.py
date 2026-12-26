@@ -1575,6 +1575,144 @@ class AuditMetaLengthsTests(unittest.TestCase):
         self.assertEqual(mod.main(["--quiet"]), 0)
 
 
+class AuditSchemaStrictAndSeoGateTests(unittest.TestCase):
+    @staticmethod
+    def _wrap_ld(*payloads: dict) -> str:
+        blocks = "\n".join(
+            f'<script type="application/ld+json">\n{json.dumps(payload, indent=2)}\n</script>'
+            for payload in payloads
+        )
+        return f"<!DOCTYPE html><html lang='en'><head>{blocks}</head><body></body></html>"
+
+    def test_id_reference_stubs_do_not_trigger_duplicate_id_errors(self) -> None:
+        mod = _load_script("audit_schema_strict.py", "test_audit_schema_strict_refs")
+        with tempfile.TemporaryDirectory() as tmp:
+            # Put repo under an ancestor named "admin" to verify relative-path skip logic
+            root = Path(tmp) / "admin" / "repo"
+            root.mkdir(parents=True)
+            graph = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Organization",
+                        "@id": "https://www.knightgroup.com/#organization",
+                        "name": "Knight Group",
+                        "founder": {"@id": "https://www.knightgroup.com/#vince-knight"},
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://www.knightgroup.com/#vince-knight",
+                        "name": "Vincent Knight",
+                        "worksFor": {"@id": "https://www.knightgroup.com/#organization"},
+                    },
+                    {
+                        "@type": "HomeAndConstructionBusiness",
+                        "@id": "https://www.knightgroup.com/#business",
+                        "name": "Knight Group",
+                        "parentOrganization": {"@id": "https://www.knightgroup.com/#organization"},
+                        "founder": {"@id": "https://www.knightgroup.com/#vince-knight"},
+                    },
+                    {
+                        "@type": "Service",
+                        "@id": "https://www.knightgroup.com/sample#service",
+                        "name": "Sample Service",
+                        "image": "https://www.knightgroup.com/Images/KGHero.webp",
+                        "provider": {"@id": "https://www.knightgroup.com/#business"},
+                    },
+                    {
+                        "@type": "ImageObject",
+                        "@id": "https://www.knightgroup.com/sample#primary-image",
+                        "url": "https://www.knightgroup.com/Images/KGHero.webp",
+                    },
+                ],
+            }
+            (root / "sample.html").write_text(self._wrap_ld(graph), encoding="utf-8")
+            with mock.patch.object(mod, "ROOT", root):
+                audited, issues = mod.audit_html_tree(root)
+                self.assertEqual(audited, 1)
+                self.assertEqual(issues, {})
+                self.assertEqual(mod.main(["--quiet"]), 0)
+
+    def test_true_duplicate_entity_definitions_and_schema_defects_fail_closed(self) -> None:
+        mod = _load_script("audit_schema_strict.py", "test_audit_schema_strict_fail")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Empty tree fails closed
+            with mock.patch.object(mod, "ROOT", root):
+                self.assertEqual(mod.main(["--quiet"]), 1)
+
+            # 1) Duplicate entity definition within one @graph
+            dup_same_block = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {"@type": "Organization", "@id": "https://www.knightgroup.com/#organization", "name": "A"},
+                    {"@type": "Organization", "@id": "https://www.knightgroup.com/#organization", "name": "B"},
+                ],
+            }
+            (root / "dup-same.html").write_text(self._wrap_ld(dup_same_block), encoding="utf-8")
+
+            # 2) Duplicate entity definition across two JSON-LD blocks (including len > 1 without @type)
+            block_one = {"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.knightgroup.com/#org", "name": "A"}
+            block_two = {"@context": "https://schema.org", "@id": "https://www.knightgroup.com/#org", "name": "B"}
+            (root / "dup-cross.html").write_text(self._wrap_ld(block_one, block_two), encoding="utf-8")
+
+            # 3) Missing Service image/name, empty FAQPage, empty ImageObject, and .html URL
+            defects = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {"@type": ["Service"], "@id": "https://www.knightgroup.com/bad.html#service"},
+                    {"@type": "FAQPage", "@id": "https://www.knightgroup.com/bad#faq", "mainEntity": []},
+                    {"@type": "ImageObject", "@id": "https://www.knightgroup.com/bad#img"},
+                ],
+            }
+            (root / "defects.html").write_text(self._wrap_ld(defects), encoding="utf-8")
+
+            audited, issues = mod.audit_html_tree(root)
+            self.assertEqual(audited, 3)
+            self.assertTrue(any("duplicate @id" in m for m in issues["dup-same.html"]))
+            self.assertTrue(any("duplicate @id" in m for m in issues["dup-cross.html"]))
+            defect_msgs = "\n".join(issues["defects.html"])
+            self.assertIn("schema contains .html in URL", defect_msgs)
+            self.assertIn("Service missing name", defect_msgs)
+            self.assertIn("Service missing image", defect_msgs)
+            self.assertIn("FAQPage missing mainEntity", defect_msgs)
+            self.assertIn("ImageObject missing url/contentUrl", defect_msgs)
+            with mock.patch.object(mod, "ROOT", root):
+                self.assertEqual(mod.main(["--quiet"]), 1)
+
+    def test_audit_image_refs_cross_platform_and_exact_case(self) -> None:
+        mod = _load_script("audit_image_refs.py", "test_audit_image_refs_portable")
+        source = (SCRIPT_DIR / "audit_image_refs.py").read_text(encoding="utf-8")
+        self.assertNotIn('rel.replace("/", "\\\\")', source)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "scripts" / "site"
+            (root / "Images").mkdir(parents=True)
+            (root / "Images" / "Hero.webp").write_bytes(b"RIFF")
+            (root / "ok.html").write_text('<img src="/Images/Hero.webp" alt="ok">', encoding="utf-8")
+            with mock.patch.object(mod, "ROOT", root):
+                self.assertEqual(mod.main(), 0)
+
+            (root / "bad-case.html").write_text('<img src="/Images/hero.webp" alt="bad">', encoding="utf-8")
+            with mock.patch.object(mod, "ROOT", root):
+                self.assertEqual(mod.main(), 1)
+
+    def test_seo_audit_includes_strict_schema_and_ci_workflow_gates_both(self) -> None:
+        seo_source = (SCRIPT_DIR / "seo-audit.py").read_text(encoding="utf-8")
+        self.assertIn('"audit_schema_strict.py"', seo_source)
+        self.assertIn('"-B"', seo_source)
+
+        workflow = (SCRIPT_DIR.parent / ".github" / "workflows" / "static-site.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("python -B scripts/audit_schema_strict.py", workflow)
+        self.assertIn("python -B scripts/seo-audit.py", workflow)
+
+    def test_live_repo_passes_audit_schema_strict(self) -> None:
+        mod = _load_script("audit_schema_strict.py", "test_audit_schema_strict_live")
+        self.assertEqual(mod.main(["--quiet"]), 0)
+
+
 class WindowsSubprocessHygieneTests(unittest.TestCase):
     HARDENED_SCRIPTS = (
         "build-sitemap.py",
