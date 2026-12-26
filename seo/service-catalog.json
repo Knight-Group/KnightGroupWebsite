@@ -16,23 +16,23 @@
     },
     {
       "slug": "plumbing-services",
-      "name": "Plumbing Services",
-      "serviceType": "Handyman plumbing fixture repair and minor plumbing repair",
+      "name": "Fixture & Leak Repairs",
+      "serviceType": "Non-permitted fixture maintenance and repair",
       "description": "Faucet, toilet, sink, shutoff, and fixture repairs on existing connections. Repipes, sewer mains, gas, and new rough-in are referred.",
       "image": "services/plumbing-services.jpg"
     },
     {
       "slug": "electrical-work",
-      "name": "Electrical Work",
-      "serviceType": "Electrical fixture, fan, switch and outlet service",
+      "name": "Fans, Lights & Device Swaps",
+      "serviceType": "Minor ceiling fan, light fixture, switch, and outlet swaps",
       "description": "Ceiling fans, light fixtures, switches, and like-for-like outlet swaps on existing circuits. New circuits and panel work are referred.",
       "image": "services/electrical-work.jpg"
     },
     {
       "slug": "carpentry-framing",
-      "name": "Carpentry & Framing",
-      "serviceType": "Carpentry and framing repairs",
-      "description": "Trim, shelving, framing repairs, subfloor corrections, custom carpentry, and structural woodwork support for residential repair projects.",
+      "name": "Carpentry & Trim",
+      "serviceType": "Finish carpentry and non-structural repairs",
+      "description": "Trim, shelving, non-structural framing repairs, subfloor patch prep, and finish carpentry for residential repair projects.",
       "image": "services/carpentry-framing.jpg"
     },
     {

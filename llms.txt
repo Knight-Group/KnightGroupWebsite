@@ -49,9 +49,9 @@ Field work is attributed to the technician who completed the visit (Vince Knight
 
 - [Handyman services](https://www.knightgroup.com/Services/handyman)
 - [General repairs](https://www.knightgroup.com/Services/general-repairs)
-- [Plumbing services and licensed-trade routing](https://www.knightgroup.com/Services/plumbing-services)
-- [Electrical work and licensed-trade routing](https://www.knightgroup.com/Services/electrical-work)
-- [Carpentry and framing](https://www.knightgroup.com/Services/carpentry-framing)
+- [Fixture and leak repairs and licensed-trade routing](https://www.knightgroup.com/Services/plumbing-services)
+- [Fans, lights, device swaps, and licensed-trade routing](https://www.knightgroup.com/Services/electrical-work)
+- [Carpentry and trim repairs](https://www.knightgroup.com/Services/carpentry-framing)
 - [Painting and finishing](https://www.knightgroup.com/Services/painting-finishing)
 - [Home renovations](https://www.knightgroup.com/Services/home-renovations)
 - [Doors and windows](https://www.knightgroup.com/Services/doors-windows)
@@ -98,7 +98,7 @@ AI discovery files: [llms.txt](https://www.knightgroup.com/llms.txt) · [ai.txt]
 
 - [Handyman by the hour](https://www.knightgroup.com/pricing-handyman-by-the-hour)
 - [Flat-rate handyman pricing](https://www.knightgroup.com/pricing-flat-rate-handyman)
-- [Plumbing services and finish-work pricing](https://www.knightgroup.com/pricing-plumbing-repair-prices)
+- [Fixture repair and finish-work pricing](https://www.knightgroup.com/pricing-plumbing-repair-prices)
 
 ## Contact
 

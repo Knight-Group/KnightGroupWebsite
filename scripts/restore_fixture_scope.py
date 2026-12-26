@@ -155,7 +155,7 @@ REPLACEMENTS = [
     ),
     (
         "Plumbing-related diagnosis and licensed-plumber coordination",
-        "Handyman plumbing fixture repair and minor plumbing repair",
+        "Non-permitted fixture and hardware maintenance",
     ),
     (
         "Plumbing-related diagnosis, visible leak assessment, finish closeout, and eligible handyman-scope maintenance. Licensed plumbing and potable-water connections are referred.",

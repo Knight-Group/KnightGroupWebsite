@@ -26,9 +26,9 @@
       },
       {
         "id": "plumbing",
-        "label": "Plumbing Services",
+        "label": "Fixture & Leak Repairs",
         "links": [
-          { "label": "Plumbing Services", "href": "/Services/plumbing-services" },
+          { "label": "Fixture & Leak Repairs", "href": "/Services/plumbing-services" },
           { "label": "Sink & Faucet Repair", "href": "/Services/sink-faucet-repair" },
           { "label": "Faucet Replacement", "href": "/Services/faucet-replacement" },
           { "label": "Toilet Repair", "href": "/Services/toilet-repair" },
@@ -39,16 +39,16 @@
       },
       {
         "id": "electrical",
-        "label": "Electrical Work",
+        "label": "Fans, Lights & Swaps",
         "links": [
-          { "label": "Electrical Work", "href": "/Services/electrical-work" }
+          { "label": "Fans, Lights & Swaps", "href": "/Services/electrical-work" }
         ]
       },
       {
         "id": "carpentry",
         "label": "Carpentry",
         "links": [
-          { "label": "Carpentry & Framing", "href": "/Services/carpentry-framing" },
+          { "label": "Carpentry & Trim", "href": "/Services/carpentry-framing" },
           { "label": "Small Job Carpenter", "href": "/Services/small-job-carpenter" },
           { "label": "Trim Repair", "href": "/Services/trim-repair" },
           { "label": "Custom Shelving", "href": "/Services/custom-shelving" },
