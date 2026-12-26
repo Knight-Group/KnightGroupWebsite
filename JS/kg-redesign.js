@@ -557,7 +557,11 @@
   function initHeroForm() {
     var form = document.getElementById('heroEstimateForm');
     if (!form) return;
-    form.addEventListener('submit', function (e) {
+    document.addEventListener('submit', function (e) {
+      if (e.target !== form) return;
+      if (e.defaultPrevented || form.dataset.kgSubmitBlocked === '1') {
+        return;
+      }
       if (typeof window.kgPrepareEstimatePhotos === 'function' && !window.kgPrepareEstimatePhotos(form)) {
         e.preventDefault();
         return;
@@ -567,7 +571,7 @@
       var label = submit.querySelector('span');
       if (label) label.textContent = 'Sending...';
       submit.disabled = true;
-    });
+    }, false);
   }
 
   function initServiceMosaicImages() {

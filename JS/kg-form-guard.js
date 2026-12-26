@@ -146,6 +146,17 @@
     'fbclid'
   ];
 
+  function trackGuardError(form, reason) {
+    if (typeof window.kgTrackLeadEvent !== 'function') return;
+    try {
+      window.kgTrackLeadEvent('form_error', {
+        form_id: (form && form.id) || '',
+        form_class: (form && form.className) || '',
+        error_reason: reason
+      });
+    } catch (e) {}
+  }
+
   function captureAttribution() {
     try {
       var params = new URLSearchParams(window.location.search || '');
@@ -160,6 +171,14 @@
         firstTouch = JSON.parse(window.sessionStorage.getItem('kg:firstTouch') || '{}') || {};
       } catch (e) {
         firstTouch = {};
+      }
+      if (!firstTouch || !firstTouch.landing_page) {
+        try {
+          var persisted = JSON.parse(window.localStorage.getItem('kg:firstTouchPersist') || 'null');
+          if (persisted && persisted.captured_at && (Date.now() - Date.parse(persisted.captured_at)) < (30 * 24 * 60 * 60 * 1000)) {
+            firstTouch = persisted;
+          }
+        } catch (e) {}
       }
       var changed = false;
       ATTR_KEYS.forEach(function (k) {
@@ -230,15 +249,22 @@
         e.preventDefault();
         return;
       }
-      if (honeypotTripped(form) || !turnstileReady(form)) {
+      if (honeypotTripped(form)) {
         form.dataset.kgSubmitBlocked = '1';
         e.preventDefault();
+        return;
+      }
+      if (!turnstileReady(form)) {
+        form.dataset.kgSubmitBlocked = '1';
+        e.preventDefault();
+        trackGuardError(form, 'turnstile_pending');
         return;
       }
       if (hasBotSpamContent(form)) {
         form.dataset.kgSubmitBlocked = '1';
         e.preventDefault();
         showGuardNote(form, 'Links and promotional pitches are blocked. For a real project, call or text photos to (813) 649-3341.');
+        trackGuardError(form, 'spam_content');
         return;
       }
       var minWait = 2500 - (Date.now() - loadedAt);
@@ -335,6 +361,7 @@
           }
           if (form) {
             showGuardNote(form, 'Security check could not load. Please refresh the page, or call or text (813) 649-3341.');
+            trackGuardError(form, 'turnstile_error');
           }
         }
       });
@@ -381,6 +408,7 @@
     s.onerror = function () {
       document.querySelectorAll('form[data-kg-guard]').forEach(function (form) {
         showGuardNote(form, 'Security check could not load. Please refresh the page, or call or text (813) 649-3341.');
+        trackGuardError(form, 'turnstile_load_error');
       });
     };
     document.head.appendChild(s);

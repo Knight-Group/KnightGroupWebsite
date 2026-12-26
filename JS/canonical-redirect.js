@@ -5,9 +5,9 @@
         window.kgEnsureAnalytics();
         return;
     }
-    if (document.querySelector('script[src*="kg-analytics.js"]')) return;
+    if (document.querySelector('script[src*="kg-analytics."]')) return;
     var script = document.createElement('script');
-    script.src = '/JS/kg-analytics.js?v=20260912-lead';
+    script.src = '/JS/kg-analytics.min.js?v=20261226-datalayer';
     script.async = true;
     document.head.appendChild(script);
 })();

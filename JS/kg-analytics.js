@@ -20,10 +20,15 @@
  * sends it. Optional GTM triggers are only needed for ads / other non-GA4 tags.
  */
 (function kgAnalytics(window, document) {
+    if (window.__kgAnalyticsInitialized) return;
+    window.__kgAnalyticsInitialized = true;
+
     var GTM_ID = 'GTM-MNHVDBHG';
     var GA4_ID = 'G-XWB08NGJWR';
     var CLARITY_ID = 'wgzcqjrxjd';
     var ATTR_KEY = 'kg:firstTouch';
+    var ATTR_PERSIST_KEY = 'kg:firstTouchPersist';
+    var ATTR_TTL_MS = 30 * 24 * 60 * 60 * 1000;
     var gtmRequested = false;
     var gtagFallbackRequested = false;
     var clarityRequested = false;
@@ -110,6 +115,65 @@
         return null;
     }
 
+    function readCookie(name) {
+        try {
+            var pairs = (document.cookie || '').split(';');
+            for (var i = 0; i < pairs.length; i += 1) {
+                var part = pairs[i].trim();
+                if (part.indexOf(name + '=') === 0) {
+                    return decodeURIComponent(part.slice(name.length + 1));
+                }
+            }
+        } catch (error) {
+            return '';
+        }
+        return '';
+    }
+
+    function createEventId(eventName) {
+        var prefix = String(eventName || 'ev').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24) || 'ev';
+        try {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                return 'kg_' + prefix + '_' + window.crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+            }
+        } catch (error) {}
+        return 'kg_' + prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    }
+
+    function leadCategory(formType) {
+        if (formType === 'home_watch') return 'home_watch';
+        if (formType === 'property_manager') return 'property_manager';
+        if (formType === 'contractor_application') return 'contractor_application';
+        return 'homeowner_service';
+    }
+
+    function readPersistedFirstTouch() {
+        try {
+            var saved = JSON.parse(window.localStorage.getItem(ATTR_PERSIST_KEY) || 'null');
+            if (!saved || !saved.landing_page || !saved.captured_at) return null;
+            var age = Date.now() - Date.parse(saved.captured_at);
+            if (!isNaN(age) && age >= 0 && age < ATTR_TTL_MS) {
+                return saved;
+            }
+        } catch (error) {
+            return null;
+        }
+        return null;
+    }
+
+    function persistFirstTouch(rec) {
+        try {
+            window.sessionStorage.setItem(ATTR_KEY, JSON.stringify(rec));
+        } catch (error) {
+            // Private mode / blocked sessionStorage.
+        }
+        try {
+            window.localStorage.setItem(ATTR_PERSIST_KEY, JSON.stringify(rec));
+        } catch (error) {
+            // Private mode / blocked localStorage.
+        }
+    }
+
     function captureFirstTouch() {
         var existing = null;
         try {
@@ -117,9 +181,45 @@
         } catch (error) {
             existing = null;
         }
-        if (existing && existing.landing_page) return existing;
+        if (!existing || !existing.landing_page) {
+            existing = readPersistedFirstTouch();
+        }
 
         var params = readSearch();
+        var hasFreshPaidClick = !!(
+            params.get('gclid') ||
+            params.get('fbclid') ||
+            params.get('wbraid') ||
+            params.get('gbraid') ||
+            params.get('utm_source')
+        );
+
+        if (existing && existing.landing_page) {
+            var updated = false;
+            if (hasFreshPaidClick) {
+                ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'source', 'thread_id', 'service', 'gclid', 'fbclid', 'wbraid', 'gbraid'].forEach(function (key) {
+                    var val = params.get(key);
+                    if (val && existing[key] !== val) {
+                        existing[key] = val;
+                        updated = true;
+                    }
+                });
+                if (updated) {
+                    existing.captured_at = new Date().toISOString();
+                }
+            }
+            var hasSession = false;
+            try {
+                hasSession = !!window.sessionStorage.getItem(ATTR_KEY);
+            } catch (error) {
+                hasSession = false;
+            }
+            if (updated || !hasSession) {
+                persistFirstTouch(existing);
+            }
+            return existing;
+        }
+
         var referrer = document.referrer || '';
         var ai = (!params.get('utm_source') && referrer) ? aiReferral(referrer) : null;
         var rec = {
@@ -135,13 +235,11 @@
             service: params.get('service') || '',
             gclid: params.get('gclid') || '',
             fbclid: params.get('fbclid') || '',
+            wbraid: params.get('wbraid') || '',
+            gbraid: params.get('gbraid') || '',
             captured_at: new Date().toISOString()
         };
-        try {
-            window.sessionStorage.setItem(ATTR_KEY, JSON.stringify(rec));
-        } catch (error) {
-            // Private mode / blocked storage — keep the in-memory record.
-        }
+        persistFirstTouch(rec);
         return rec;
     }
 
@@ -160,7 +258,9 @@
             thread_id: params.get('thread_id') || first.thread_id || '',
             service: params.get('service') || first.service || '',
             gclid: params.get('gclid') || first.gclid || '',
-            fbclid: params.get('fbclid') || first.fbclid || ''
+            fbclid: params.get('fbclid') || first.fbclid || '',
+            wbraid: params.get('wbraid') || first.wbraid || '',
+            gbraid: params.get('gbraid') || first.gbraid || ''
         };
     }
 
@@ -240,7 +340,7 @@
         var out = {};
         var src = details || {};
         Object.keys(src).forEach(function (key) {
-            if (/^(name|email|phone|message|description)$/i.test(key)) return;
+            if (/^(name|email|phone|message|description|address|street)$/i.test(key)) return;
             var value = src[key];
             if (value === undefined || value === null || value === '') return;
             out[key] = value;
@@ -248,38 +348,67 @@
         return out;
     }
 
-    function ga4Params(details) {
+    function ga4Params(details, eventId) {
         var attr = attribution();
-        var formType = inferFormType(details);
+        var merged = Object.assign({}, attr, details || {});
+        var formType = inferFormType(merged);
         var params = {
             send_to: GA4_ID,
             transport_type: 'beacon',
+            event_id: eventId,
             page_path: window.location.pathname || '/',
             page_title: document.title || '',
             page_type: pageType(),
             landing_page: attr.landing_page,
-            form_type: formType
+            form_type: formType,
+            lead_category: leadCategory(formType)
         };
         if (attr.referrer) params.page_referrer = attr.referrer;
         if (attr.utm_source) params.utm_source = attr.utm_source;
         if (attr.utm_medium) params.utm_medium = attr.utm_medium;
         if (attr.utm_campaign) params.utm_campaign = attr.utm_campaign;
+        if (attr.utm_term) params.utm_term = attr.utm_term;
+        if (attr.utm_content) params.utm_content = attr.utm_content;
+        if (attr.gclid) params.gclid = attr.gclid;
+        if (attr.fbclid) params.fbclid = attr.fbclid;
+        if (attr.wbraid) params.wbraid = attr.wbraid;
+        if (attr.gbraid) params.gbraid = attr.gbraid;
         return Object.assign(params, cleanDetails(details));
     }
 
     var LEAD_COUNTED_KEY = 'kg:leadCountedAt';
 
     function isNonLeadForm(details) {
+        var src = details || {};
         var path = (window.location.pathname || '').toLowerCase();
         if (path.indexOf('/join') === 0) return true;
-        var id = String((details && (details.form_id || details.form_class)) || '').toLowerCase();
-        return /contractor|join|apply|application/.test(id);
+        var sourcePath = String(src.source_path || '').toLowerCase();
+        if (sourcePath.indexOf('/join') === 0) return true;
+        var formType = String(src.form_type || '').toLowerCase();
+        if (formType === 'contractor_application' || /\b(?:contractor|join|career|applicant|application)\b/.test(formType)) {
+            return true;
+        }
+        var formMeta = [src.form_id || '', src.form_class || ''].join(' ').toLowerCase();
+        if (/\b(?:contractor|join|apply|application|career)\b/.test(formMeta)) {
+            return true;
+        }
+        var reqType = String(src.request_type || '').toLowerCase();
+        return /\b(?:contractor\s+application|1099\s+contractor|join\s+(?:our\s+)?team|career\s+application|subcontractor\s+application)\b/.test(reqType);
     }
 
     function leadAlreadyCounted(eventName) {
         try {
             var now = Date.now();
-            var prev = parseInt(window.sessionStorage.getItem(LEAD_COUNTED_KEY) || '0', 10) || 0;
+            var raw = window.sessionStorage.getItem(LEAD_COUNTED_KEY) || '';
+            var prev = 0;
+            if (raw) {
+                if (raw.charAt(0) === '{') {
+                    var parsed = JSON.parse(raw);
+                    prev = parseInt((parsed && parsed.ts) || '0', 10) || 0;
+                } else {
+                    prev = parseInt(raw, 10) || 0;
+                }
+            }
             if (eventName === 'form_success' && prev && now - prev < 30 * 60 * 1000) return true;
             if (eventName === 'form_submit' && prev && now - prev < 10 * 1000) return true;
             window.sessionStorage.setItem(LEAD_COUNTED_KEY, String(now));
@@ -301,8 +430,15 @@
         loadClarity();
 
         var formType = inferFormType(merged);
+        var category = leadCategory(formType);
+        var eventId = (details && details.event_id) ? String(details.event_id) : createEventId(eventName);
+        var fbp = readCookie('_fbp');
+        var fbc = readCookie('_fbc');
+        var isLeadEligible = !isNonLeadForm(merged);
+
         var payload = Object.assign({
             event: eventName,
+            event_id: eventId,
             page_path: window.location.pathname || '/',
             page_title: document.title || '',
             page_type: pageType(),
@@ -311,33 +447,48 @@
             utm_source: attr.utm_source,
             utm_medium: attr.utm_medium,
             utm_campaign: attr.utm_campaign,
-            form_type: formType
-        }, cleanDetails(details));
+            utm_term: attr.utm_term,
+            utm_content: attr.utm_content,
+            gclid: attr.gclid,
+            fbclid: attr.fbclid,
+            wbraid: attr.wbraid,
+            gbraid: attr.gbraid,
+            form_type: formType,
+            lead_category: category
+        }, fbp ? { fbp: fbp } : {}, fbc ? { fbc: fbc } : {}, cleanDetails(details));
+
+        if (eventName === 'form_submit' || eventName === 'form_success') {
+            payload.is_lead_eligible = isLeadEligible;
+        }
         window.dataLayer.push(payload);
 
-        var params = ga4Params(details);
+        var params = ga4Params(details, eventId);
+        if (eventName === 'form_submit' || eventName === 'form_success') {
+            params.is_lead_eligible = isLeadEligible;
+        }
         window.gtag('event', eventName, params);
 
-        // generate_lead fires once per lead. Formspree does not reliably send people
-        // back to /thank-you (GA4 logged 67 form_submit and 0 form_success over 90 days
-        // to Oct 5, 2026), so count the lead when a validated form is submitted and
-        // skip the thank-you duplicate if the visitor does land there.
+        // generate_lead fires once per eligible customer lead (never for /join contractor apps).
+        // Keep the same event_id across form_submit, /thank-you form_success, and generate_lead
+        // so GTM Meta Pixel + Google Ads (and future Worker Meta CAPI) deduplicate 1:1.
         var isLeadEvent = eventName === 'form_submit' || eventName === 'form_success';
-        if (isLeadEvent && !isNonLeadForm(merged) && !leadAlreadyCounted(eventName)) {
+        if (isLeadEvent && isLeadEligible && !leadAlreadyCounted(eventName)) {
             var leadSource = eventName === 'form_submit' ? 'form_submit' : 'form';
-            var leadParams = Object.assign({}, params, {
-                lead_source: leadSource,
-                form_type: formType
-            });
-            window.dataLayer.push(Object.assign({
+            var leadEventId = (details && details.lead_event_id) ? String(details.lead_event_id) : eventId;
+            var leadPayload = Object.assign({}, payload, {
                 event: 'generate_lead',
-                page_path: payload.page_path,
-                page_title: payload.page_title,
-                page_type: payload.page_type,
-                landing_page: payload.landing_page,
+                event_id: leadEventId,
                 lead_source: leadSource,
-                form_type: formType
-            }, cleanDetails(details)));
+                is_lead_eligible: true
+            });
+            window.dataLayer.push(leadPayload);
+
+            var leadParams = Object.assign({}, params, {
+                event_id: leadEventId,
+                lead_source: leadSource,
+                form_type: formType,
+                lead_category: category
+            });
             window.gtag('event', 'generate_lead', leadParams);
         }
     }
@@ -386,6 +537,7 @@
     window.kgAnalyticsTrack = track;
     window.kgEnsureAnalytics = scheduleAnalytics;
     window.kgAttribution = attribution;
+    window.kgCreateEventId = createEventId;
     if (typeof window.kgTrackLeadEvent !== 'function') {
         window.kgTrackLeadEvent = track;
     }

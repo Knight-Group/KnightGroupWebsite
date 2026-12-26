@@ -26,9 +26,9 @@
         window.kgEnsureAnalytics();
         return;
     }
-    if (document.querySelector('script[src*="kg-analytics.js"]')) return;
+    if (document.querySelector('script[src*="kg-analytics."]')) return;
     var script = document.createElement('script');
-        script.src = '/JS/kg-analytics.js?v=20260912-lead';
+    script.src = '/JS/kg-analytics.min.js?v=20261226-datalayer';
     script.async = true;
     document.head.appendChild(script);
 })();
@@ -695,6 +695,22 @@ ${data.message}
         };
     }
 
+    function createLeadEventId(prefix) {
+        if (typeof window.kgCreateEventId === 'function') {
+            return window.kgCreateEventId(prefix || 'lead');
+        }
+        var tag = String(prefix || 'lead').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24) || 'lead';
+        try {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                return 'kg_' + tag + '_' + window.crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+            }
+        } catch (error) {}
+        return 'kg_' + tag + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    }
+
+    // Keep hidden POST fields strictly limited to Dispatch formspree_leads.py _FIELD_NAMES;
+    // extended paid-click IDs (gclid/fbclid/wbraid/gbraid), fbp/fbc, and event_id flow via
+    // dataLayer/gtag/sessionStorage until Dispatch _FIELD_NAMES explicitly whitelists them.
     function addAttributionFields(form) {
         const touch = firstTouch();
         const params = new URLSearchParams(window.location.search);
@@ -748,6 +764,7 @@ ${data.message}
         var i;
         if (required && !hasFiles && !willText) {
             showPhotoError(form, true, PHOTO_ERROR);
+            pushLeadEvent('form_error', Object.assign(formDetails(form), { error_reason: 'photo_required' }));
             if (bits.file) {
                 try { bits.file.focus(); } catch (err) {}
             } else if (bits.box) {
@@ -759,6 +776,7 @@ ${data.message}
             for (i = 0; i < bits.file.files.length; i += 1) {
                 if (bits.file.files[i].size > MAX_PHOTO_BYTES) {
                     showPhotoError(form, true, 'Each photo needs to be under 8 MB, or text them to (813) 649-3341 instead.');
+                    pushLeadEvent('form_error', Object.assign(formDetails(form), { error_reason: 'photo_too_large' }));
                     return false;
                 }
             }
@@ -813,6 +831,7 @@ ${data.message}
         var i, j, input;
         if (!allFiles && !willEmail) {
             showDocsError(form, true, DOCS_ERROR);
+            pushLeadEvent('form_error', Object.assign(formDetails(form), { error_reason: 'docs_required' }));
             for (i = 0; i < bits.files.length; i += 1) {
                 if (bits.files[i] && !fileChosen(bits.files[i])) {
                     try { bits.files[i].focus(); } catch (err) {}
@@ -827,6 +846,7 @@ ${data.message}
             for (j = 0; j < input.files.length; j += 1) {
                 if (input.files[j].size > MAX_DOC_BYTES) {
                     showDocsError(form, true, 'Each file needs to be under 8 MB, or email the PDFs to nknight@knightgroup.com instead.');
+                    pushLeadEvent('form_error', Object.assign(formDetails(form), { error_reason: 'docs_too_large' }));
                     return false;
                 }
             }
@@ -839,6 +859,7 @@ ${data.message}
                 });
                 form.removeAttribute('enctype');
                 showDocsError(form, true, DOCS_UPLOAD_ERROR);
+                pushLeadEvent('form_error', Object.assign(formDetails(form), { error_reason: 'docs_upload_unsupported' }));
                 return false;
             }
             form.setAttribute('enctype', 'multipart/form-data');
@@ -919,6 +940,9 @@ ${data.message}
         if (!form || !form.getAttribute || form.getAttribute(TRACKED_ATTR) !== '1') return;
         if (e.defaultPrevented || form.dataset.kgSubmitBlocked === '1') return;
         const details = formDetails(form);
+        const eventId = createLeadEventId('lead');
+        details.event_id = eventId;
+        details.lead_event_id = eventId;
         details.destination = form.getAttribute('action') || '';
         try {
             window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({
@@ -932,7 +956,15 @@ ${data.message}
     }, false);
 
     function ctaLocation(link) {
-        return link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'body';
+        if (!link || !link.closest) return 'body';
+        if (link.closest('#emailPickerModal')) return 'modal';
+        if (link.closest('.mobile-menu')) return 'mobile_menu';
+        if (link.closest('header')) return 'header';
+        if (link.closest('.kg-intent-strip, .kg-sticky, .mobile-sticky, .floating-cta, .sticky-cta')) return 'sticky_bar';
+        if (link.closest('.kg-hero, .hero, .hero-section, #heroEstimateForm')) return 'hero';
+        if (link.closest('aside, .sidebar, .service-sidebar')) return 'sidebar';
+        if (link.closest('footer')) return 'footer';
+        return 'body';
     }
 
     function bindPhoneLinks(root) {
@@ -967,22 +999,64 @@ ${data.message}
 
     function bindEmailLinks(root) {
         (root || document).querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+            if (link.id === 'emailOptDefault' || link.closest('#emailPickerModal')) return;
             if (link.dataset.kgEmailTracked === '1') return;
             link.dataset.kgEmailTracked = '1';
             link.addEventListener('click', function () {
                 pushLeadEvent('email_click', {
+                    email_client: document.getElementById('emailPickerModal') ? 'modal_open' : 'default',
                     cta_text: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 120),
                     cta_location: ctaLocation(link)
                 });
             });
         });
+        var modalMap = {
+            emailOptGmail: 'gmail',
+            emailOptOutlook: 'outlook',
+            emailOptYahoo: 'yahoo',
+            emailOptDefault: 'default'
+        };
+        Object.keys(modalMap).forEach(function (id) {
+            var opt = document.getElementById(id);
+            if (!opt || opt.dataset.kgEmailOptTracked === '1') return;
+            opt.dataset.kgEmailOptTracked = '1';
+            opt.addEventListener('click', function () {
+                pushLeadEvent('email_client_select', {
+                    email_client: modalMap[id],
+                    cta_text: (opt.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 120),
+                    cta_location: 'modal'
+                });
+            });
+        });
     }
 
-    function ctaDestination(href) {
+    function ctaDestination(link) {
+        var rawHref = (link && link.getAttribute('href')) || '';
+        if (!rawHref || /^(?:tel:|sms:|smsto:|mailto:|javascript:)/i.test(rawHref)) return '';
+        var explicit = link.getAttribute('data-kg-cta');
+        if (explicit) return explicit.trim().slice(0, 60);
+        if (rawHref.charAt(0) === '#') {
+            if (/sidebar-heading|estimate|quote|contact-form|heroestimateform|booking/i.test(rawHref)) {
+                return 'estimate_form_anchor';
+            }
+            return '';
+        }
         try {
-            var path = new URL(href, window.location.origin).pathname.replace(/\.html$/i, '').replace(/\/$/, '') || '/';
+            var parsed = new URL(rawHref, window.location.origin);
+            var host = (parsed.hostname || '').toLowerCase();
+            if ((host.indexOf('google.com') !== -1 && parsed.search.indexOf('cid=11011723676705284668') !== -1) || host === 'g.page') {
+                return 'google_reviews';
+            }
+            if (host && host !== (window.location.hostname || '').toLowerCase()) {
+                return '';
+            }
+            var path = parsed.pathname.replace(/\.html$/i, '').replace(/\/$/, '') || '/';
             if (path === '/booking') return 'booking';
             if (path === '/contact') return 'contact';
+            if (path === '/pricing') return 'pricing';
+            if (link.matches && link.matches('.btn-primary, .kg-cta, .kg-intent-link, .hero-cta, .kg-intent-strip a, .kg-quick-pill')) {
+                return path.replace(/^\//, '').replace(/[^a-z0-9/_-]/gi, '').slice(0, 60) || 'home';
+            }
         } catch (error) {
             return '';
         }
@@ -991,12 +1065,14 @@ ${data.message}
 
     function bindCtaLinks(root) {
         (root || document).querySelectorAll('a[href]').forEach(function (link) {
-            var dest = ctaDestination(link.getAttribute('href') || '');
+            if (link.closest('#emailPickerModal')) return;
+            var dest = ctaDestination(link);
             if (!dest || link.dataset.kgCtaTracked === '1') return;
             link.dataset.kgCtaTracked = '1';
             link.addEventListener('click', function () {
                 pushLeadEvent('cta_click', {
                     cta_destination: dest,
+                    cta_href: (link.getAttribute('href') || '').slice(0, 160),
                     cta_text: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 120),
                     cta_location: ctaLocation(link)
                 });
@@ -1019,4 +1095,4 @@ ${data.message}
 })();
 
 /* KG spam guard (2026-10-22; hardened 2026-12-18 against bot URL/SEO spam; 2026-12-21 autofill protection + custom honeypot->_gotcha mirroring): honeypot (_gotcha/address_2/company_website), 3s minimum fill time, injection & bot-spam pattern block on name/message fields, and 3 submits per 10 min per browser (localStorage). Runs in document capture phase before other submit handlers. */
-(function(){var t0=Date.now(),MIN=3000,KEY='kg_form_submits',MAX=3,WIN=600000,HP_CUSTOM=['address_2','company_website'];var BAD=[/\(\s*['"]\s*['"]/,/<\s*script/i,/'\s+or\s+/i,/union\s+(all\s+)?select/i];var SPAM_URL=/https?:\/\/|(?:^|\s)(?:t\.me|wa\.me|bit\.ly|tinyurl\.com)\//i;var SPAM_PITCH=/\b(?:seo\s+services?|backlinks?|guest\s+post|link\s+building|domain\s+authority|crypto|bitcoin|forex|telegram|whatsapp\s+(?:me|us|group)|marketing\s+agency|rank\s+#?1\s+on\s+google)\b/i;function mirrorGotcha(f,val){var clean=String(val||'').trim();if(!f||!clean)return;var g=f.querySelector('[name="_gotcha"]');if(!g){g=document.createElement('input');g.type='text';g.name='_gotcha';g.className='kg-hp';g.tabIndex=-1;g.setAttribute('autocomplete','new-password');g.setAttribute('aria-hidden','true');g.setAttribute('data-lpignore','true');g.setAttribute('data-1p-ignore','true');g.style.cssText='display:none !important';f.appendChild(g);}if(!g.value)g.value=clean;}function hardenHoneypots(root){(root||document).querySelectorAll('form[action*="formspree.io"], form[action*="kg-contact-turnstile"], form[data-kg-guard]').forEach(function(f){f.querySelectorAll('[name="address_2"],[name="company_website"],[name="_gotcha"]').forEach(function(el){el.setAttribute('autocomplete','new-password');el.setAttribute('data-lpignore','true');el.setAttribute('data-1p-ignore','true');var nm=(el.name||'').toLowerCase();if(HP_CUSTOM.indexOf(nm)!==-1&&el.dataset.kgHpMirror!=='1'){el.dataset.kgHpMirror='1';var sync=function(){if(el.value&&el.value.trim())mirrorGotcha(f,el.value);};el.addEventListener('input',sync);el.addEventListener('change',sync);}});});}if(document.readyState!=='loading'){hardenHoneypots(document);}document.addEventListener('DOMContentLoaded',function(){hardenHoneypots(document);});document.addEventListener('kg-includes-ready',function(){hardenHoneypots(document);});function stop(e,f){if(f&&f.dataset)f.dataset.kgSubmitBlocked='1';e.preventDefault();e.stopImmediatePropagation();}function note(f,msg){var n=f.querySelector('.kg-guard-note');if(!n){n=document.createElement('p');n.className='kg-guard-note';n.setAttribute('role','alert');n.style.cssText='color:#b00020;margin:.5em 0 0;font-size:.95em';f.appendChild(n);}n.textContent=msg;}function hits(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]'),now=Date.now();return a.filter(function(t){return typeof t==='number'&&now-t<WIN;});}catch(x){return [];}}function bad(f){var els=f.querySelectorAll('input[type="text"],input:not([type]),textarea');for(var i=0;i<els.length;i++){var el=els[i],nm=(el.name||'').toLowerCase();if(nm.charAt(0)==='_'||HP_CUSTOM.indexOf(nm)!==-1)continue;if(el.tagName!=='TEXTAREA'&&!/name|message|detail|description|note|comment|project/.test(nm))continue;var v=el.value||'';for(var j=0;j<BAD.length;j++){if(BAD[j].test(v))return 'code';}if(SPAM_URL.test(v)||SPAM_PITCH.test(v))return 'spam';}return '';}document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.getAttribute)return;var act=f.getAttribute('action')||'';if(act.indexOf('formspree.io')===-1&&act.indexOf('kg-contact-turnstile')===-1&&!f.hasAttribute('data-kg-guard'))return;for(var c=0;c<HP_CUSTOM.length;c++){var hpCustom=f.querySelector('[name="'+HP_CUSTOM[c]+'"]');if(hpCustom&&hpCustom.value&&hpCustom.value.trim()){mirrorGotcha(f,hpCustom.value);stop(e,f);return;}}var hp=f.querySelector('[name="_gotcha"]');if(hp&&hp.value&&hp.value.trim()){stop(e,f);return;}var badKind=bad(f);if(badKind==='code'){stop(e,f);note(f,'Please remove special code-like characters from your name or message and try again.');return;}if(badKind==='spam'){stop(e,f);note(f,'Links and promotional pitches are blocked. For a real project, call or text photos to (813) 649-3341.');return;}var wait=MIN-(Date.now()-t0);if(wait>0&&f.dataset.kgTimed!=='1'){stop(e,f);f.dataset.kgTimed='1';setTimeout(function(){if(f.requestSubmit){f.requestSubmit();}else{f.submit();}},wait);return;}var h=hits();if(h.length>=MAX){stop(e,f);note(f,'You have sent several requests in a few minutes. Please wait a bit, or call us at (813) 649-3341.');return;}if(f.dataset)f.dataset.kgSubmitBlocked='0';h.push(Date.now());try{localStorage.setItem(KEY,JSON.stringify(h));}catch(x){}},true);})();
+(function(){var t0=Date.now(),MIN=3000,KEY='kg_form_submits',MAX=3,WIN=600000,HP_CUSTOM=['address_2','company_website'];var BAD=[/\(\s*['"]\s*['"]/,/<\s*script/i,/'\s+or\s+/i,/union\s+(all\s+)?select/i];var SPAM_URL=/https?:\/\/|(?:^|\s)(?:t\.me|wa\.me|bit\.ly|tinyurl\.com)\//i;var SPAM_PITCH=/\b(?:seo\s+services?|backlinks?|guest\s+post|link\s+building|domain\s+authority|crypto|bitcoin|forex|telegram|whatsapp\s+(?:me|us|group)|marketing\s+agency|rank\s+#?1\s+on\s+google)\b/i;function mirrorGotcha(f,val){var clean=String(val||'').trim();if(!f||!clean)return;var g=f.querySelector('[name="_gotcha"]');if(!g){g=document.createElement('input');g.type='text';g.name='_gotcha';g.className='kg-hp';g.tabIndex=-1;g.setAttribute('autocomplete','new-password');g.setAttribute('aria-hidden','true');g.setAttribute('data-lpignore','true');g.setAttribute('data-1p-ignore','true');g.style.cssText='display:none !important';f.appendChild(g);}if(!g.value)g.value=clean;}function hardenHoneypots(root){(root||document).querySelectorAll('form[action*="formspree.io"], form[action*="kg-contact-turnstile"], form[data-kg-guard]').forEach(function(f){f.querySelectorAll('[name="address_2"],[name="company_website"],[name="_gotcha"]').forEach(function(el){el.setAttribute('autocomplete','new-password');el.setAttribute('data-lpignore','true');el.setAttribute('data-1p-ignore','true');var nm=(el.name||'').toLowerCase();if(HP_CUSTOM.indexOf(nm)!==-1&&el.dataset.kgHpMirror!=='1'){el.dataset.kgHpMirror='1';var sync=function(){if(el.value&&el.value.trim())mirrorGotcha(f,el.value);};el.addEventListener('input',sync);el.addEventListener('change',sync);}});});}if(document.readyState!=='loading'){hardenHoneypots(document);}document.addEventListener('DOMContentLoaded',function(){hardenHoneypots(document);});document.addEventListener('kg-includes-ready',function(){hardenHoneypots(document);});function stop(e,f){if(f&&f.dataset)f.dataset.kgSubmitBlocked='1';e.preventDefault();e.stopImmediatePropagation();}function note(f,msg){var n=f.querySelector('.kg-guard-note');if(!n){n=document.createElement('p');n.className='kg-guard-note';n.setAttribute('role','alert');n.style.cssText='color:#b00020;margin:.5em 0 0;font-size:.95em';f.appendChild(n);}n.textContent=msg;}function hits(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]'),now=Date.now();return a.filter(function(t){return typeof t==='number'&&now-t<WIN;});}catch(x){return [];}}function bad(f){var els=f.querySelectorAll('input[type="text"],input:not([type]),textarea');for(var i=0;i<els.length;i++){var el=els[i],nm=(el.name||'').toLowerCase();if(nm.charAt(0)==='_'||HP_CUSTOM.indexOf(nm)!==-1)continue;if(el.tagName!=='TEXTAREA'&&!/name|message|detail|description|note|comment|project/.test(nm))continue;var v=el.value||'';for(var j=0;j<BAD.length;j++){if(BAD[j].test(v))return 'code';}if(SPAM_URL.test(v)||SPAM_PITCH.test(v))return 'spam';}return '';}document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.getAttribute)return;var act=f.getAttribute('action')||'';if(act.indexOf('formspree.io')===-1&&act.indexOf('kg-contact-turnstile')===-1&&!f.hasAttribute('data-kg-guard'))return;for(var c=0;c<HP_CUSTOM.length;c++){var hpCustom=f.querySelector('[name="'+HP_CUSTOM[c]+'"]');if(hpCustom&&hpCustom.value&&hpCustom.value.trim()){mirrorGotcha(f,hpCustom.value);stop(e,f);return;}}var hp=f.querySelector('[name="_gotcha"]');if(hp&&hp.value&&hp.value.trim()){stop(e,f);return;}var badKind=bad(f);if(badKind==='code'){stop(e,f);note(f,'Please remove special code-like characters from your name or message and try again.');if(typeof window.kgTrackLeadEvent==='function'){window.kgTrackLeadEvent('form_error',{form_id:f.id||'',error_reason:'code_injection'});}return;}if(badKind==='spam'){stop(e,f);note(f,'Links and promotional pitches are blocked. For a real project, call or text photos to (813) 649-3341.');if(typeof window.kgTrackLeadEvent==='function'){window.kgTrackLeadEvent('form_error',{form_id:f.id||'',error_reason:'spam_content'});}return;}var wait=MIN-(Date.now()-t0);if(wait>0&&f.dataset.kgTimed!=='1'){stop(e,f);f.dataset.kgTimed='1';setTimeout(function(){if(f.requestSubmit){f.requestSubmit();}else{f.submit();}},wait);return;}var h=hits();if(h.length>=MAX){stop(e,f);note(f,'You have sent several requests in a few minutes. Please wait a bit, or call us at (813) 649-3341.');if(typeof window.kgTrackLeadEvent==='function'){window.kgTrackLeadEvent('form_error',{form_id:f.id||'',error_reason:'rate_limit'});}return;}if(f.dataset)f.dataset.kgSubmitBlocked='0';h.push(Date.now());try{localStorage.setItem(KEY,JSON.stringify(h));}catch(x){}},true);})();
