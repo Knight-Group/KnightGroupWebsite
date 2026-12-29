@@ -6764,5 +6764,30 @@
     "photoBefore": 4,
     "photoProcess": 3,
     "photoAfter": 1
+  },
+  "before-after-smoke-alarm-evaluation-and-replacement-5d1331a.webp": {
+    "group": "smoke-alarm-evaluation-and-replacement-5d1331a-before-after",
+    "groupTitle": "Smoke alarm evaluation and replacement \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a smoke alarm evaluation and replacement job completed by Knight Group in St. Petersburg.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Smoke alarm evaluation and replacement before and after",
+    "description": "Before-and-after comparison from a smoke alarm evaluation and replacement job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "smoke-alarm-evaluation-and-replacement-5d1331a",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "July 2026",
+    "workNotes": "Moved detector to ceiling 12\u201d from wall per manufacturer instructions. Moved away from doorway and windows as humidity can set off the alarm. Light is green and functional Moved smoke detector away from all windows/doors I suspect humidity was setting off the alarm. Also moved to area on ceiling per manufacturer instructions. Reset alarm light is green Evaluate the mounting location and replace the disabled Kidde\u2026",
+    "photoBefore": 2,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
