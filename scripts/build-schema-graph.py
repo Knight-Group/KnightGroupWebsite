@@ -32,6 +32,7 @@ CORE_PAGES: list[tuple[str, str]] = [
     ("index.html", "home"),
     ("services.html", "services-hub"),
     ("pricing.html", "pricing"),
+    ("ballpark-estimator.html", "pricing-niche"),
     ("booking.html", "booking"),
     ("contact.html", "contact"),
     ("about.html", "about"),

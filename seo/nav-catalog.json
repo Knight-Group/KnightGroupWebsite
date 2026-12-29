@@ -105,6 +105,7 @@
         "label": "Pricing",
         "links": [
           { "label": "Pricing Overview", "href": "/pricing" },
+          { "label": "Instant Ballpark Estimator", "href": "/ballpark-estimator", "emphasis": true },
           { "label": "Handyman by the Hour", "href": "/pricing-handyman-by-the-hour" },
           { "label": "Flat Rate Handyman", "href": "/pricing-flat-rate-handyman" },
           { "label": "Plumbing Repair Prices", "href": "/pricing-plumbing-repair-prices" }

@@ -29,6 +29,7 @@ STATIC_PAGES = [
     ("/booking", "0.95", "monthly"),
     ("/services", "0.92", "weekly"),
     ("/pricing", "0.88", "monthly"),
+    ("/ballpark-estimator", "0.90", "monthly"),
     ("/contact", "0.88", "monthly"),
     ("/about", "0.82", "monthly"),
     ("/galleries", "0.80", "weekly"),

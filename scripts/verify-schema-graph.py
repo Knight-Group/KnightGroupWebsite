@@ -35,6 +35,7 @@ CORE_REQUIREMENTS: dict[str, set[str]] = {
     "index.html": BASE_REQUIREMENTS | {"ContactPoint", "Person"},
     "services.html": BASE_REQUIREMENTS | {"ItemList"},
     "pricing.html": BASE_REQUIREMENTS | {"OfferCatalog"},
+    "ballpark-estimator.html": BASE_REQUIREMENTS | {"OfferCatalog"},
     "booking.html": BASE_REQUIREMENTS | {"ContactPage", "ReserveAction", "Service"},
     "contact.html": BASE_REQUIREMENTS | {"ContactPage", "CommunicateAction"},
     "about.html": BASE_REQUIREMENTS | {"Person", "AboutPage"},

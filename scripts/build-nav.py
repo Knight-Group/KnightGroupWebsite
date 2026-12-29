@@ -173,6 +173,7 @@ def build_mobile_nav(catalog: dict) -> str:
 <li><a href="/booking">Book Estimate</a></li>
 <li><a href="/property-manager-handyman">Property Managers &amp; Businesses</a></li>
 <li><a href="/pricing">Pricing</a></li>
+<li><a href="/ballpark-estimator">Ballpark Estimator</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/galleries">Gallery</a></li>
 </ul>"""

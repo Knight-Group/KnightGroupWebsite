@@ -1,7 +1,7 @@
 {
  "https://www.knightgroup.com/": {
-  "lastmod": "2026-12-26",
-  "sha256": "f5e097d02655501262eeda58c4820df92df017de659defaee53e3839485e17c8"
+  "lastmod": "2026-12-28",
+  "sha256": "518f396283cb0e23d6182a62e0f284124e068d8c39c7d07e15d0d3e66cdf54cc"
  },
  "https://www.knightgroup.com/Services/cabinet-repair": {
   "lastmod": "2026-12-26",
@@ -154,6 +154,10 @@
  "https://www.knightgroup.com/about": {
   "lastmod": "2026-12-26",
   "sha256": "09165b690fce764be14e5f1092cc052d8aa0649980b98a57ec1c58ceaa26be17"
+ },
+ "https://www.knightgroup.com/ballpark-estimator": {
+  "lastmod": "2026-12-28",
+  "sha256": "1e098fc7d5f3b3e9287303934b5b6f8e4c73c1b186c1a06a586126fa83e9aa60"
  },
  "https://www.knightgroup.com/beacon-square-handyman": {
   "lastmod": "2026-12-26",
