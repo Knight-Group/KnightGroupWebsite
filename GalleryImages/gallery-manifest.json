@@ -3627,6 +3627,38 @@
       "photoAfter": 2
     },
     {
+      "id": "hang-dining-fixture-1128a7e-before-after",
+      "title": "Hang dining fixture \u2014 before & after",
+      "description": "Before-and-after proof from a hang dining fixture job completed by Knight Group in Safety Harbor.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-hang-dining-fixture-1128a7e.webp",
+          "filename": "before-after-hang-dining-fixture-1128a7e.webp",
+          "step": 1,
+          "title": "Hang dining fixture before and after",
+          "seoAlt": "Hang dining fixture before and after \u2014 handyman project photo in Safety Harbor FL by Knight Group",
+          "description": "Before-and-after comparison from a hang dining fixture job completed in a Safety Harbor home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Bedroom bed frame assembly: Assembled bed frame.; Wall-mount two televisions: Installed wall mounts in two (2) rooms. Installed 55\u201d TV in bedroom and 65\u201d in living room.; Install two new ceiling fans: Removed old fan assembly from two (2) rooms and installed new fans.; Hang dining room light fixture: Removed fan/light assembly and installed light fixture.; Install front door Ring doorbell camera: Drilled holes in\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "hardwired-ceiling-smoke-detector-replace-7904cb7-before-after",
       "title": "Hardwired ceiling smoke detector replacement (foyer) \u2014 before & after",
       "description": "Before-and-after proof from a hardwired ceiling smoke detector replacement (foyer) job completed by Knight Group in St. Petersburg.",
@@ -12717,6 +12749,32 @@
       "photoBefore": 2,
       "photoProcess": 0,
       "photoAfter": 2
+    },
+    {
+      "src": "GalleryImages/before-after-hang-dining-fixture-1128a7e.webp",
+      "filename": "before-after-hang-dining-fixture-1128a7e.webp",
+      "group": "hang-dining-fixture-1128a7e-before-after",
+      "step": 1,
+      "title": "Hang dining fixture before and after",
+      "seoAlt": "Hang dining fixture before and after \u2014 handyman project photo in Safety Harbor FL by Knight Group",
+      "description": "Before-and-after comparison from a hang dining fixture job completed in a Safety Harbor home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Hang dining fixture \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a hang dining fixture job completed by Knight Group in Safety Harbor.",
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Bedroom bed frame assembly: Assembled bed frame.; Wall-mount two televisions: Installed wall mounts in two (2) rooms. Installed 55\u201d TV in bedroom and 65\u201d in living room.; Install two new ceiling fans: Removed old fan assembly from two (2) rooms and installed new fans.; Hang dining room light fixture: Removed fan/light assembly and installed light fixture.; Install front door Ring doorbell camera: Drilled holes in\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-hardwired-ceiling-smoke-detector-replace-7904cb7.webp",

@@ -6864,5 +6864,30 @@
     "photoBefore": 1,
     "photoProcess": 0,
     "photoAfter": 2
+  },
+  "before-after-hang-dining-fixture-1128a7e.webp": {
+    "group": "hang-dining-fixture-1128a7e-before-after",
+    "groupTitle": "Hang dining fixture \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a hang dining fixture job completed by Knight Group in Safety Harbor.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Hang dining fixture before and after",
+    "description": "Before-and-after comparison from a hang dining fixture job completed in a Safety Harbor home.",
+    "beforeAfter": true,
+    "scope_slug": "hang-dining-fixture-1128a7e",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "Safety Harbor",
+    "citySlug": "safety-harbor",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Bedroom bed frame assembly: Assembled bed frame.; Wall-mount two televisions: Installed wall mounts in two (2) rooms. Installed 55\u201d TV in bedroom and 65\u201d in living room.; Install two new ceiling fans: Removed old fan assembly from two (2) rooms and installed new fans.; Hang dining room light fixture: Removed fan/light assembly and installed light fixture.; Install front door Ring doorbell camera: Drilled holes in\u2026",
+    "photoBefore": 1,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
