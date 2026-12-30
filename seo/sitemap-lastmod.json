@@ -213,7 +213,7 @@
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2026-12-29",
-  "sha256": "6d27a509607ca249e75705f787752cea922f4d1eba6a3678c0b7a47956d4398e"
+  "sha256": "c99382e1e8c222530ff6ce9bf2ed36750784feea22a6d5be4f433a028e0ddb0c"
  },
  "https://www.knightgroup.com/gallery/2-panes-of-glass-8446432-before-after": {
   "lastmod": "2026-12-29",
@@ -361,11 +361,11 @@
  },
  "https://www.knightgroup.com/gallery/ceiling-fan-and-light-repair-c977b5e-before-after": {
   "lastmod": "2026-12-29",
-  "sha256": "177dcaf42fa4842b19fc27cbdf5dab82354e8ef51dc9c3662a31ef5c3c022c16"
+  "sha256": "6d1238516bb97df7026a50a6392149946cd031b0fad6c66dac787fe853779bf5"
  },
  "https://www.knightgroup.com/gallery/ceiling-fan-repair-1e73090-before-after": {
   "lastmod": "2026-12-29",
-  "sha256": "c74d1a9ef6936b9bd8573301cbbfc4d6da3f1ae0fbb6050f4161b2cdf382898a"
+  "sha256": "6cf3370c90d40874fe94c86ac1f34358f87765daaecd043fa46cf16a30baf0ac"
  },
  "https://www.knightgroup.com/gallery/ceiling-water-staining-concern-d4a39ad-before-after": {
   "lastmod": "2026-12-29",
@@ -553,7 +553,7 @@
  },
  "https://www.knightgroup.com/gallery/fan-repair-57c8acf-before-after": {
   "lastmod": "2026-12-29",
-  "sha256": "08dfdab00b6de4f3e4279f070206b6f574ccf2869392a9fef8a9df0e3fb9158f"
+  "sha256": "6f10d1e8ed2a55ec6de7cf88e5137db0f59d35d8064a37369e7afd8a3ac1cc05"
  },
  "https://www.knightgroup.com/gallery/fence-and-garage-5544008-before-after": {
   "lastmod": "2026-12-29",
@@ -758,6 +758,10 @@
  "https://www.knightgroup.com/gallery/install-approximately-10-to-12-feet-of-c-82a0ebc-before-after": {
   "lastmod": "2026-12-29",
   "sha256": "7cd9c282de02b0685da1e0b2af87a9114b8da8b4719ce2067d2a1368a75e4ba1"
+ },
+ "https://www.knightgroup.com/gallery/install-two-new-ceiling-fans-f31103d-before-after": {
+  "lastmod": "2026-12-29",
+  "sha256": "22c0ade6ff186aa921b11ae91d894040e0dc7a0bd68e65ca3dc34a6b8b340901"
  },
  "https://www.knightgroup.com/gallery/interior-walls-one-light-color-320d2ed-before-after": {
   "lastmod": "2026-12-29",
@@ -1077,7 +1081,7 @@
  },
  "https://www.knightgroup.com/gallery/repair-upstairs-fan-8c7bf88-before-after": {
   "lastmod": "2026-12-29",
-  "sha256": "ae192fc762837dd5b7f3899b254a3988541d5a425886630abe5e7462894a29a5"
+  "sha256": "747b94d213a50bcbb7319f8f35ba2dfed573f962e3267af24eab0793e6856f14"
  },
  "https://www.knightgroup.com/gallery/repair-wall-and-add-wall-protection-b0d3de5-before-after": {
   "lastmod": "2026-12-29",
