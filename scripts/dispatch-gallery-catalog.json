@@ -6914,5 +6914,30 @@
     "photoBefore": 1,
     "photoProcess": 0,
     "photoAfter": 1
+  },
+  "before-after-guest-bathroom-tub-drain-clog-clearing-cf1150d.webp": {
+    "group": "guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after",
+    "groupTitle": "Guest bathroom tub drain clog clearing \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a guest bathroom tub drain clog clearing job completed by Knight Group in St. Petersburg.",
+    "category": "plumbing",
+    "serviceLink": "/Services/plumbing-services",
+    "step": 1,
+    "title": "Guest bathroom tub drain clog clearing before and after",
+    "description": "Before-and-after comparison from a guest bathroom tub drain clog clearing job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "guest-bathroom-tub-drain-clog-clearing-cf1150d",
+    "source": "dispatch",
+    "cluster": "sink_drain",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Guest bathroom tub drain clog clearing: Trip lever in bathtub was stuck up took apart and readjusted to proper height. Filled tub and let loose everything draining fine. Master bathroom sink also draining slowly. Took apart pop up assembly to clear stopper and tail piece. Reinstalled and runs fine no leaks Safely clear standing water containing previously applied chemical drain cleaner, remove the tub stopper or\u2026",
+    "photoBefore": 2,
+    "photoProcess": 2,
+    "photoAfter": 1
   }
 }

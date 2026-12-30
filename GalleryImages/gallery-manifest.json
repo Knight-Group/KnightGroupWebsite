@@ -3113,6 +3113,38 @@
       "photoAfter": 4
     },
     {
+      "id": "guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after",
+      "title": "Guest bathroom tub drain clog clearing \u2014 before & after",
+      "description": "Before-and-after proof from a guest bathroom tub drain clog clearing job completed by Knight Group in St. Petersburg.",
+      "category": "plumbing",
+      "serviceLink": "/Services/plumbing-services",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-guest-bathroom-tub-drain-clog-clearing-cf1150d.webp",
+          "filename": "before-after-guest-bathroom-tub-drain-clog-clearing-cf1150d.webp",
+          "step": 1,
+          "title": "Guest bathroom tub drain clog clearing before and after",
+          "seoAlt": "Guest bathroom tub drain clog clearing before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Before-and-after comparison from a guest bathroom tub drain clog clearing job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "sink_drain",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Guest bathroom tub drain clog clearing: Trip lever in bathtub was stuck up took apart and readjusted to proper height. Filled tub and let loose everything draining fine. Master bathroom sink also draining slowly. Took apart pop up assembly to clear stopper and tail piece. Reinstalled and runs fine no leaks Safely clear standing water containing previously applied chemical drain cleaner, remove the tub stopper or\u2026",
+      "photoBefore": 2,
+      "photoProcess": 2,
+      "photoAfter": 1
+    },
+    {
       "id": "guest-pull-chain-repair-60cf097-before-after",
       "title": "Guest pull-chain repair \u2014 before & after",
       "description": "Before-and-after proof from a guest pull-chain repair job completed by Knight Group in St. Petersburg.",
@@ -12422,6 +12454,32 @@
       "photoBefore": 4,
       "photoProcess": 0,
       "photoAfter": 4
+    },
+    {
+      "src": "GalleryImages/before-after-guest-bathroom-tub-drain-clog-clearing-cf1150d.webp",
+      "filename": "before-after-guest-bathroom-tub-drain-clog-clearing-cf1150d.webp",
+      "group": "guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after",
+      "step": 1,
+      "title": "Guest bathroom tub drain clog clearing before and after",
+      "seoAlt": "Guest bathroom tub drain clog clearing before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "description": "Before-and-after comparison from a guest bathroom tub drain clog clearing job completed in a St. Petersburg home.",
+      "category": "plumbing",
+      "serviceLink": "/Services/plumbing-services",
+      "beforeAfter": true,
+      "groupTitle": "Guest bathroom tub drain clog clearing \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a guest bathroom tub drain clog clearing job completed by Knight Group in St. Petersburg.",
+      "cluster": "sink_drain",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Guest bathroom tub drain clog clearing: Trip lever in bathtub was stuck up took apart and readjusted to proper height. Filled tub and let loose everything draining fine. Master bathroom sink also draining slowly. Took apart pop up assembly to clear stopper and tail piece. Reinstalled and runs fine no leaks Safely clear standing water containing previously applied chemical drain cleaner, remove the tub stopper or\u2026",
+      "photoBefore": 2,
+      "photoProcess": 2,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-guest-pull-chain-repair-60cf097.webp",
