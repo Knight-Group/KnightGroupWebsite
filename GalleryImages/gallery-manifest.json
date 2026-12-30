@@ -579,6 +579,38 @@
       ]
     },
     {
+      "id": "bedroom-bed-frame-assembly-5c0696f-before-after",
+      "title": "Bedroom bed frame assembly \u2014 before & after",
+      "description": "Before-and-after proof from a bedroom bed frame assembly job completed by Knight Group in Safety Harbor.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-bedroom-bed-frame-assembly-5c0696f.webp",
+          "filename": "before-after-bedroom-bed-frame-assembly-5c0696f.webp",
+          "step": 1,
+          "title": "Bedroom bed frame assembly before and after",
+          "seoAlt": "Bedroom bed frame assembly before and after \u2014 handyman project photo in Safety Harbor FL by Knight Group",
+          "description": "Before-and-after comparison from a bedroom bed frame assembly job completed in a Safety Harbor home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Bedroom bed frame assembly: Assembled bed frame.; Wall-mount two televisions: Installed wall mounts in two (2) rooms. Installed 55\u201d TV in bedroom and 65\u201d in living room.; Install two new ceiling fans: Removed old fan assembly from two (2) rooms and installed new fans.; Hang dining room light fixture: Removed fan/light assembly and installed light fixture.; Install front door Ring doorbell camera: Drilled holes in\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "blemishes-trim-123a8c6-before-after",
       "title": "Blemishes / trim \u2014 before & after",
       "description": "Before-and-after proof from a blemishes / trim job completed by Knight Group in St. Petersburg.",
@@ -9980,6 +10012,32 @@
       "photoBefore": 3,
       "photoProcess": 0,
       "photoAfter": 3
+    },
+    {
+      "src": "GalleryImages/before-after-bedroom-bed-frame-assembly-5c0696f.webp",
+      "filename": "before-after-bedroom-bed-frame-assembly-5c0696f.webp",
+      "group": "bedroom-bed-frame-assembly-5c0696f-before-after",
+      "step": 1,
+      "title": "Bedroom bed frame assembly before and after",
+      "seoAlt": "Bedroom bed frame assembly before and after \u2014 handyman project photo in Safety Harbor FL by Knight Group",
+      "description": "Before-and-after comparison from a bedroom bed frame assembly job completed in a Safety Harbor home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Bedroom bed frame assembly \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a bedroom bed frame assembly job completed by Knight Group in Safety Harbor.",
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Bedroom bed frame assembly: Assembled bed frame.; Wall-mount two televisions: Installed wall mounts in two (2) rooms. Installed 55\u201d TV in bedroom and 65\u201d in living room.; Install two new ceiling fans: Removed old fan assembly from two (2) rooms and installed new fans.; Hang dining room light fixture: Removed fan/light assembly and installed light fixture.; Install front door Ring doorbell camera: Drilled holes in\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-bedroom-d9d0055.webp",
