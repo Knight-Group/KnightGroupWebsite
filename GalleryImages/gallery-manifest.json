@@ -3838,6 +3838,38 @@
       "photoAfter": 4
     },
     {
+      "id": "install-front-camera-9174241-before-after",
+      "title": "Install front camera \u2014 before & after",
+      "description": "Before-and-after proof from a install front camera job completed by Knight Group in Safety Harbor.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-install-front-camera-9174241.webp",
+          "filename": "before-after-install-front-camera-9174241.webp",
+          "step": 1,
+          "title": "Install front camera before and after",
+          "seoAlt": "Install front camera before and after \u2014 handyman project photo in Safety Harbor FL by Knight Group",
+          "description": "Before-and-after comparison from a install front camera job completed in a Safety Harbor home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Bedroom bed frame assembly: Assembled bed frame.; Wall-mount two televisions: Installed wall mounts in two (2) rooms. Installed 55\u201d TV in bedroom and 65\u201d in living room.; Install two new ceiling fans: Removed old fan assembly from two (2) rooms and installed new fans.; Hang dining room light fixture: Removed fan/light assembly and installed light fixture.; Install front door Ring doorbell camera: Drilled holes in\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "install-two-new-ceiling-fans-f31103d-before-after",
       "title": "Install two new ceiling fans \u2014 before & after",
       "description": "Before-and-after proof from a install two new ceiling fans job completed by Knight Group in Safety Harbor.",
@@ -12943,6 +12975,32 @@
       "photoBefore": 7,
       "photoProcess": 4,
       "photoAfter": 4
+    },
+    {
+      "src": "GalleryImages/before-after-install-front-camera-9174241.webp",
+      "filename": "before-after-install-front-camera-9174241.webp",
+      "group": "install-front-camera-9174241-before-after",
+      "step": 1,
+      "title": "Install front camera before and after",
+      "seoAlt": "Install front camera before and after \u2014 handyman project photo in Safety Harbor FL by Knight Group",
+      "description": "Before-and-after comparison from a install front camera job completed in a Safety Harbor home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Install front camera \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a install front camera job completed by Knight Group in Safety Harbor.",
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Bedroom bed frame assembly: Assembled bed frame.; Wall-mount two televisions: Installed wall mounts in two (2) rooms. Installed 55\u201d TV in bedroom and 65\u201d in living room.; Install two new ceiling fans: Removed old fan assembly from two (2) rooms and installed new fans.; Hang dining room light fixture: Removed fan/light assembly and installed light fixture.; Install front door Ring doorbell camera: Drilled holes in\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-install-two-new-ceiling-fans-f31103d.webp",
