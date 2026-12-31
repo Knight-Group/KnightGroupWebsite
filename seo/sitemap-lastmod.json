@@ -213,7 +213,7 @@
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2026-12-30",
-  "sha256": "ed7bc9c7a8b8e8c56f670daa38d124bf2719356501d17831b8c0556419ca98e9"
+  "sha256": "c653a68eef0405ff7c470322cc830b459d53f6dbdd68978e5ffeba985d994f9e"
  },
  "https://www.knightgroup.com/gallery/2-panes-of-glass-8446432-before-after": {
   "lastmod": "2026-12-29",
@@ -228,8 +228,8 @@
   "sha256": "41171b285d0aafb17c5b0f621e2ddfb6c55a18bfe31e10befcbf82f1c8ef63fa"
  },
  "https://www.knightgroup.com/gallery/28-inch-bathroom-door-898e50b-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "0e374744b7d8b546e48534d45cc4357ca1059076d965c30dcd92b33aa79faf31"
+  "lastmod": "2026-12-30",
+  "sha256": "2ebb03f3f637abc34504497d7d6ee15e9061fb9d172401662754701ad4b4abe2"
  },
  "https://www.knightgroup.com/gallery/3rd-floor-hallway-drywall-puncture-repai-56f051b-before-after": {
   "lastmod": "2026-12-30",
@@ -384,12 +384,12 @@
   "sha256": "83d07eba0982d5173e4784685456db2899f90180368e354f0dde9c92c36f975a"
  },
  "https://www.knightgroup.com/gallery/change-locks-93a60c5-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "5f945e5e483db66abd83921837dd7e97198e0eb84569a67115004db52b15370c"
+  "lastmod": "2026-12-30",
+  "sha256": "c42b2ac2452ae55e06c00b0e8e09255d7d57eea7a488c19ec02343b785e0bdc1"
  },
  "https://www.knightgroup.com/gallery/change-locks-98d8bca-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "ae5dc64b44fb2ce641804ea65c1c55ead23acefcb9f65538d057ebfd486c5354"
+  "lastmod": "2026-12-30",
+  "sha256": "05022402395cf7e05aecb3afcac95fce03aa136ff764f85920b9e40f89c5e13c"
  },
  "https://www.knightgroup.com/gallery/chimney-flashing-3ee49a5-before-after": {
   "lastmod": "2026-12-30",
@@ -412,12 +412,12 @@
   "sha256": "55aa19d1dd5c0704e790d86674bf8da0be76985afa71251afc6e5c0fe3f125f6"
  },
  "https://www.knightgroup.com/gallery/clean-or-paint-door-a6804f2-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "cefc3fe10558d80f9b83740d387bb44576f854cc2074b5b22874fbcb982e24d8"
+  "lastmod": "2026-12-30",
+  "sha256": "3dfb98bc723c644a45e0657d5ae0c8708205841f65aa35b22863db2929e0a4e7"
  },
  "https://www.knightgroup.com/gallery/clean-side-door-52bd33a-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "3180ba1183d4871820d76011cb570fa5d5f80ebfb7a418727364a9dce46cbb7e"
+  "lastmod": "2026-12-30",
+  "sha256": "2d731d90cfc2bd7acaeb6d0d7075f17e7d1f1187b60d1d70c0a3f6616d7ffee4"
  },
  "https://www.knightgroup.com/gallery/clean-touch-up-cabinets-e256da2-before-after": {
   "lastmod": "2026-12-30",
@@ -480,16 +480,20 @@
   "sha256": "c3dce62a4852c1304658e7667b078a04c0bce385577992c9a34c1b364cd276fe"
  },
  "https://www.knightgroup.com/gallery/door-lock-repair-9d81b62-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "6fde183c1faa64705592522c648a14c198a094b7d07ea14bd36a5b2b453759b3"
+  "lastmod": "2026-12-30",
+  "sha256": "353071ffbe6d9a3f23392686be073334c1acd4b5a4afbfa75d1f9f1e8649256a"
  },
  "https://www.knightgroup.com/gallery/door-lock-repair-before-after": {
   "lastmod": "2026-12-29",
   "sha256": "e328bc18b86258657ecfe4dc3b8e367c79de3b13272222b1aa97dbc3c6eb7440"
  },
+ "https://www.knightgroup.com/gallery/door-repair-3e001f8-before-after": {
+  "lastmod": "2026-12-30",
+  "sha256": "763a56ee58613c71329637a99521871be0433f751f722dc90121424a35dc039d"
+ },
  "https://www.knightgroup.com/gallery/door-repair-fe555a7-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "c0d063ca4d144d3006c983b7f6bbbf4b5be79f7266adee110f6b57cd2a25c007"
+  "lastmod": "2026-12-30",
+  "sha256": "9ea894a6dc576bfb68246fc1fcc21dadd7ce1fd4d4753bca67205972fdd34eb1"
  },
  "https://www.knightgroup.com/gallery/door-wedge-before-after": {
   "lastmod": "2026-12-29",
@@ -1280,8 +1284,8 @@
   "sha256": "87d72b51f852d7f7ab2390f577a5a2bed34637e9e611491cc0012f90ae1e4d17"
  },
  "https://www.knightgroup.com/gallery/sticky-door-missed-from-previous-ticket-9950f3e-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "4cf6e4e1a38c20ad8fdd2ae16fa6e435541f25e5cedea40617d29cadbbd05609"
+  "lastmod": "2026-12-30",
+  "sha256": "394e6c230bed3b48243aaadad0a87ec3ecf1bcb8ec0512e5b9cf9fcac31db65a"
  },
  "https://www.knightgroup.com/gallery/stove-handle-af86c23-before-after": {
   "lastmod": "2026-12-30",
@@ -1388,8 +1392,8 @@
   "sha256": "efeef8c38492835c152e86db2b3a55d4aef5f228674fe0ecfa5a25cb5bbe3d6b"
  },
  "https://www.knightgroup.com/gallery/water-damaged-drywall-repair-at-shower-d-4603e4f-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "dbaf1a5b328fe2698d69365a1c6fd37e79149538482c70712914461e361278c4"
+  "lastmod": "2026-12-30",
+  "sha256": "c9ffb839fdde53967002008aa45849dad04b8d97ceed3e1fc147d9002fdae6ee"
  },
  "https://www.knightgroup.com/gallery/weather-seal-four-exterior-22fe867-before-after": {
   "lastmod": "2026-12-30",

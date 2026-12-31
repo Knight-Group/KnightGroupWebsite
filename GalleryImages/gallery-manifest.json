@@ -1846,6 +1846,38 @@
       "photoAfter": 2
     },
     {
+      "id": "door-repair-3e001f8-before-after",
+      "title": "Door repair \u2014 before & after",
+      "description": "Before-and-after proof from a door repair job completed by Knight Group in Safety Harbor.",
+      "category": "doors-windows",
+      "serviceLink": "/Services/doors-windows",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-door-repair-3e001f8.webp",
+          "filename": "before-after-door-repair-3e001f8.webp",
+          "step": 1,
+          "title": "Door repair before and after",
+          "seoAlt": "Door repair before and after \u2014 handyman project photo in Safety Harbor FL by Knight Group",
+          "description": "Before-and-after comparison from a door repair job completed in a Safety Harbor home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "door_lock",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Install Customer-Supplied Yuaris SS15BS6060 60\" Frameless Sliding Tub/Shower Door: Installed a frameless sliding glass tub enclosure over a white tiled alcove, featuring a fixed panel and a rolling door suspended on a wall-mounted brushed-nickel rail with dual circular rollers, a vertical bar pull handle, and a bottom guide. Mounting required drilling through the ceramic tile walls to set toggle bolts for the\u2026",
+      "photoBefore": 12,
+      "photoProcess": 0,
+      "photoAfter": 2
+    },
+    {
       "id": "door-repair-fe555a7-before-after",
       "title": "Door repair \u2014 before & after",
       "description": "Before-and-after proof from a door repair job completed by Knight Group in St. Petersburg.",
@@ -11401,6 +11433,32 @@
       "beforeAfter": true,
       "groupTitle": "Door lock repair \u2014 before & after",
       "groupDescription": "Misaligned lock hardware adjusted and resecured so the door latches smoothly again."
+    },
+    {
+      "src": "GalleryImages/before-after-door-repair-3e001f8.webp",
+      "filename": "before-after-door-repair-3e001f8.webp",
+      "group": "door-repair-3e001f8-before-after",
+      "step": 1,
+      "title": "Door repair before and after",
+      "seoAlt": "Door repair before and after \u2014 handyman project photo in Safety Harbor FL by Knight Group",
+      "description": "Before-and-after comparison from a door repair job completed in a Safety Harbor home.",
+      "category": "doors-windows",
+      "serviceLink": "/Services/doors-windows",
+      "beforeAfter": true,
+      "groupTitle": "Door repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a door repair job completed by Knight Group in Safety Harbor.",
+      "cluster": "door_lock",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "Safety Harbor",
+      "citySlug": "safety-harbor",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Install Customer-Supplied Yuaris SS15BS6060 60\" Frameless Sliding Tub/Shower Door: Installed a frameless sliding glass tub enclosure over a white tiled alcove, featuring a fixed panel and a rolling door suspended on a wall-mounted brushed-nickel rail with dual circular rollers, a vertical bar pull handle, and a bottom guide. Mounting required drilling through the ceramic tile walls to set toggle bolts for the\u2026",
+      "photoBefore": 12,
+      "photoProcess": 0,
+      "photoAfter": 2
     },
     {
       "src": "GalleryImages/before-after-door-repair-fe555a7.webp",
