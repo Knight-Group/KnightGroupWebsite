@@ -1730,6 +1730,38 @@
       "photoAfter": 4
     },
     {
+      "id": "deck-sliding-patio-replacement-44fde9b-before-after",
+      "title": "Deck sliding patio replacement \u2014 before & after",
+      "description": "Before-and-after proof from a deck sliding patio replacement job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-deck-sliding-patio-replacement-44fde9b.webp",
+          "filename": "before-after-deck-sliding-patio-replacement-44fde9b.webp",
+          "step": 1,
+          "title": "Deck sliding patio replacement before and after",
+          "seoAlt": "Deck sliding patio replacement before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Before-and-after comparison from a deck sliding patio replacement job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front bedroom window screen replacement: Cut white aluminum window frame to size (29\u201dx31.5\u201d) assembled and installed window screen. Installed assembly into window frame.; Deck sliding patio door screen replacement: Purchased screen door assembly (36\u201dx80\u201d) adjustments made to door and screen frame in order to fit. Readjusted once placed into frame, screen door functions properly Front bedroom window screen\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
+    },
+    {
       "id": "diagnose-leak-at-toilet-base-dd79469-before-after",
       "title": "Diagnose leak at toilet base \u2014 before & after",
       "description": "Before-and-after proof from a diagnose leak at toilet base job completed by Knight Group in Safety Harbor.",
@@ -11591,6 +11623,32 @@
       "photoBefore": 7,
       "photoProcess": 5,
       "photoAfter": 4
+    },
+    {
+      "src": "GalleryImages/before-after-deck-sliding-patio-replacement-44fde9b.webp",
+      "filename": "before-after-deck-sliding-patio-replacement-44fde9b.webp",
+      "group": "deck-sliding-patio-replacement-44fde9b-before-after",
+      "step": 1,
+      "title": "Deck sliding patio replacement before and after",
+      "seoAlt": "Deck sliding patio replacement before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "description": "Before-and-after comparison from a deck sliding patio replacement job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Deck sliding patio replacement \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a deck sliding patio replacement job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Alex Tkachev",
+      "workerRole": "field technician",
+      "workerKey": "tech",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Front bedroom window screen replacement: Cut white aluminum window frame to size (29\u201dx31.5\u201d) assembled and installed window screen. Installed assembly into window frame.; Deck sliding patio door screen replacement: Purchased screen door assembly (36\u201dx80\u201d) adjustments made to door and screen frame in order to fit. Readjusted once placed into frame, screen door functions properly Front bedroom window screen\u2026",
+      "photoBefore": 1,
+      "photoProcess": 0,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-diagnose-leak-at-toilet-base-dd79469.webp",
