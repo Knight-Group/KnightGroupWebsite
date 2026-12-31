@@ -432,6 +432,38 @@
       "photoAfter": 2
     },
     {
+      "id": "back-stripping-repair-ef02194-before-after",
+      "title": "Back- stripping repair \u2014 before & after",
+      "description": "Before-and-after proof from a back- stripping repair job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-back-stripping-repair-ef02194.webp",
+          "filename": "before-after-back-stripping-repair-ef02194.webp",
+          "step": 1,
+          "title": "Back- stripping repair before and after",
+          "seoAlt": "Back- stripping repair before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Before-and-after comparison from a back- stripping repair job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+      "photoBefore": 1,
+      "photoProcess": 2,
+      "photoAfter": 1
+    },
+    {
       "id": "back-wall-strip-patch-and-mud-b38ad09-before-after",
       "title": "Back- wall strip: patch and mud \u2014 before & after",
       "description": "Before-and-after proof from a back- wall strip: patch and mud job completed by Knight Group in Clearwater.",
@@ -10202,6 +10234,32 @@
       "photoBefore": 8,
       "photoProcess": 5,
       "photoAfter": 2
+    },
+    {
+      "src": "GalleryImages/before-after-back-stripping-repair-ef02194.webp",
+      "filename": "before-after-back-stripping-repair-ef02194.webp",
+      "group": "back-stripping-repair-ef02194-before-after",
+      "step": 1,
+      "title": "Back- stripping repair before and after",
+      "seoAlt": "Back- stripping repair before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "description": "Before-and-after comparison from a back- stripping repair job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Back- stripping repair \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a back- stripping repair job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+      "photoBefore": 1,
+      "photoProcess": 2,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-back-wall-strip-patch-and-mud-b38ad09.webp",

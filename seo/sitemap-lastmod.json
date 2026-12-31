@@ -213,7 +213,7 @@
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2026-12-31",
-  "sha256": "3fa60624381988fc8c483508e598f1a93b0f218c42cbd27a400fc2020528ff9d"
+  "sha256": "b4288eea02c3a6fc9a19ff14006e5cc92ae29debc28f796ac6ee48ff533f2ac1"
  },
  "https://www.knightgroup.com/gallery/2-panes-of-glass-8446432-before-after": {
   "lastmod": "2026-12-31",
@@ -237,11 +237,11 @@
  },
  "https://www.knightgroup.com/gallery/6-inch-k-style-gutter-and-downspout-and-38e5357-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "c299dc1327913e457ebe4b65e839642d0fa5234ae64f1927154df482ce3dd3ff"
+  "sha256": "08d6a7786fcf6a368ac62b08b16a77efd1324fe87b7184f61e8cd9c7abb00ce5"
  },
  "https://www.knightgroup.com/gallery/a-c-service-request-6963c57-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "340f48a511c8379685ca1f54b35a4fe6281250e0cd0dd82e4bfe2c15e61da8e0"
+  "sha256": "2ffc760c100ee82395aad11dbbd0f4d4766f5e3f61d61868135d3c0045fcd8f0"
  },
  "https://www.knightgroup.com/gallery/a-wall-outlet-repair-93788a6-before-after": {
   "lastmod": "2026-12-29",
@@ -265,7 +265,7 @@
  },
  "https://www.knightgroup.com/gallery/angled-entryway-laminate-installation-3c4887c-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "bc6e79784717188215df101f507feea8b529b73e16d5045f57870bea38cef3be"
+  "sha256": "0124ea840d7d5df0360a7ae9247dd8296544473a5f93d9a09b81122b8da1f17b"
  },
  "https://www.knightgroup.com/gallery/attic-drywall-return-visit-54b0dce-before-after": {
   "lastmod": "2026-12-30",
@@ -273,23 +273,27 @@
  },
  "https://www.knightgroup.com/gallery/back-bedroom-awning-window-hardware-repa-9ebf9e9-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "38376a56a45afe4f37eaa2652308f7457eb2364309a92de176221edd4c7006bf"
+  "sha256": "93769ed44cc094b34af149d0eab3f2385e57b93e78723667a7849a4ac632f86d"
+ },
+ "https://www.knightgroup.com/gallery/back-stripping-repair-ef02194-before-after": {
+  "lastmod": "2026-12-31",
+  "sha256": "1846d80b04d38161ad4be1e21f20ea4519f6a7a1030d0883c5c4eee893aaf4a5"
  },
  "https://www.knightgroup.com/gallery/back-wall-strip-patch-and-mud-b38ad09-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "3e394650f976fff6b65815cbaf14844708b5c34abe802d2ffca8080786e935c8"
+  "lastmod": "2026-12-31",
+  "sha256": "de6c1286c99b7bfdcdfa0a95dc17df7a1364c83e40109ba2c84a367207be65a7"
  },
  "https://www.knightgroup.com/gallery/ballast-light-fixture-bbe38e2-before-after": {
   "lastmod": "2026-12-29",
   "sha256": "6864c60fae7f4ef7bc164e311a03de708fca099722779a8a2b1d13f0821116e7"
  },
  "https://www.knightgroup.com/gallery/baseboard-cap-molding-replacement-056b4de-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "459d9a8b2c84cc7ee47d33fb6508b22744464b6968af50f99c5ae813e1c6bcca"
+  "lastmod": "2026-12-31",
+  "sha256": "3ebaacf1615ab42eacb0146c55fe825069b6cf139a3b480bf48acc05b4fac82d"
  },
  "https://www.knightgroup.com/gallery/baseboard-receptacle-reset-a2b21b6-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "d44b86be2657f957870fbff4b022561ad0c70bdd304415bf5aa92b520e3465b3"
+  "lastmod": "2026-12-31",
+  "sha256": "a56fdd9a3ea4a43bd4ebc8ff6f7a81751aa53d112878c4a736aac06c170b25bb"
  },
  "https://www.knightgroup.com/gallery/bathroom-remodel-cobblestone": {
   "lastmod": "2026-12-29",
@@ -305,15 +309,15 @@
  },
  "https://www.knightgroup.com/gallery/bedroom-bed-frame-assembly-5c0696f-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "442bbbb1cf88f347e4f1e1d244f1a638c635eabf8a6658f7a3dd7e7c106fb68e"
+  "sha256": "d2a9dab421e9054afe82d7ee6f3cdb14d95e240c5c5bfebda0705e1891dd5fbc"
  },
  "https://www.knightgroup.com/gallery/bedroom-d9d0055-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "32b86aad6e15102fd1bfb7df81157fc28fbad7f81ff8a03aa55f1cf95caa7d68"
+  "sha256": "fd137b5bad60cab38d32a9de32f375f47c5a3821075529ac0c0dd84359909e76"
  },
  "https://www.knightgroup.com/gallery/blemishes-trim-123a8c6-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "64eb7c92b982a7c577f96274f53b288a3b43d498f5260f4742680867ecdc89a8"
+  "sha256": "6e2406d48bcce29b287ed49c066a4dcfc731d3aa2a9eda0de5dba72599653f36"
  },
  "https://www.knightgroup.com/gallery/blind-repair-before-after": {
   "lastmod": "2026-12-29",
@@ -341,11 +345,11 @@
  },
  "https://www.knightgroup.com/gallery/cabinet-repair-339b0d9-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "39308e404de845371bd446917298acef7b753e3114b0b1393492e475090fd81c"
+  "sha256": "692eb9717c8c4b1dca738b1ad7f4ea495afca966677bd06844c9f69340447613"
  },
  "https://www.knightgroup.com/gallery/cap-the-open-shower-pipe-835ddf1-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "b59bd44dcfb3b4278c0505da191db8e2dcbb12139b185c8731a0e87665e3f611"
+  "sha256": "588e4dc9eeeea4a8a1c7c50deb2a7f7e9a92f9ae3a9453f5363cb7ccade61b39"
  },
  "https://www.knightgroup.com/gallery/carpet-removal-before-after": {
   "lastmod": "2026-12-29",
@@ -369,19 +373,19 @@
  },
  "https://www.knightgroup.com/gallery/ceiling-water-staining-concern-d4a39ad-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "ed201184f3e1e6331251534e3e94e0eec6d879a74c63982b4d73c415758d3872"
+  "sha256": "a1f6b6b64010aac26c760ed10d4df2525ad320f3aebaa88b134b7958853dcc83"
  },
  "https://www.knightgroup.com/gallery/change-5-window-panes-on-3-windows-2601b0c-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "c18e73bb981af01af09e1a9a05062e4ea221a742acfd692cf463c5e3c4d5404f"
+  "sha256": "1066669f42d91532b2ca902436b2c9468241f58c9de91b7627ab9bac216e2e16"
  },
  "https://www.knightgroup.com/gallery/change-ac-filter-3rd-floor-laundry-room-b134184-before-after": {
   "lastmod": "2026-12-29",
   "sha256": "44cc01b2eeb75f3080fe0164b66a0ffe95bcc705ede45c86168847748ce71a4b"
  },
  "https://www.knightgroup.com/gallery/change-front-key-entries-588ccb1-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "83d07eba0982d5173e4784685456db2899f90180368e354f0dde9c92c36f975a"
+  "lastmod": "2026-12-31",
+  "sha256": "45670bbfe078df77c455c668b18278be80d98168eaf67ccd47336c53bfec5a19"
  },
  "https://www.knightgroup.com/gallery/change-locks-93a60c5-before-after": {
   "lastmod": "2026-12-30",
@@ -393,11 +397,11 @@
  },
  "https://www.knightgroup.com/gallery/chimney-flashing-3ee49a5-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "dd389ea1343da5289d13c810d0b04674cdd02843f5d8c3c4c45da71c36098f4e"
+  "sha256": "140ec09a3c33646e0a76c99f3decf8f24820c842fb0689bd9962ccc2bc2cfedd"
  },
  "https://www.knightgroup.com/gallery/clean-both-a-c-mini-splits-be28eee-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "e94643fd061514e7e602b5be3295602d157677bbe700429af5b7b85b01760e38"
+  "sha256": "8a7627a119c928480d702f7d41adab3a409210c651b4a602fa059022ec18bd52"
  },
  "https://www.knightgroup.com/gallery/clean-both-ac-filters-46965b4-before-after": {
   "lastmod": "2026-12-29",
@@ -409,7 +413,7 @@
  },
  "https://www.knightgroup.com/gallery/clean-exterior-front-of-house-70a4580-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "897ba69bfc29e56d9f5b6f53e66f471ba3d7311772589df75847379c9e9e3e00"
+  "sha256": "b076ff3ea5fafb5c4c662733f7edfcf07789ca05e709e857c92443c5b3538aa0"
  },
  "https://www.knightgroup.com/gallery/clean-or-paint-door-a6804f2-before-after": {
   "lastmod": "2026-12-30",
@@ -421,15 +425,15 @@
  },
  "https://www.knightgroup.com/gallery/clean-touch-up-cabinets-e256da2-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "8e12f5697decafa322fe5735b1810567e1323ae0f9291c34a5251427b7e52995"
+  "sha256": "052b13798e714b3a0963ea95d80bbe3cfff10bbd065365b9ee977acc39dbbcb3"
  },
  "https://www.knightgroup.com/gallery/clean-vent-cover-8cca52c-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "e7d95d4ed4848d82583fdd550761f8c98a055e367e8b0efd60069041cd9c08b4"
+  "sha256": "81962797ccc72f217036dfa5cafb40849535b748b98afcfcb62ae81b1a910e1d"
  },
  "https://www.knightgroup.com/gallery/clean-vent-register-7860ef9-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "47a9bdaea842f7936a713ec08e6ae663546661da69d0f47f67846ed48cfbe45f"
+  "sha256": "f33ff9f82eb89bb5a906cd73262c7645fb535294171592fa17431f47754c103d"
  },
  "https://www.knightgroup.com/gallery/clear-clogged-tiki-bar-urinal-drain-4e192a4-before-after": {
   "lastmod": "2026-12-30",
@@ -441,7 +445,7 @@
  },
  "https://www.knightgroup.com/gallery/corner-patch-283cca7-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "9a017b170dcb98a989a450d7eb64ff1936cbb1f3d9d19b73b53575f78eac0b26"
+  "sha256": "be42015f16dd25fa79d0e2d7e95f25d1458ee73cfbe44158751eeceab387d3b1"
  },
  "https://www.knightgroup.com/gallery/cracked-cross-joint-grout-replacement-292911e-before-after": {
   "lastmod": "2026-12-29",
@@ -449,11 +453,11 @@
  },
  "https://www.knightgroup.com/gallery/crawl-space-openings-8cc8291-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "704af8fb42a81d4ee505b11865626966f98531d55ef7b450c4e16b78f74e6066"
+  "sha256": "0dc4af07dd96d6e8fbe23eca7060c085759c16087e951817f3d39945f21680c9"
  },
  "https://www.knightgroup.com/gallery/curbside-mailbox-and-post-replacement-9000475-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "20f4544bc1a66b514888164aa5aa5e8a84e96d5dda0a10450a3c7ea939117549"
+  "sha256": "360d176c2c40a0b02882f47d748239ddf7fc616d789926a7e4eec7de9db21131"
  },
  "https://www.knightgroup.com/gallery/curtain-rod-mount-before-after": {
   "lastmod": "2026-12-29",
@@ -461,11 +465,11 @@
  },
  "https://www.knightgroup.com/gallery/damaged-screen-above-window-repair-177c36d-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "3d4608d937c455cca180fed4b143bd1dc9685f5c8be06191181eaa482b4cc0c4"
+  "sha256": "a4b1898f7d7c81779b6db4bcd011ea6742a3c47443b473f9df85f7a4365f270e"
  },
  "https://www.knightgroup.com/gallery/day-2-laminate-and-quarter-round-1a35833-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "9f497ea03ed288e324945e0083bdf69a903834ada7e559bf5713dcdc32400519"
+  "sha256": "95e474dcf2aae6091f706c96caf91eed244baf32494530e2ddc6ced1476c1599"
  },
  "https://www.knightgroup.com/gallery/diagnose-leak-at-toilet-base-dd79469-before-after": {
   "lastmod": "2026-12-29",
@@ -473,7 +477,7 @@
  },
  "https://www.knightgroup.com/gallery/dining-window-screen-repair-5ea2610-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "3901c7c968e13ca5c3b30d5ac32ac195e5843bf8a26ab08f399870b06457778e"
+  "sha256": "c06893f781638ad7e32e6482bf3b60202334f2ceab7c04a3a22b5bc6547462dc"
  },
  "https://www.knightgroup.com/gallery/dishwasher-removal-and-replacement-2756308-before-after": {
   "lastmod": "2026-12-31",
@@ -529,35 +533,35 @@
  },
  "https://www.knightgroup.com/gallery/electric-stove-fault-diagnosis-0c172f8-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "a5a935d81e8653794e31add5f8167849121d107b057652f0299164f6f67131b2"
+  "sha256": "1d9d4313ae6f9fe2f2556a9c2b6ee54cb015aeff9b4c355bedc883ece6858e7f"
  },
  "https://www.knightgroup.com/gallery/enclosed-lanai-80d5146-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "7abb275ff851c0271929ab84d327bdf1f362112acfad4ae4b5feff66ceeedf1b"
+  "sha256": "1a10b70241a6ea9f6a1846944867bc5a33f81a468698e2f7571119ea1625b8e4"
  },
  "https://www.knightgroup.com/gallery/entrance-lock-rekey-a497f1c-before-after": {
   "lastmod": "2026-12-29",
   "sha256": "8f69d60d0c66cd15879aeb71cd8c7e73c70716d59bcd452d73001471c456b01b"
  },
  "https://www.knightgroup.com/gallery/entrusion-ff4cabe-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "38ea545fac945129687ca61f31289be4455c27d152a0e3e7d2216ff1b7e75986"
+  "lastmod": "2026-12-31",
+  "sha256": "5fb862e7dc7f93fd825241c2631d900c8ed1635dd02d2c9908c8219f7c4a108b"
  },
  "https://www.knightgroup.com/gallery/exterior-coping-and-screens-f1920f7-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "c809f6ce6e56ec0a142c711554f7c7466eb55f9b5d8ac628b33dfd7e79b17f45"
+  "sha256": "d77b8e1ad384f27837adf6d55bf92d20532ed05b157fb12fdde6714339171f38"
  },
  "https://www.knightgroup.com/gallery/exterior-gate-realign-and-hardware-b250388-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "076fe5b72769ec0a1565c4a104f1e139b024dc64b7273037a3a6f313875b2d31"
+  "sha256": "fc9d635d80a673fd5c06a826003084e94831543838fac5c6c88d6d475f07b730"
  },
  "https://www.knightgroup.com/gallery/exterior-wooden-gate-mounting-repair-a13a082-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "3db53c8b8d2e767123d32615e3bbf2f69a80fe272dd7dbaadf89b8cb93b6c9af"
+  "sha256": "5d0f543c88037b25843d19c93c952764a1dc204bc59024caacde2d7266074f46"
  },
  "https://www.knightgroup.com/gallery/facuet-replacement-d864caa-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "2820410016ba08402842d0edd2fc235693045aaa984fbf29079312b114ee90de"
+  "sha256": "15b29f674686a5b4634e5e9196e4eb66929b78b256f6e9cd155c297225398c84"
  },
  "https://www.knightgroup.com/gallery/fan-repair-57c8acf-before-after": {
   "lastmod": "2026-12-29",
@@ -589,7 +593,7 @@
  },
  "https://www.knightgroup.com/gallery/fill-valve-f6e4347-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "afef8aa3f6412dfeb685bb1b571ea475bac17a3a47ff2a13cd66a80c723bccc4"
+  "sha256": "82dfd6899f9beb77cdc653c2591f591b6b597264104d3b5eddb019a4f48b7a00"
  },
  "https://www.knightgroup.com/gallery/filter-change-before-after": {
   "lastmod": "2026-12-29",
@@ -597,15 +601,15 @@
  },
  "https://www.knightgroup.com/gallery/finish-quarter-round-6ad62a8-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "c42878f9d7320f4aeb2adf760336d51de26ec24fe58a074b89211afd83812e3d"
+  "sha256": "3c2571ba6b3d0e02ce8b44d3d934065e4d4b68fcb9b41a107cc940a1bee09bce"
  },
  "https://www.knightgroup.com/gallery/finish-remaining-transitions-work-69b61fe-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "46980ed829026750accb41b752ef8e829cb9979e65cabce8ff4732821c99dfc0"
+  "sha256": "8e257f0f14e6a340370f41ac03cdb4d36efbd3de17ae76f2c300f50b407dc862"
  },
  "https://www.knightgroup.com/gallery/finish-the-rest-of-the-hallway-faae6ab-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "834397d74dcee24da0b45f0684b299d5760c6d5e4d1e6d9655ec70e7aa5fa1cd"
+  "sha256": "25af61594ac7731290aeba11b7a07d1b9b79584e90f923b21aad36c21e060811"
  },
  "https://www.knightgroup.com/gallery/finish-two-drywall-cutouts-6f3dbf5-before-after": {
   "lastmod": "2026-12-30",
@@ -617,7 +621,7 @@
  },
  "https://www.knightgroup.com/gallery/fix-kitchen-drawer-901493a-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "02a9647cdf93da86ba372faa830a994c1ad8c0c6610b8659a14dd5107d7edc27"
+  "sha256": "df4bb267709ee5d10d1ac0f1c82cbb35580c7f05701bcbe92042dcc56f2ac5ee"
  },
  "https://www.knightgroup.com/gallery/fix-laminate-scratches-on-floor-af40cee-before-after": {
   "lastmod": "2026-12-29",
@@ -629,7 +633,7 @@
  },
  "https://www.knightgroup.com/gallery/fixing-small-broken-pieces-around-the-ho-c563510-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "d4a0f1369579e789fd6059e5abd697b140eaba9c3b0fd32eaa5bcdb58c30c3a0"
+  "sha256": "d7a48eaf83a1a97fd1aa5db1903da497f36aa9e9d835fd933c7609bcd89e6f70"
  },
  "https://www.knightgroup.com/gallery/floating-flooring-and-quarter-round-5169f20-before-after": {
   "lastmod": "2026-12-29",
@@ -649,7 +653,7 @@
  },
  "https://www.knightgroup.com/gallery/front-carport-roof-leak-8b912ce-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "d045b7f48ad7ad87bb40b16cbdc15f1f8636e3bb778ac372294ca9884c927a1f"
+  "sha256": "24e4c81606c8014465e9d7d985b7e6fdb04e1aaff03c00fb0d26adf2ba5fefdc"
  },
  "https://www.knightgroup.com/gallery/front-fence-repair-08fc100-before-after": {
   "lastmod": "2026-12-29",
@@ -657,7 +661,7 @@
  },
  "https://www.knightgroup.com/gallery/front-intrusion-be5d722-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "9a334282c34e5a50c90bf801cb2de0f60cec26493f82617c58dc4ab149480d44"
+  "sha256": "72797d41fc47b645597dc2c0ad8336eccca90b7a3088e14c82a404162e256857"
  },
  "https://www.knightgroup.com/gallery/front-need-0394870-before-after": {
   "lastmod": "2026-12-31",
@@ -665,11 +669,11 @@
  },
  "https://www.knightgroup.com/gallery/front-stripping-replacement-9eef6fa-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "28e37f513b8121a49ab8f721f271adb24e36345d4895f820961c836c1d115958"
+  "sha256": "514a2ce50b436a3446fcb863225e597ed7f65ac5f161ceb3150624d9f0da4489"
  },
  "https://www.knightgroup.com/gallery/garbage-cabinet-repair-youtube-video-lin-54b1f44-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "6a5894a40de11462b232cce05e2a1bf62c5d010c9f21aeb65734b4084502459e"
+  "sha256": "65e043830cc5bb9df709319c1d65d8c7aeaea710d63adc2f68f0ddf9e9b3088a"
  },
  "https://www.knightgroup.com/gallery/garbage-disposal-install": {
   "lastmod": "2026-12-29",
@@ -681,23 +685,23 @@
  },
  "https://www.knightgroup.com/gallery/get-water-functional-ea319fe-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "35ac794aaa9517880177cc12643d1e4c116e2705367e18aa51147bd7fe3dee01"
+  "sha256": "16e034b39284c01e02f545de3de4a386cbfdbe225d56839154c86f8ecfc987a0"
  },
  "https://www.knightgroup.com/gallery/get-windows-to-open-and-secure-screens-6f74b01-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "7e8dd2726413de3737f7d923d02ee020a4d6ecebbf1e862e35afea881bbf0076"
+  "sha256": "fd507977f1d2df0221254ccc64441167437e4f9444544b9375406bb57ddf2342"
  },
  "https://www.knightgroup.com/gallery/guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after": {
   "lastmod": "2026-12-30",
   "sha256": "6bf34541e9a02ed1ac2720a27c7f3d8163ab3b70709a5054f4c64c62ab551458"
  },
  "https://www.knightgroup.com/gallery/guest-pull-chain-repair-60cf097-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "9e70891701053f3a1f1cd37cec65aedd54a23e17de47100d05167dd3cf80bde8"
+  "lastmod": "2026-12-31",
+  "sha256": "6761b08b3b74f20f8d34228b1693f5623a127cf1854e72d4eaa0f4025dc148ad"
  },
  "https://www.knightgroup.com/gallery/gutter-downspout-appears-to-be-clogged-8c068d4-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "48f260bc42d89cd2769d097a081d844b375f6843e25e0545217c9faf539cce0b"
+  "sha256": "8d46a43980dbc807714e9bc07daf92cc44e02746b3286fbabc0173d162e71972"
  },
  "https://www.knightgroup.com/gallery/half-bath-ceiling-drywall-patch-and-fini-7c3e391-before-after": {
   "lastmod": "2026-12-30",
@@ -705,59 +709,59 @@
  },
  "https://www.knightgroup.com/gallery/hallway-2-laminate-installation-bb50fbd-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "f9e5babb6722f194f72be319800f91b5d1dc594b92479d0c572358349b7dc4a0"
+  "sha256": "3eff121e148445af0b51dacfd8c0724cc6ea325bc3dccd6b2de1e1f1a9679a8c"
  },
  "https://www.knightgroup.com/gallery/hallway-flooring-finish-bf39ea1-before-after": {
   "lastmod": "2026-12-29",
   "sha256": "9b0baceae8eed31fa06156a43cafe1ef21276b697bba0f40f711962de731f72d"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-034bf41-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "713ed9d70a17e234c81055c73cf74c4e21934718e92277cd72512fd9d600b582"
+  "lastmod": "2026-12-31",
+  "sha256": "7564b988fb9bfb34ce7b308ec34a0371a4e2f714cb8a187a4f41b77dc211a868"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-163b4a6-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "262e7c93add239d548dd6409b6ea0259ee7f7248cc37fec8619f6dfbff212c84"
+  "sha256": "7036cabe44b509e0b98e681587fd4cddc8875f5fcd08f675680f118e9bd98b78"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-23ebf3d-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "7517262fd79a518f5bf01dd4796130e8550a70e961757643963573832ec9b89f"
+  "lastmod": "2026-12-31",
+  "sha256": "1e5c1320fa8b1fffab0f687a9d4a08fed2bc6753384bbb06191a0b54a00bae5f"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-2ef83e1-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "c7e18b510703ccaccbcac94ea9d1bb6186ec6a923342253912fdea06f4bd72f0"
+  "sha256": "1d24ed80f53af3ab65a7974e5044d4cffcdb19f0e950a4a9c53fbb00ce1e31ca"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-8ff963a-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "b6e26d2a218f45fb5a9453216966505f1ff13a0a8d10c14afd8049d726c14971"
+  "lastmod": "2026-12-31",
+  "sha256": "3e56e3a4f7a2faf1238d3c3689ffd0a0da1a5e5a86f96027ab78c8d78db6944b"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-a741af7-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "4c5bd5f782525254f434ae4a12bacd198ec5b57d9b4d1a6f9d6b95ed8b54a568"
+  "sha256": "a10b2d1163da4fa9ffe1b3b81f6b9babfe5f5507ae27e41775a9809e6d5b2d94"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-dbeaf48-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "984b043396133dff83a15375c758c2b0c69bec52002e476c0d09073bc29b930d"
+  "sha256": "26d850747da6e919b487fcb2a74833a5677ed18281b79d50f8ced8bc51e68b29"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-e0c331a-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "214f3d34233e005568b8e120dce07aa1011a53d54679e742fb4591d38c83eee5"
+  "sha256": "a891cb8b6cfeb919ba478c49010bcc0da0d59cfb690d261bf88ba8c17b215f31"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-e328474-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "d7178bc778efd5f3c2f8a0bd85c1adc9300ff0d210c6f8b98570764f93e20500"
+  "lastmod": "2026-12-31",
+  "sha256": "1e74706cd075e5e53bb32b7b530bbfaca6c100c4ba8cc73f5c0bac1b6c167876"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-e8e763c-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "598d46e456a1cd051ad151d97a202994ac8d9e83448279017c0f6f8b7e50e47f"
+  "sha256": "74a1773c3922adf09b6fbc92102b4e85d9b98990b64bfc22488d7d90ad60174e"
  },
  "https://www.knightgroup.com/gallery/hang-dining-fixture-1128a7e-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "8deaa7972b1b15a088cbe1b60a7e79eb1bf0fb131a023e021e71e45345dd909c"
+  "sha256": "2fee89b350e47592dc941b29373886bb7a31c07ab31d6b2e0419a34370ea8af1"
  },
  "https://www.knightgroup.com/gallery/hardwired-ceiling-smoke-detector-replace-7904cb7-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "7851f72a47424ee0865cccbb153900a143cbf8099cc36333b6e53856df60f4f1"
+  "sha256": "df6b207b5e5deca87b275f709c999f9524f2b23afa51010cacdbdb7e04232eb5"
  },
  "https://www.knightgroup.com/gallery/holes-around-the-exterior-outlet-a3bc464-before-after": {
   "lastmod": "2026-12-29",
@@ -765,23 +769,23 @@
  },
  "https://www.knightgroup.com/gallery/hot-water-only-in-bath-tub-745e031-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "93d425907923ecf0bd6d1eca8760f11b73a7439db07fce70774607e5f52e2f20"
+  "sha256": "95b11e0c55753e467b29751308c4e7cd8040e69cff150a5a959dd7006b6fb15b"
  },
  "https://www.knightgroup.com/gallery/hvac-drain-flush-and-filters-4f8205d-before-after": {
   "lastmod": "2026-12-29",
   "sha256": "42af9d677832cea68dc64ffe7aabcb34d8b6610092a87961ff80628677617322"
  },
  "https://www.knightgroup.com/gallery/inspect-water-leaks-08cb97a-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "5f242f038d4816636fed9e22ba509fa38e1563c931bedb94a3cbc4990b6fce4a"
+  "lastmod": "2026-12-31",
+  "sha256": "e44e4551843e496737f9493717415c74367c387a6c517de25d09168d7074b984"
  },
  "https://www.knightgroup.com/gallery/install-approximately-10-to-12-feet-of-c-82a0ebc-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "52f5727565f2a2a4479c4a77f3fe3bc627b3d02023171a78b78e68be71bbdf32"
+  "sha256": "16f5e9cb25b4ac4820b6a6ab5d694a8c98bfa75cd721376c9a446a25c952db63"
  },
  "https://www.knightgroup.com/gallery/install-front-camera-9174241-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "964f7868129a7b204a8c2b1f130e663f631994a58b7a76b5791ea3c80e333f5a"
+  "lastmod": "2026-12-31",
+  "sha256": "6037ceced4172589744059112ebcf2ad49c0c7ae253a417719c45fd55b68fbe1"
  },
  "https://www.knightgroup.com/gallery/install-two-new-ceiling-fans-f31103d-before-after": {
   "lastmod": "2026-12-29",
@@ -789,15 +793,15 @@
  },
  "https://www.knightgroup.com/gallery/interior-walls-one-light-color-320d2ed-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "66755104ae3c1a6d3ace64c56748c1a7577c296ff20c0e832d5a353136fe490a"
+  "sha256": "f646675d7ff726327581600f3e48e4b82972b75783d903d0187990c494a80ced"
  },
  "https://www.knightgroup.com/gallery/investigate-low-water-pressure-d125420-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "727b1639943417425c9402b011f2feec37a591a50ba480b3bc763994ec18c21b"
+  "sha256": "7453d0e8c591e91a1a7d7de08fa145f6081cdb10af6590bd60ffc9e0ab837428"
  },
  "https://www.knightgroup.com/gallery/jeff-clean-out-the-dryer-vent-6180603-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "5cf8f4b50fd828fa466ecf89b3bb5aacf2e16a38fb466ef399554725153f1d94"
+  "sha256": "bfc0279430a64a3114b96c6fb2f71e5c03a683cefe462f5f536bdfbf687d8613"
  },
  "https://www.knightgroup.com/gallery/jeff-snake-bathtub-drains-and-make-sure-4511e27-before-after": {
   "lastmod": "2026-12-30",
@@ -805,7 +809,7 @@
  },
  "https://www.knightgroup.com/gallery/junction-box-ce7bd6f-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "b2534322a73f09914c2ec14aaee02c9b31d45973119ae091785f02b3c3c21e6e"
+  "sha256": "14c0b10d4d0aa3a5f4ce7bad0b121ac8fbefedd99497b13eefc71fa34061aab8"
  },
  "https://www.knightgroup.com/gallery/kitchen-cabinet-outlet-repair-e5d5832-before-after": {
   "lastmod": "2026-12-29",
@@ -821,7 +825,7 @@
  },
  "https://www.knightgroup.com/gallery/kitchen-drawer-and-ceiling-damage-6f1d487-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "1bb9933d5b571efb4065b6e34876a08287a2e3a58529d4b14d1b1f97b9d6acb6"
+  "sha256": "767f119cc7081487200e32a221ec6e6920063d7358c4611e5d2997c4940ea686"
  },
  "https://www.knightgroup.com/gallery/kitchen-faucet-sprayer-04f0250-before-after": {
   "lastmod": "2026-12-29",
@@ -848,8 +852,8 @@
   "sha256": "b90629c0db00f65fdd962f0f3ff0119c83e5ef2b94a6154955b10754e640aa5e"
  },
  "https://www.knightgroup.com/gallery/kitchen-window-screen-repair-4410a01-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "555333e2ef6324a8276bd103c0978f60a140b4489c9bbbcf41634460cd1e601a"
+  "lastmod": "2026-12-31",
+  "sha256": "b9be1ce5f0f187401a2e0db97cbbe7811945923271fb03c142fe6c7eaf407889"
  },
  "https://www.knightgroup.com/gallery/laminate-floor-on-hallway-ramp-transitio-32347a1-before-after": {
   "lastmod": "2026-12-29",
@@ -865,19 +869,19 @@
  },
  "https://www.knightgroup.com/gallery/laminate-lvp-installation-d86a9bf-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "e4e6d66fbf0b7883d3faa60e037d1741ffb97678eaeb83a4f2c01373847d295b"
+  "sha256": "9e1a3f4b0a7055a96c9db014c758c5a1fa34619df64a0cae022c5a24b3445188"
  },
  "https://www.knightgroup.com/gallery/laminate-office-and-back-two-9244bf7-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "31f23bf8dc0aabdfa6579b124a92bda8109798ca8fded1a9e5bb61f0e530ab09"
+  "sha256": "032c90525e3d11811659f09604782437e8495dca5fe44fd5674b2e738b448e3c"
  },
  "https://www.knightgroup.com/gallery/laundry-closet-walls-23abb3e-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "299dff847fa2985846921e8ac3ceffeb194eef1997ab6441d6db87771d23d679"
+  "sha256": "0848273ca79c2c35016fcb0dc3e0bd3269bab048edce64addfc2d74ca991654d"
  },
  "https://www.knightgroup.com/gallery/leaking-shower-valve-and-handle-repair-606abac-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "98f2ededf3b1d2907c33cbe7504a9ea6987935784dc76c0b8122950dd81604b4"
+  "sha256": "65f349d649df2d22961c5e6fff3028e8fd402898a09bde45ea698c692389aebf"
  },
  "https://www.knightgroup.com/gallery/leaky-sink-e154113-before-after": {
   "lastmod": "2026-12-30",
@@ -885,7 +889,7 @@
  },
  "https://www.knightgroup.com/gallery/left-rear-shingle-edge-fd8573d-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "c218a65dd98f95391ae8b0dc6ca0814c55d67dc7869e753c63c8dc10743ef2c5"
+  "sha256": "d6b85ec7ad6f58ad1e5e9515742764d2190c27ef60f01ab6ca3868066cf99771"
  },
  "https://www.knightgroup.com/gallery/living-curtain-hook-re-attachment-3ebc43d-before-after": {
   "lastmod": "2026-12-29",
@@ -893,7 +897,7 @@
  },
  "https://www.knightgroup.com/gallery/living-screens-awaiting-pictures-0accdc5-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "ca39c2e6b47ad68f75c80d304b13637bf1a8d27567b48dd976acc24a112bcf87"
+  "sha256": "e3223d0dc9ef251839ddb105baaa4ebef343b2b87037bba171afab77a4785d96"
  },
  "https://www.knightgroup.com/gallery/localized-subfloor-leveling-repairs-bac45da-before-after": {
   "lastmod": "2026-12-29",
@@ -901,11 +905,11 @@
  },
  "https://www.knightgroup.com/gallery/mailbox-is-swinging-needs-secured-01d7753-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "6e16e262a2bbb25e65828d954a6a59b0b8e2ac6d7a0f475470bb42d5e237981c"
+  "sha256": "ae8bd6f3c710ab22d80f8a08d0dbc674eb7f4a52591c0361479c9d4162dd798c"
  },
  "https://www.knightgroup.com/gallery/master-bath-ceiling-moisture-bdb5734-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "4f8557fd683f95d0e8556aa1397da6342de5fc4d8e1b3a2b4b4602f5a5a0c7f5"
+  "sha256": "0be7ca546004876c1369b9108c562f77c6ad4067f87874099b0e67115f31bf5c"
  },
  "https://www.knightgroup.com/gallery/master-bathroom-sink-pop-up-stopper-repa-d7ea620-before-after": {
   "lastmod": "2026-12-29",
@@ -917,7 +921,7 @@
  },
  "https://www.knightgroup.com/gallery/microwave-loght-11413a9-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "d83f4abbc7a58f02ed958ab5502c5ecee645c4a12e62d62a613b566029517e51"
+  "sha256": "5142ca6fe3ab907c16854e889bd11c60873005499c4dc5fbe156f87fa2644c4e"
  },
  "https://www.knightgroup.com/gallery/mold-wall-repair": {
   "lastmod": "2026-12-29",
@@ -925,7 +929,7 @@
  },
  "https://www.knightgroup.com/gallery/musty-odor-wall-inspection-f6407f8-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "8d6b22bcc48ec08618bcc8992cf4d726f2df2ad5099ea83299ee2c69dae88f7a"
+  "sha256": "d168d91a0b4112c30b2a1b03b32d492d15f850bc35fac2385ad9922ac8f64469"
  },
  "https://www.knightgroup.com/gallery/no-hot-in-water-shower-4d13b15-before-after": {
   "lastmod": "2026-12-31",
@@ -945,19 +949,19 @@
  },
  "https://www.knightgroup.com/gallery/office-transition-strips-3fed62c-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "03a940b750647ff78d9e61c2db6b10d2b45bb35a9d6c892d2d3d75cfdc79bb87"
+  "sha256": "5234a4f4d328fd0e0267bce5935c5cf4dc614a02c1098f99e51cb8f64a0d0b22"
  },
  "https://www.knightgroup.com/gallery/office-wall-surface-growth-cleaning-b10ba5d-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "7d03e340c58df581c19a78086196deeade03cf77058a7a50b5dabc84f5433725"
+  "sha256": "2858a205a907f210f7987fc8b393f5ee5995d6a783d19ee586a354e9d4ed5d0a"
  },
  "https://www.knightgroup.com/gallery/opening-closed-and-taped-including-corne-067f528-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "aa61cb3ffc602d5d75a9e1896fde2fe5404661b93b000cf159a0a1ddd8ffd0d0"
+  "sha256": "d8c05953ae99707dad985ea113608c5417b43f84ae289d22a2b261bc4ef49771"
  },
  "https://www.knightgroup.com/gallery/over-the-range-microwave-replacement-bd8d228-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "68d87dcb988578a61aa618c34a46126752a78424a208efae8b5c3d40696c4e49"
+  "sha256": "aebcd37097dad1a0241a8099640168e176332f4d72a18d9c45b0cf30b7ad24b2"
  },
  "https://www.knightgroup.com/gallery/paint-ceiling-stains-1daac32-before-after": {
   "lastmod": "2026-12-29",
@@ -965,27 +969,27 @@
  },
  "https://www.knightgroup.com/gallery/pantry-cabinets-c33ea57-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "48b06980debe4b30bcbf0e4471130fd9551c4193fd5d98035a8fe286380a9380"
+  "sha256": "fb87fc2ed5947b09139b90db91fafbb68d7fa407dac4a75b9f95c8061588c961"
  },
  "https://www.knightgroup.com/gallery/pipe-repair-before-after": {
   "lastmod": "2026-12-29",
   "sha256": "8de3d01c153ee2c6580d618b528dd245c126816014c1322b64165abd65c8900f"
  },
  "https://www.knightgroup.com/gallery/plumbing-504ea7f-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "b03fda4aa7145ee99cdeed10d5a48147b005cd92bec8769917d946e0e281a3e4"
+  "lastmod": "2026-12-31",
+  "sha256": "44c5c9dc7379f5921c9f2d9defa6d6eb97c39e934e091ee3b271ac4f6dd11b18"
  },
  "https://www.knightgroup.com/gallery/plumbing-repairs-d624583-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "b60c8045789514bbd8786321ba79db0ef042fae08c8167f19ea5b451988e6890"
+  "sha256": "cf943ecc1ecc6252621cf190182457ecaa4033cb57536428eee265991ee8a094"
  },
  "https://www.knightgroup.com/gallery/pocket-and-hardware-repair-aaddceb-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "697e3f02c26f2c6d4a1a4c5668d9719abfffadd2f8c5cd2821f812cc3da07104"
+  "sha256": "cf5329cf9860b5b1007299fa3b8f9e960859f1ee77173c7698480fb278cd2029"
  },
  "https://www.knightgroup.com/gallery/pressure-wash-walk-way-b49a8fd-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "b2214a9e44a9ba7c38cadf6b915624cfb5c879f7e33f10b875e874107f16aa04"
+  "sha256": "a28d864f0e738b35d3b076ac10bf34023c47096fffea9d0755766444043e62c7"
  },
  "https://www.knightgroup.com/gallery/pull-wood-flooring-and-moving-equipment-6cae8d3-before-after": {
   "lastmod": "2026-12-29",
@@ -993,27 +997,27 @@
  },
  "https://www.knightgroup.com/gallery/qaurter-round-across-entire-hallway-8961fae-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "b436ccb29eed09f06e0f3b5cea665754c70fe628ec0acbf4786703a281fbd82e"
+  "sha256": "71642b1ea750b19312f7b9918b3c8958110a67b7dd1f0037cc9facbdda350ae9"
  },
  "https://www.knightgroup.com/gallery/quarter-round-6f382b0-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "3dfa98d573647bea2b25e7f0d909fc42de0c06463ce467979e4b92ab60bf7755"
+  "sha256": "fba226fb70add740f63cbee33fe3a4ad8487f100c3f37b18f3f6cefb674e1551"
  },
  "https://www.knightgroup.com/gallery/quarter-round-b1a6d55-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "964f5048dab13ff7c681cc6cd914bb03ac8589fc699caa0eccb2545631e6a28c"
+  "sha256": "e6b40c0e200aecc9c4dd395ea3c8c52c09a53bce7f757746a1d6f6b7e6c53766"
  },
  "https://www.knightgroup.com/gallery/quarter-round-in-hallways-and-room-7-d0877dc-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "fc24012acf3107205892c52aa5cff2f6bf303983fccc4e13b45d703007f10da0"
+  "sha256": "180555ba7182d061ffe4fd2828236f668094066b8bcbcd3221abae839c7bb21d"
  },
  "https://www.knightgroup.com/gallery/quarter-round-installation-c020e8a-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "b0ce4c3d487508bced88ce5d8b1fc482b48c2f3926ce5813df31bd0b40a7f033"
+  "sha256": "7b674a525c1b5a1073688671ae52b72169766479cba5f1fa5d43fcef01776a65"
  },
  "https://www.knightgroup.com/gallery/ramp-transition-36c1780-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "34908cef61563fbb597e0a79d8fe86715eece15c56d83ce19f7c271da94b9713"
+  "sha256": "a430cbfd75cd2c48caedfb931d784981635a4bb5ca3319b2e0056c232ad842a3"
  },
  "https://www.knightgroup.com/gallery/re-caulk-around-3-toilets-ecc0afd-before-after": {
   "lastmod": "2026-12-29",
@@ -1025,15 +1029,15 @@
  },
  "https://www.knightgroup.com/gallery/re-secure-soffit-and-putty-the-fascia-bf9519d-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "bea467c87afbf7310b3f18bd7a20e4e483de02af0a9dc74f86ece407018810fc"
+  "sha256": "729020e7d19c7983730072cb3cf01c0a64b82e84490694513b2b2ae29a114a32"
  },
  "https://www.knightgroup.com/gallery/reaplce-range-hood-vent-97f35ca-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "c8d098db547dd23232c2d56687a809f07f33bdc5f9ac445faf708e076c1796dc"
+  "sha256": "2df77fa31138c45a7be1bb8bf8ebaf8614f876dcb44e13794efb4c4b3ddcdf30"
  },
  "https://www.knightgroup.com/gallery/rear-flat-roof-patch-5bf1a2f-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "732d50fbe6b1ad90f81715b61dbbe16b6dd6a2c51c1ca5b7403823083307517c"
+  "sha256": "5c8f91372746ae62484bfa6298f6fb59c56bbac773798ef6892d09dddac5d1bf"
  },
  "https://www.knightgroup.com/gallery/rebuild-and-rescreen-second-story-screen-8e4ac97-before-after": {
   "lastmod": "2026-12-29",
@@ -1053,7 +1057,7 @@
  },
  "https://www.knightgroup.com/gallery/reglaze-3-cracked-window-lites-fc739e3-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "05a096199bc945446cbd810b6ba7dd7ef70022d1f230c40be4a4858404bb8b37"
+  "sha256": "d9ba1c53c769a601a479be7a0f7ef37bf5c8af63132a53167564ea0be2a9ee33"
  },
  "https://www.knightgroup.com/gallery/reglue-plastic-trim-to-bathtub-6d9ee62-before-after": {
   "lastmod": "2026-12-31",
@@ -1065,7 +1069,7 @@
  },
  "https://www.knightgroup.com/gallery/reinstall-bifold-closet-f0a1c2d-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "142e5e77dee2b1b5d322c4c32fa69526a736be3dc8970ada624d161f58e49f28"
+  "sha256": "978c686b9736a4ea990fcd4dce9170b8cf6c96c7806702f1a24e6e1754841f71"
  },
  "https://www.knightgroup.com/gallery/remount-restroom-sinks-3981920-before-after": {
   "lastmod": "2026-12-30",
@@ -1077,31 +1081,31 @@
  },
  "https://www.knightgroup.com/gallery/remove-furniture-from-room-6a2115f-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "03dfdd1810df4b14d64f97e8418a5d14bda9c79b005f48b0cf6d06202c6f9c12"
+  "sha256": "0e51a94a217f3d668559595afcbd4a4db2d259dd8df1931f28823892a4218087"
  },
  "https://www.knightgroup.com/gallery/remove-gas-dryer-from-top-88aa9b4-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "82ec6b52c898018062e64b949e91167a9b3f0ca7d15e4ef2fadeb14fae002207"
+  "lastmod": "2026-12-31",
+  "sha256": "d51da18357a69eaf11ee85e98e5db630a59473190371bb1ccf10ef778a9c08c7"
  },
  "https://www.knightgroup.com/gallery/remove-wasps-from-windows-outside-280cd99-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "8d6d64cf5855c4b4ee24ff4668c38821f550b4b52ade39ec336a989219e1375c"
+  "sha256": "39b2d7b7fc8faba2ef62cc630ca81ddf55b9349d7f13f4d9812564c5802022f5"
  },
  "https://www.knightgroup.com/gallery/repair-3abf1ba-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "56ed785c8c4c6b104bbd9d7ab3ed4de79032e58b7aebdfad99f1bbe3e292d8f3"
+  "sha256": "e36e422fe6c2cfa0fc3563ad2e932d37cda247297962a0699e810db98497393a"
  },
  "https://www.knightgroup.com/gallery/repair-ceiling-in-bathroom-f739128-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "e7e461853dc90746942e2889352ebacb706b40dfe0208a589c5dda3944e90014"
+  "sha256": "7abb3d253343c53088d17e6c3333f78182a22e08459c971c93ce0ebac3d381a4"
  },
  "https://www.knightgroup.com/gallery/repair-kitchen-cabinet-probably-just-rem-a4cc980-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "3cc4614597b1ae00c73e79ca3e20dde58bb6b8f409d62af734199a5d69d1c37e"
+  "sha256": "cfdcb9b8caf438cc511818a1dd07b96ce2a21141503d0892afc756589db31408"
  },
  "https://www.knightgroup.com/gallery/repair-kithchen-cabinets-9e04de2-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "c6645416cb853ebd8920cc8b8246bb4eb3a8743e7e0369a850f1a55b8a634eaa"
+  "sha256": "9290ce4165a97cbfdf7477148d541ce02ae88737b48c5b9208810fb97e7255c1"
  },
  "https://www.knightgroup.com/gallery/repair-or-replace-the-nonworking-light-f-b51bc9e-before-after": {
   "lastmod": "2026-12-29",
@@ -1113,15 +1117,15 @@
  },
  "https://www.knightgroup.com/gallery/repair-wall-and-add-wall-protection-b0d3de5-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "1721033469ec7a4053e1324502df867ee4c310c0610a62c6f1f57ec783606cb5"
+  "sha256": "36cb4ba79c444278baadcba966aa34b578e61124c392af002dabb99d7f27595d"
  },
  "https://www.knightgroup.com/gallery/repair-water-damage-and-cabinets-2a643f3-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "e630ce5c4a8b2ef9e455292c3206ac070c606a8788c676d852d45f5361080c61"
+  "lastmod": "2026-12-31",
+  "sha256": "2d36c3e03b37338be92439e386fc15bb982772f6360865a779822e80f154a71d"
  },
  "https://www.knightgroup.com/gallery/replace-7-window-screens-c2796ec-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "f70a04b989a4854fee4098ec1dc4034107e23b8ad356b07edb26a3633a39c5a8"
+  "lastmod": "2026-12-31",
+  "sha256": "e108dbb4cf2768d092d9fc08dabdf971166f8044f75b8a09e47ac1eef9c1e3ea"
  },
  "https://www.knightgroup.com/gallery/replace-batteries-for-back-door-a39e712-before-after": {
   "lastmod": "2026-12-29",
@@ -1129,11 +1133,11 @@
  },
  "https://www.knightgroup.com/gallery/replace-broken-dishwasher-2ce6915-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "79e02704487535308e725194ce5cc79300c76b27a03622918aace59de8b1585f"
+  "sha256": "900819fc53854a397ab27d2ad606a685e321869b59131e8a4e159eb0cd33723a"
  },
  "https://www.knightgroup.com/gallery/replace-drip-pans-dcbbcb4-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "d3e7dfb78fa017ff7f148a3ee7dd5c6414698340184679f174ccb98ef87222bc"
+  "sha256": "970d8fa2415c7f5d7b48184d76e989f8a7dea4864cd41c4684aad21eafe45477"
  },
  "https://www.knightgroup.com/gallery/replace-faucet-99420dc-before-after": {
   "lastmod": "2026-12-29",
@@ -1145,11 +1149,11 @@
  },
  "https://www.knightgroup.com/gallery/replace-five-wired-smoke-detectors-af5c992-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "8f9e76bbc573f5fcb2ec709a6cf00c26f18c0daaa92c552c4f2479d1ab31b80d"
+  "sha256": "436798c9dee43cb38dba55fa9df6615ba35f09ab06246b81b795d5dcdc6e65d5"
  },
  "https://www.knightgroup.com/gallery/replace-light-bulbs-6fef00c-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "3a93f09e5ea648f9b21c1a2bfb5d1001a220b5c12f24de6309e8c8153c95966a"
+  "lastmod": "2026-12-31",
+  "sha256": "199441c12c89a70ee72eef0549757fcc9e77e208db9e9e7ce20af6fce9157a53"
  },
  "https://www.knightgroup.com/gallery/replace-the-bathroom-light-fixture-at-th-cd5e010-before-after": {
   "lastmod": "2026-12-29",
@@ -1157,7 +1161,7 @@
  },
  "https://www.knightgroup.com/gallery/replace-two-window-panes-about-40-x-20-677c6bf-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "88f12527ad14a019b1dc7f25191346751fda9dbf4ee0a89d53109f38811c1dfa"
+  "sha256": "fc30a7b392a8f0c71647c4e13f5e5ff17ca6bab8695f68be395cfe400e2e2cc7"
  },
  "https://www.knightgroup.com/gallery/replacement-blinds-kitchen-window-8ce39b7-before-after": {
   "lastmod": "2026-12-29",
@@ -1185,23 +1189,23 @@
  },
  "https://www.knightgroup.com/gallery/right-rear-roof-vent-58c651d-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "53a899aff1e86319590397d633560cbcb870a8a1cf523c5074b54c81903708f8"
+  "sha256": "d0e9a58efa04cd83a9acbbfb3f81220b70358e5e96b981a2dffb3c817d844d41"
  },
  "https://www.knightgroup.com/gallery/rodent-hole-sealing-a-b-1c2096d-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "960e3e4acaef05ee4fc14439a314124e1a0d7e4bda787d07c126bf2e3bc0acc5"
+  "sha256": "ecdea5acc9310d7f6831fb1207de050d1c0549242c996d7ce5c9275b92a0fb72"
  },
  "https://www.knightgroup.com/gallery/roof-vent-flashing-4d9a013-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "3f618a85c1e97d2610f90b8a9a87dc948608ebd2e3fcf3e43fa2f5e2bd282c35"
+  "sha256": "7e4906ecbab457f5cd6e15c3513baa9865b857c3d327b4aab46fae323ee078ae"
  },
  "https://www.knightgroup.com/gallery/room-3-bed-is-faulty-7deda4e-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "0169257f23010a266ed23f406539bb0bb83d2c7b453967406e3d9ed017100629"
+  "sha256": "128ea8c126ee76038363330a77b4a402420b985e883c5e2040fa623fb4483fd6"
  },
  "https://www.knightgroup.com/gallery/round-soffit-vent-hole-a104109-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "21cf83a72653580de38074fd8cdaf9d04502796ddb3f84ef57ee00a65d3ab09b"
+  "sha256": "9fc54d6e9e1fcd2e2869909bb0f9a3ab5db19c21c18e83aab4643bd1a36b56c1"
  },
  "https://www.knightgroup.com/gallery/sagging-textured-ceiling-repair-381b549-before-after": {
   "lastmod": "2026-12-30",
@@ -1229,27 +1233,27 @@
  },
  "https://www.knightgroup.com/gallery/self-leveler-ca9b2de-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "0733e244f81a442ca52b0eed04d0cafcfb87ef0b7ea0871dc566dd6150f238c2"
+  "sha256": "88effe4bfbee01114db8e2602cffe6eb7b2d34bcd4aa82995bf127a45c080090"
  },
  "https://www.knightgroup.com/gallery/set-drying-equipment-f960403-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "02fc1f35ccb948bf9396c779388b1e6ce5a5cf8492d11a03093fbf21752077e7"
+  "lastmod": "2026-12-31",
+  "sha256": "816c89b08c5243d6a7ba422d232fef8666a368e86c8940d21258c5f50703f4fb"
  },
  "https://www.knightgroup.com/gallery/setup-debris-removal-and-completion-phot-3c324c6-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "3373420c90414492df3b071d1fda4c98e3715ffa18612378f8093f7502af52ca"
+  "sha256": "aa7d5ba69d6f51d4a7f67d7d47358a200c3dfd85e8e3340a56d9f94f7429bb11"
  },
  "https://www.knightgroup.com/gallery/shower-2cf7af0-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "9ab5a9107ec919341e7f9b651dc1a27f7a80e71e23d2cf27fb66cd325be26ba7"
+  "sha256": "a77a8aa56e09b406598aeb7a4004a82a737e7488631f2c5a7dab5d4c87d9a1d3"
  },
  "https://www.knightgroup.com/gallery/shower-cold-handle-and-exposed-stem-repa-c8351a3-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "fb650bbef10803ff45317c414e491c85146cff3bc913b57b02be0ba828046e1e"
+  "sha256": "4f727c8c7d659b7e3ecd2cfb7c317a045a6f951489b47878818d8f4e4a0b2716"
  },
  "https://www.knightgroup.com/gallery/side-yard-gate-repair-18bb381-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "7c9694916d5b4996ca6a65ac1697131fe3eaabd09eca695bef8395a6e510ffe0"
+  "sha256": "ff95069bac36bc798d0633e9124dae67c2aa7f6f301d2fdbf71cc38a55c629bf"
  },
  "https://www.knightgroup.com/gallery/sink-drain-caulk-trap-leak-7843b10-before-after": {
   "lastmod": "2026-12-29",
@@ -1261,15 +1265,15 @@
  },
  "https://www.knightgroup.com/gallery/sky-light-glass-roof-leaking-and-needs-r-3754f17-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "4e1b528faa4d1a388ad01314116b9bb122e7ef8057e2e1f4e51bdd3e27fa7c9c"
+  "sha256": "9fdef613f0f7393418cf911d99066e161f2560d09d9c58965f82a0df3a193d88"
  },
  "https://www.knightgroup.com/gallery/sliding-bedroom-2011368-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "d7c7daa5947fbca60f003cb6f9102aee3b8b43dca1c8cc139f9ed73972315bba"
+  "sha256": "e5b144a0b6700ba47923897b500d45b47f80f07c777d223f0c990f6b61289130"
  },
  "https://www.knightgroup.com/gallery/sliding-glass-replaced-c70ed5b-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "191066b2a92526af7aabf7561b5ec46a69a940f368705068a08499a6983d720d"
+  "sha256": "8bf652a464e3262b343e012912afbb02b985dc698d3e7cd6bc5396d899690f18"
  },
  "https://www.knightgroup.com/gallery/smoke-alarm-battery-swap-before-after": {
   "lastmod": "2026-12-29",
@@ -1293,43 +1297,43 @@
  },
  "https://www.knightgroup.com/gallery/stove-handle-af86c23-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "1c88c04854847fdde8ecb84a97d2f4187b09a4732c534fcb4e7fb62c3dcc29c7"
+  "sha256": "c16bba8d565cacd9b181c12112c47ad7200864e453d0a12a343cd35a30b56d98"
  },
  "https://www.knightgroup.com/gallery/stove-hood-light-bulb-replacement-86d144e-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "8a6cd5d3cdd3f57fb105734651a441749566399a4f6c2ac5f6cf53ec9bcd9dc5"
+  "lastmod": "2026-12-31",
+  "sha256": "cc4c592dfcc3448f357e246bf32884a6b34b316eb82ab0b2fcb74ea64f289cec"
  },
  "https://www.knightgroup.com/gallery/stucco-mailbox-f467b97-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "d9c3326ffc34871f77f75b4166f0fbc9fb3097415a76f6066219b3e36634ff03"
+  "sha256": "371897b2427ca06386506cd9e7f3e39076d0005db9c3d28dcad2b1eff9e9616d"
  },
  "https://www.knightgroup.com/gallery/stucco-patch-above-garage-gable-5fef641-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "7aab5133bddafc7f846b94101926f4313e9bcf167b58c601e89910dc50804f6e"
+  "sha256": "2e0a0d279a0d9be281bd1b10b42c6b403cdf9cf00ddf35bd03c05c7be5c64552"
  },
  "https://www.knightgroup.com/gallery/surface-treatment-of-damaged-walls-03c8264-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "15c3f02a04d9fc3a09e99de9a45549f25fb460c2a971b37d2eff1aba59e8ade9"
+  "sha256": "24a7c5f539a40b4012846eb72c0c1d9cc1c55b5413d6e4daa89e6248d95bba24"
  },
  "https://www.knightgroup.com/gallery/taking-down-ring-cameras-1ee0d00-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "1a077120524cc1250e543a2e877cf62b219a6d8454a6d962d38d4ad7b2c1bbd4"
+  "sha256": "e5bb28c7508374ecacc7e8898d221e5b227472bb2471d1c0b32890266f20a4f6"
  },
  "https://www.knightgroup.com/gallery/taping-windows-53bb03a-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "2c41b6bfc92b2104a94676b4267548fa52fc4a629fdd4ee7fe0d8270e8c6bcba"
+  "lastmod": "2026-12-31",
+  "sha256": "5390b76560da7dab430b07c9629001ca35bed734b222b449df79f8950a90d30c"
  },
  "https://www.knightgroup.com/gallery/threshold-6dd1cbb-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "6d301d611329bf204c38515a528dd57afb0672956fb9c9923e2e40e8c01bc40c"
+  "sha256": "32b2c6bc72d2dfc9284abbe148b2221e2bb06e048006c6ec0015bd47a4acdcc1"
  },
  "https://www.knightgroup.com/gallery/threshold-9826926-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "ba037334de044377f38ca2327679d4b9087df0a8ec766b0038ba9dfb1065fd20"
+  "sha256": "5e2efa7710d3617913d13f17ddcb447dbca39d48b3cc9f7c25a9f0d9cc92e882"
  },
  "https://www.knightgroup.com/gallery/tile-repair-90f6f26-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "47ec1bb3af7360be8879681037e13e66fdc16dd577ec3316fc36983c0e4096e2"
+  "sha256": "1547c816e54b6d8e4e1ce00669cc0df9187e6d1acc1a2843625d3ac895bc7469"
  },
  "https://www.knightgroup.com/gallery/toilet-0ff372e-before-after": {
   "lastmod": "2026-12-29",
@@ -1344,16 +1348,16 @@
   "sha256": "d6585a7f7826132eb782084e9f5b7b72830a3b79d5e28293aaafb6b47459fd02"
  },
  "https://www.knightgroup.com/gallery/transition-strip-98fcc0e-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "d6f2f0c1268ded92c75797c2e5388efd2751dac9bde2c932cbe911fbaab9b795"
+  "lastmod": "2026-12-31",
+  "sha256": "a6ae97e9c77d7ad37009fc2552a5ba1d8cb0e1ca70756a4d2ed48097f5e2151c"
  },
  "https://www.knightgroup.com/gallery/transitions-356c7ea-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "5cd5dc676ed2e88ff0681e0f85d2d54d3861a69f14e005909520ba119ccc1400"
+  "sha256": "5489afbae9c6b0b3007d60cd0914619f0a160fb3b78cd758d7ace98f61429406"
  },
  "https://www.knightgroup.com/gallery/transitions-f975ab3-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "91cee6a59cf2cef091a614b03e91cca07ac02424a4da1f649e83c1e3d08e77b5"
+  "sha256": "9cdf6ecbee4ad99ffd7aae18e8c0500cf49ba68b0de8e8311405acee1cca86ee"
  },
  "https://www.knightgroup.com/gallery/tub-drain-replacement": {
   "lastmod": "2026-12-29",
@@ -1361,19 +1365,19 @@
  },
  "https://www.knightgroup.com/gallery/two-kitchen-sconces-owner-supplied-c205fcf-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "94d3e783642e4638120e703d38f3d6835429af34fce1c6c6346d1caa09d25e7d"
+  "sha256": "66432b18f85b81e023fd2cca92a7722342e53ca5ffae55c5eaf48f532d4424f3"
  },
  "https://www.knightgroup.com/gallery/under-sink-drain-leak-repair-403f4d3-before-after": {
   "lastmod": "2026-12-30",
   "sha256": "85acdee0adc731ecab036814aa023d17bfe48fbd4a4205bac142f2617a0db1de"
  },
  "https://www.knightgroup.com/gallery/very-little-hot-water-43b73e4-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "aa60c1c05a39099bad63afa4810e3fd2ae340142a4bb4fd6ada1285cf1b22e6d"
+  "lastmod": "2026-12-31",
+  "sha256": "4bc1369aa71d155f42729b63c867d6f688bdbbb84d21eba232a1f9dcc369236b"
  },
  "https://www.knightgroup.com/gallery/wall-mount-two-televisions-22e2f69-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "76c4d9fc17a8f0d4d3b77770498009108b0f3be28f58adb41039fd10b76eacbc"
+  "sha256": "95bf10fccdb700715c49867c91ac50e61cffd625118cf89b7b703ae685a939bd"
  },
  "https://www.knightgroup.com/gallery/wall-texture-and-finish-blending-c18895c-before-after": {
   "lastmod": "2026-12-30",
@@ -1385,11 +1389,11 @@
  },
  "https://www.knightgroup.com/gallery/wasp-bee-nest-removal-request-0f9dd4b-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "0ffdea9546db119ab40cabd5b4bce6059b36a51a7a1218accdbdb00ae7dfab95"
+  "sha256": "75778f767d0f4e93c605cb23dc6d7d0eecc317450c51946c7024d31dbb067fa0"
  },
  "https://www.knightgroup.com/gallery/wasp-nest-79cfa0f-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "ef60e6363b8d96a1eb01ac87e0a1df111c5f07636d5d2d901e66295a3816f1f1"
+  "sha256": "882add099c46c6d9774ccb50647207935f2e4e7294b35f4f7cf2941506047a41"
  },
  "https://www.knightgroup.com/gallery/water-damaged-baseboard-replacement-2e7595f-before-after": {
   "lastmod": "2026-12-31",
@@ -1401,15 +1405,15 @@
  },
  "https://www.knightgroup.com/gallery/weather-seal-four-exterior-22fe867-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "3499fc72dd5180cf7818ce1555ead9d08638cb49f09d57cc027c363a6add43cf"
+  "sha256": "984ca41ace1ff48fe3b56e6feeda729692056c6b9ef8e09ccbe3af3d3cd4649b"
  },
  "https://www.knightgroup.com/gallery/welcome-mat-b873f9b-before-after": {
   "lastmod": "2026-12-31",
-  "sha256": "1eb8306009104185765a5594237009b50eaa1d9707ca9ed5c52f20a607284c93"
+  "sha256": "187893b3204e6d18ec3aeaaba431cc89d88754793c3d70c0978d19527f779385"
  },
  "https://www.knightgroup.com/gallery/work-scope-1893a20-before-after": {
-  "lastmod": "2026-12-30",
-  "sha256": "2e58025ad6c8e64193858083bf954f6dc182595046c25b887d7e98e41f8cacc1"
+  "lastmod": "2026-12-31",
+  "sha256": "61a8f62dd9dbfdff86e5ae202aa4fb029be905b124e80af256c9346670bca09f"
  },
  "https://www.knightgroup.com/handyman-scope-florida": {
   "lastmod": "2026-12-29",
