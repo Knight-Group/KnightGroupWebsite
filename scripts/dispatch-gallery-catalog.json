@@ -7189,5 +7189,30 @@
     "photoBefore": 6,
     "photoProcess": 5,
     "photoAfter": 7
+  },
+  "before-after-front-bedroom-window-screen-replacement-3e28a53.webp": {
+    "group": "front-bedroom-window-screen-replacement-3e28a53-before-after",
+    "groupTitle": "Front bedroom window screen replacement \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a front bedroom window screen replacement job completed by Knight Group in St. Petersburg.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Front bedroom window screen replacement before and after",
+    "description": "Before-and-after comparison from a front bedroom window screen replacement job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "front-bedroom-window-screen-replacement-3e28a53",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Front bedroom window screen replacement: Cut white aluminum window frame to size (29\u201dx31.5\u201d) assembled and installed window screen. Installed assembly into window frame.; Deck sliding patio door screen replacement: Purchased screen door assembly (36\u201dx80\u201d) adjustments made to door and screen frame in order to fit. Readjusted once placed into frame, screen door functions properly Front bedroom window screen\u2026",
+    "photoBefore": 1,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
