@@ -6989,5 +6989,30 @@
     "photoBefore": 2,
     "photoProcess": 1,
     "photoAfter": 3
+  },
+  "before-after-handyman-repair-e0c331a.webp": {
+    "group": "handyman-repair-e0c331a-before-after",
+    "groupTitle": "Handyman repair \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a handyman repair job completed by Knight Group in Safety Harbor.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Handyman repair before and after",
+    "description": "Before-and-after comparison from a handyman repair job completed in a Safety Harbor home.",
+    "beforeAfter": true,
+    "scope_slug": "handyman-repair-e0c331a",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Alex Tkachev",
+    "workerRole": "field technician",
+    "workerKey": "tech",
+    "cityName": "Safety Harbor",
+    "citySlug": "safety-harbor",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Revise foyer column crown molding return (Option #2, #3, or #4): Removed 3 sections of crown molding, cut to customer\u2019s preference option #2. Caulked and touched up wall paint where old crown removed.; Install Hauslane WM-600SS 36\" Wall-Mount Chimney Range Hood & 10' Vent Extension: Installed hood to wall vs drilling into granite. Anchored to drywall and added 2\u201dx4\u201d to even will granite wall. Secured 4 anchors,\u2026",
+    "photoBefore": 2,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
