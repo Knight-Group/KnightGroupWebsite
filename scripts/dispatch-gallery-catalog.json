@@ -7164,5 +7164,30 @@
     "photoBefore": 4,
     "photoProcess": 4,
     "photoAfter": 2
+  },
+  "before-after-bathroom-floor-stain-and-glue-cleaning-a492cc0.webp": {
+    "group": "bathroom-floor-stain-and-glue-cleaning-a492cc0-before-after",
+    "groupTitle": "Bathroom floor stain and glue cleaning \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a bathroom floor stain and glue cleaning job completed by Knight Group in St. Petersburg.",
+    "category": "carpentry",
+    "serviceLink": "/Services/carpentry-framing",
+    "step": 1,
+    "title": "Bathroom floor stain and glue cleaning before and after",
+    "description": "Before-and-after comparison from a bathroom floor stain and glue cleaning job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "bathroom-floor-stain-and-glue-cleaning-a492cc0",
+    "source": "dispatch",
+    "cluster": "floor",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "December 2026",
+    "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+    "photoBefore": 6,
+    "photoProcess": 5,
+    "photoAfter": 7
   }
 }

@@ -213,7 +213,7 @@
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2026-12-31",
-  "sha256": "2e4d4585c87e610f1c60e0d36deadeb137c60bdfd779248f9a306ba51c81bf79"
+  "sha256": "91f285d417693d31cd48b97be8187a4e659b2a43f5751a88d56e7253ad014eea"
  },
  "https://www.knightgroup.com/gallery/2-panes-of-glass-8446432-before-after": {
   "lastmod": "2026-12-31",
@@ -294,6 +294,10 @@
  "https://www.knightgroup.com/gallery/baseboard-receptacle-reset-a2b21b6-before-after": {
   "lastmod": "2026-12-31",
   "sha256": "34deb5e022be2c4a417b3ed21822bbcf890659159b9caa06e9c98d26b7363b51"
+ },
+ "https://www.knightgroup.com/gallery/bathroom-floor-stain-and-glue-cleaning-a492cc0-before-after": {
+  "lastmod": "2026-12-31",
+  "sha256": "265224cccd7ebe9cef91002af52a2f628abece216d8386fc1e0dc6d5f2f4b1f5"
  },
  "https://www.knightgroup.com/gallery/bathroom-remodel-cobblestone": {
   "lastmod": "2026-12-29",
@@ -584,8 +588,8 @@
   "sha256": "bccd0f2e67102dfcad81f683cb2d474ae0cea19c2722b7974cbd4f77956fd40b"
  },
  "https://www.knightgroup.com/gallery/fill-holes-in-wood-floor-6b485f2-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "82b27c87c4097266183e7d813a3b2d4e9ba04015ea5af4d35af2d0ed0a07c3bf"
+  "lastmod": "2026-12-31",
+  "sha256": "922b0ffbd3892bd66c2271341aaa26476b9204f23d8375190901eb1adf2dc74a"
  },
  "https://www.knightgroup.com/gallery/fill-sand-and-paint-valance-ecb97b7-before-after": {
   "lastmod": "2026-12-29",
@@ -636,20 +640,20 @@
   "sha256": "0cf4d62534b56983e673e0069617d9031f36e5f19f165d9c072dec6715bcd23f"
  },
  "https://www.knightgroup.com/gallery/floating-flooring-and-quarter-round-5169f20-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "567127fa378d24d3cec745ee8e97fc3edaa58d8c9a56fd3d9e730f9f2a2a1ac4"
+  "lastmod": "2026-12-31",
+  "sha256": "92e919db98390e4feb3721f603a4dffbcec11962316267ed6482a15a29c35e69"
  },
  "https://www.knightgroup.com/gallery/floor-leveling-3c0d48f-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "b442aa916784dc28276b90c5a39e036c5d7d8de79e3c73d2af39007e21dbba1a"
+  "lastmod": "2026-12-31",
+  "sha256": "905a5191f92964cd07b266f4940b20045169d8bb6110d6ae07102128bef126e0"
  },
  "https://www.knightgroup.com/gallery/floor-subfloor-repair": {
   "lastmod": "2026-12-29",
   "sha256": "c86d8b376cd3aabfb4a5c038f444af6ab1e96536332cf4861992ceb959c43c43"
  },
  "https://www.knightgroup.com/gallery/flooring-perimeter-quarter-round-9804c12-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "28e05014f63be1e5a3d52f901eed887e9363f4786e3ca95ea1e41ddb043febad"
+  "lastmod": "2026-12-31",
+  "sha256": "b7e6ff01fa7891e9fd8a4ad9d01e45b25394202eb22ce264154e44fbb3d71683"
  },
  "https://www.knightgroup.com/gallery/front-carport-roof-leak-8b912ce-before-after": {
   "lastmod": "2026-12-31",
@@ -712,8 +716,8 @@
   "sha256": "1426d4a7f2660415ef7ce1f2b097e71bd6dbf9cee53f59b29c6bc1526f19eaa4"
  },
  "https://www.knightgroup.com/gallery/hallway-flooring-finish-bf39ea1-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "9b0baceae8eed31fa06156a43cafe1ef21276b697bba0f40f711962de731f72d"
+  "lastmod": "2026-12-31",
+  "sha256": "dcffe87ff100f0d17eba462ced7c796f2feccc784cb4dc0edccececd72f08a69"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-034bf41-before-after": {
   "lastmod": "2026-12-31",
@@ -860,16 +864,16 @@
   "sha256": "448d866dcf3cc06df3095dfe7f7b7181fefb5363e2e08056ffd83038ebcb1c3e"
  },
  "https://www.knightgroup.com/gallery/laminate-floor-on-hallway-ramp-transitio-32347a1-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "9321b527e03aa7e820970082fcfd138f2520928f1a77fe005c10e4e48779677c"
+  "lastmod": "2026-12-31",
+  "sha256": "5b1de263144af25c6087c8f31f54c963f0df5e93336b0638e4234a43aebea5a9"
  },
  "https://www.knightgroup.com/gallery/laminate-flooring-0563ec2-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "4e27fb72c9b5f864104a94de44d12ef472768290130591c8ece67a6b40540b06"
+  "lastmod": "2026-12-31",
+  "sha256": "f9f23b7c7adda5602f5905839b6ba9194d663b69d9e0cc9e07b4daeaf63588a7"
  },
  "https://www.knightgroup.com/gallery/laminate-flooring-installation-c6bece1-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "61a5e3b99c00b253cc94fb12d9e74379bbcdc3fbf206a38e9c6ae54a9d384b78"
+  "lastmod": "2026-12-31",
+  "sha256": "49842bfe5dfb29a4d04053f2e434bc3d37f09492e18c73fb92bbaed700c364ef"
  },
  "https://www.knightgroup.com/gallery/laminate-lvp-installation-d86a9bf-before-after": {
   "lastmod": "2026-12-31",
@@ -904,8 +908,8 @@
   "sha256": "2209170c41f6a5503562350fba3f77920ae6b8d7d7a07fb4b70ee2dfb4cec136"
  },
  "https://www.knightgroup.com/gallery/localized-subfloor-leveling-repairs-bac45da-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "b9f6d13a99501f77f2a209917d8f4557d6341dcb6fe968421fcb9539e88eb71c"
+  "lastmod": "2026-12-31",
+  "sha256": "51d19eb00c057aa089ccc4411e6aa8a7a54a86e46a05318713078a3df1faee31"
  },
  "https://www.knightgroup.com/gallery/mailbox-is-swinging-needs-secured-01d7753-before-after": {
   "lastmod": "2026-12-31",
@@ -944,12 +948,12 @@
   "sha256": "ca732c506f3d80b008d93b29ec6f5e3e7acdfe36ff172d37e484148bdef2cfa1"
  },
  "https://www.knightgroup.com/gallery/office-flooring-and-quarter-round-instal-eb3403d-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "3f5db977c8bd89cd9686d78316c1046cb1c980a71479e4853950ab9482b5b2ef"
+  "lastmod": "2026-12-31",
+  "sha256": "b02f16bd44adfa444f608c379a6e47af1a2e0ebc41995d3d9493d04b739dfe8e"
  },
  "https://www.knightgroup.com/gallery/office-room-7-laminate-flooring-12x14-1894b42-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "d601755b24d5e32d7b00a26587fa67f2b35b7270faa859096fc5aee424367210"
+  "lastmod": "2026-12-31",
+  "sha256": "328365fe5d59c66c8654e91c46173f92589b9a5b0542a146f25dfc4c4fbe8dc9"
  },
  "https://www.knightgroup.com/gallery/office-transition-strips-3fed62c-before-after": {
   "lastmod": "2026-12-31",
@@ -1000,8 +1004,8 @@
   "sha256": "52510dd9b2d21eae3aa9e96c3a743ee8e54564be177f02d9d8aa39289dfa7b14"
  },
  "https://www.knightgroup.com/gallery/pull-wood-flooring-and-moving-equipment-6cae8d3-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "6b1c10c0a3f9a3433117184c2c5ab5fec131833bb3b6e14b294c046d7d1afa4c"
+  "lastmod": "2026-12-31",
+  "sha256": "85f8044ffedf674fd94c2a1058089171f3c74506777f172d995e20a33d86e722"
  },
  "https://www.knightgroup.com/gallery/qaurter-round-across-entire-hallway-8961fae-before-after": {
   "lastmod": "2026-12-31",
@@ -1060,8 +1064,8 @@
   "sha256": "5e4e50cc7ff324416b20ae53145007d076f9838137ad6022ab2e8cdc93b2a929"
  },
  "https://www.knightgroup.com/gallery/refrigerator-leak-and-floor-damage-8e0dedc-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "6bfddd1f11541c02ad56a333bad384b2e80efcd96bd48e2bd177f3fdce4fe1d3"
+  "lastmod": "2026-12-31",
+  "sha256": "2c211087174b1d01b981e795508cd29c4f3d1b0b6e2e88f8ac9be23c1526c6b6"
  },
  "https://www.knightgroup.com/gallery/reglaze-3-cracked-window-lites-fc739e3-before-after": {
   "lastmod": "2026-12-31",
@@ -1296,8 +1300,8 @@
   "sha256": "6db907cceaca044abcc990177bdec564b471213d8e69c268dc9044cca75c321a"
  },
  "https://www.knightgroup.com/gallery/stair-carpet-and-5f9e5fd-before-after": {
-  "lastmod": "2026-12-29",
-  "sha256": "325820928e4a919e616c915e4e189f045197fb1951bfeb5e2080a79180410e3e"
+  "lastmod": "2026-12-31",
+  "sha256": "85cfc0b0ab7779204a63589afec6b807f269d829c65d55f5028cc177b00f3f82"
  },
  "https://www.knightgroup.com/gallery/stair-tape-repair-before-after": {
   "lastmod": "2026-12-29",
