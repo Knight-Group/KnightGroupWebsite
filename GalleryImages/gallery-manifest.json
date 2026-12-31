@@ -7199,6 +7199,38 @@
       "photoAfter": 2
     },
     {
+      "id": "rusty-bedroom-closet-cleaning-6b83ad9-before-after",
+      "title": "Rusty bedroom closet- cleaning \u2014 before & after",
+      "description": "Before-and-after proof from a rusty bedroom closet- cleaning job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-rusty-bedroom-closet-cleaning-6b83ad9.webp",
+          "filename": "before-after-rusty-bedroom-closet-cleaning-6b83ad9.webp",
+          "step": 1,
+          "title": "Rusty bedroom closet- cleaning before and after",
+          "seoAlt": "Rusty bedroom closet- cleaning before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Before-and-after comparison from a rusty bedroom closet- cleaning job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+      "photoBefore": 1,
+      "photoProcess": 7,
+      "photoAfter": 3
+    },
+    {
       "id": "sagging-textured-ceiling-repair-381b549-before-after",
       "title": "Sagging textured ceiling repair \u2014 before & after",
       "description": "Before-and-after proof from a sagging textured ceiling repair job completed by Knight Group in Safety Harbor.",
@@ -16040,6 +16072,32 @@
       "photoBefore": 1,
       "photoProcess": 0,
       "photoAfter": 2
+    },
+    {
+      "src": "GalleryImages/before-after-rusty-bedroom-closet-cleaning-6b83ad9.webp",
+      "filename": "before-after-rusty-bedroom-closet-cleaning-6b83ad9.webp",
+      "group": "rusty-bedroom-closet-cleaning-6b83ad9-before-after",
+      "step": 1,
+      "title": "Rusty bedroom closet- cleaning before and after",
+      "seoAlt": "Rusty bedroom closet- cleaning before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "description": "Before-and-after comparison from a rusty bedroom closet- cleaning job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Rusty bedroom closet- cleaning \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a rusty bedroom closet- cleaning job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+      "photoBefore": 1,
+      "photoProcess": 7,
+      "photoAfter": 3
     },
     {
       "src": "GalleryImages/before-after-sagging-textured-ceiling-repair-381b549.webp",
