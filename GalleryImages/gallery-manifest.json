@@ -3934,6 +3934,38 @@
       "photoAfter": 2
     },
     {
+      "id": "ice-maker-water-line-check-awaiting-pict-11a4254-before-after",
+      "title": "Ice maker water-line check awaiting pictures \u2014 before & after",
+      "description": "Before-and-after proof from a ice maker water-line check awaiting pictures job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-ice-maker-water-line-check-awaiting-pict-11a4254.webp",
+          "filename": "before-after-ice-maker-water-line-check-awaiting-pict-11a4254.webp",
+          "step": 1,
+          "title": "Ice maker water-line check awaiting pictures before and after",
+          "seoAlt": "Ice maker water-line check awaiting pictures before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Before-and-after comparison from a ice maker water-line check awaiting pictures job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+      "photoBefore": 4,
+      "photoProcess": 4,
+      "photoAfter": 2
+    },
+    {
       "id": "inspect-water-leaks-08cb97a-before-after",
       "title": "Inspect water leaks \u2014 before & after",
       "description": "Before-and-after proof from a inspect water leaks job completed by Knight Group in St. Petersburg.",
@@ -13341,6 +13373,32 @@
       "photoBefore": 5,
       "photoProcess": 4,
       "photoAfter": 3
+    },
+    {
+      "src": "GalleryImages/before-after-ice-maker-water-line-check-awaiting-pict-11a4254.webp",
+      "filename": "before-after-ice-maker-water-line-check-awaiting-pict-11a4254.webp",
+      "group": "ice-maker-water-line-check-awaiting-pict-11a4254-before-after",
+      "step": 1,
+      "title": "Ice maker water-line check awaiting pictures before and after",
+      "seoAlt": "Ice maker water-line check awaiting pictures before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "description": "Before-and-after comparison from a ice maker water-line check awaiting pictures job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Ice maker water-line check awaiting pictures \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a ice maker water-line check awaiting pictures job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+      "photoBefore": 4,
+      "photoProcess": 4,
+      "photoAfter": 2
     },
     {
       "src": "GalleryImages/before-after-inspect-water-leaks-08cb97a.webp",
