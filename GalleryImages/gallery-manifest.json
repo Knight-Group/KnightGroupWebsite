@@ -5319,6 +5319,38 @@
       "photoAfter": 1
     },
     {
+      "id": "oven-stain-assessment-and-cleaning-38766fb-before-after",
+      "title": "Oven- stain assessment and cleaning \u2014 before & after",
+      "description": "Before-and-after proof from a oven- stain assessment and cleaning job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-oven-stain-assessment-and-cleaning-38766fb.webp",
+          "filename": "before-after-oven-stain-assessment-and-cleaning-38766fb.webp",
+          "step": 1,
+          "title": "Oven- stain assessment and cleaning before and after",
+          "seoAlt": "Oven- stain assessment and cleaning before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Before-and-after comparison from a oven- stain assessment and cleaning job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+      "photoBefore": 2,
+      "photoProcess": 3,
+      "photoAfter": 1
+    },
+    {
       "id": "over-the-range-microwave-replacement-bd8d228-before-after",
       "title": "Over-the-range microwave replacement \u2014 before & after",
       "description": "Before-and-after proof from a over-the-range microwave replacement job completed by Knight Group in St. Petersburg.",
@@ -14480,6 +14512,32 @@
       "photoBefore": 1,
       "photoProcess": 0,
       "photoAfter": 2
+    },
+    {
+      "src": "GalleryImages/before-after-oven-stain-assessment-and-cleaning-38766fb.webp",
+      "filename": "before-after-oven-stain-assessment-and-cleaning-38766fb.webp",
+      "group": "oven-stain-assessment-and-cleaning-38766fb-before-after",
+      "step": 1,
+      "title": "Oven- stain assessment and cleaning before and after",
+      "seoAlt": "Oven- stain assessment and cleaning before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "description": "Before-and-after comparison from a oven- stain assessment and cleaning job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Oven- stain assessment and cleaning \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a oven- stain assessment and cleaning job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "December 2026",
+      "workNotes": "Living-room window screens awaiting pictures: Measure and fabricate 2 screens for living room; Back-door weather stripping repair: Clean off old stripping clear mating surface and install new stripping to seal back door; Rusty bedroom closet-door track cleaning: Remove rail wire brush all rust off and blow clean. Install track and taped floor then spray painted with rust oleum; Oven-door glass stain assessment\u2026",
+      "photoBefore": 2,
+      "photoProcess": 3,
+      "photoAfter": 1
     },
     {
       "src": "GalleryImages/before-after-over-the-range-microwave-replacement-bd8d228.webp",
