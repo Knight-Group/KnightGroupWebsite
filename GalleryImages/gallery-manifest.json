@@ -643,6 +643,38 @@
       ]
     },
     {
+      "id": "bathtub-clogged-6c7ffbb-before-after",
+      "title": "Bathtub clogged \u2014 before & after",
+      "description": "Before-and-after proof from a bathtub clogged job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-bathtub-clogged-6c7ffbb.webp",
+          "filename": "before-after-bathtub-clogged-6c7ffbb.webp",
+          "step": 1,
+          "title": "Bathtub clogged before and after",
+          "seoAlt": "Bathtub clogged before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Before-and-after comparison from a bathtub clogged job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "January 2027",
+      "workNotes": "Kitchen sink leak: Right side slip nut was missing a gasket installed proper gasket and tested. Both basket strainers were also leaking was able to take apart clean apply new puddy and reinstall no leaks; Patch hole in bedroom: With hot mud I patched hole in bedroom. Knocked flat then skim coated to blend. Area has been primed and paint has been purchased needs rolled in when primer dries and bid is accepted;\u2026",
+      "photoBefore": 1,
+      "photoProcess": 1,
+      "photoAfter": 2
+    },
+    {
       "id": "bedroom-bed-frame-assembly-5c0696f-before-after",
       "title": "Bedroom bed frame assembly \u2014 before & after",
       "description": "Before-and-after proof from a bedroom bed frame assembly job completed by Knight Group in Safety Harbor.",
@@ -10614,6 +10646,32 @@
       "photoBefore": 6,
       "photoProcess": 5,
       "photoAfter": 7
+    },
+    {
+      "src": "GalleryImages/before-after-bathtub-clogged-6c7ffbb.webp",
+      "filename": "before-after-bathtub-clogged-6c7ffbb.webp",
+      "group": "bathtub-clogged-6c7ffbb-before-after",
+      "step": 1,
+      "title": "Bathtub clogged before and after",
+      "seoAlt": "Bathtub clogged before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "description": "Before-and-after comparison from a bathtub clogged job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Bathtub clogged \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a bathtub clogged job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "January 2027",
+      "workNotes": "Kitchen sink leak: Right side slip nut was missing a gasket installed proper gasket and tested. Both basket strainers were also leaking was able to take apart clean apply new puddy and reinstall no leaks; Patch hole in bedroom: With hot mud I patched hole in bedroom. Knocked flat then skim coated to blend. Area has been primed and paint has been purchased needs rolled in when primer dries and bid is accepted;\u2026",
+      "photoBefore": 1,
+      "photoProcess": 1,
+      "photoAfter": 2
     },
     {
       "src": "GalleryImages/before-after-bathtub-drain-stopper-replacement-416c27a.webp",
