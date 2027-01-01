@@ -17,6 +17,7 @@ from asset_versions import (  # noqa: E402
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
+    REDESIGN_JS_VERSION,
 )
 from io_guards import atomic_write_text  # noqa: E402
 from schema_graph import business_entity, website_entity  # noqa: E402
@@ -401,7 +402,7 @@ def page(
     <meta name="twitter:url" content="{page_id}">
 <link rel="stylesheet" href="/CSS/header.min.css?v={HEADER_CSS_VERSION}">
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
-    <script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>
+    <script src="/JS/kg-redesign.min.js?v={REDESIGN_JS_VERSION}" defer></script>
     <script src="/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}" defer></script>
     <script src="/JS/kg-site-config.js?v=20261221-turnstile" defer></script>
     <script src="/JS/kg-form-guard.js?v=20261221-turnstile" defer></script>

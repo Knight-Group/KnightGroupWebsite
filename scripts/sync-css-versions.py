@@ -22,6 +22,7 @@ from asset_versions import (  # noqa: E402
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
+    REDESIGN_JS_VERSION,
 )
 from io_guards import atomic_write_text  # noqa: E402
 
@@ -114,6 +115,10 @@ REDESIGN_JS_SRC_RE = re.compile(
     r'src=(["\'])(?:\.\./|/)?JS/kg-redesign(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
     re.IGNORECASE,
 )
+CANONICAL_REDESIGN_JS_SRC_RE = re.compile(
+    r'src=(["\'])/JS/kg-redesign\.min\.js(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
 STYLE_BLOCK_RE = re.compile(r"(<style[^>]*>)(.*?)(</style>)", re.DOTALL | re.IGNORECASE)
 
 
@@ -156,6 +161,10 @@ def sync_html_content(text: str) -> str:
         lambda m: f'src={m.group(1)}/JS/includes.min.js?v={INCLUDES_JS_VERSION}{m.group(1)}',
         updated,
     )
+    updated = REDESIGN_JS_SRC_RE.sub(
+        lambda m: f'src={m.group(1)}/JS/kg-redesign.min.js?v={REDESIGN_JS_VERSION}{m.group(1)}',
+        updated,
+    )
     updated = ANALYTICS_JS_SRC_RE.sub(
         lambda m: f'src={m.group(1)}/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}{m.group(1)}',
         updated,
@@ -180,8 +189,8 @@ def check_header_include_assets(rel_label: str, text: str) -> list[str]:
         issues.append(f"{rel_label}: #header-include page missing /CSS/header.min.css link")
     if not REDESIGN_CSS_HREF_RE.search(text):
         issues.append(f"{rel_label}: #header-include page missing /CSS/kg-redesign.min.css link")
-    if not REDESIGN_JS_SRC_RE.search(text):
-        issues.append(f"{rel_label}: #header-include page missing /JS/kg-redesign(.min).js script (required for desktop kgFitHeaderNav)")
+    if not CANONICAL_REDESIGN_JS_SRC_RE.search(text):
+        issues.append(f"{rel_label}: #header-include page missing canonical /JS/kg-redesign.min.js script (required for desktop kgFitHeaderNav)")
     if not INCLUDES_JS_SRC_RE.search(text):
         issues.append(f"{rel_label}: #header-include page missing /JS/includes.min.js script")
     return issues
@@ -280,7 +289,7 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
         updated = sync_html_content(original)
         if updated != original:
             if check_only:
-                drift.append(f"{rel_label}: out-of-sync CSS/includes/analytics version or inline critical header CSS")
+                drift.append(f"{rel_label}: out-of-sync CSS/redesign/includes/analytics asset version or inline critical header CSS")
             else:
                 atomic_write_text(path, updated)
                 changed += 1
@@ -320,13 +329,15 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"OK: {len(iter_public_html_files(ROOT))} public HTML files (+ auxiliary) and JS runtime "
             f"in sync (header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, "
-            f"includes={INCLUDES_JS_VERSION}, analytics={ANALYTICS_JS_VERSION})."
+            f"redesign_js={REDESIGN_JS_VERSION}, includes={INCLUDES_JS_VERSION}, "
+            f"analytics={ANALYTICS_JS_VERSION})."
         )
     else:
         print(
             f"Synced {changed} HTML file(s) "
             f"(header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, "
-            f"includes={INCLUDES_JS_VERSION}, analytics={ANALYTICS_JS_VERSION})."
+            f"redesign_js={REDESIGN_JS_VERSION}, includes={INCLUDES_JS_VERSION}, "
+            f"analytics={ANALYTICS_JS_VERSION})."
         )
     return 0
 

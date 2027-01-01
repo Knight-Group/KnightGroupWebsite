@@ -2279,6 +2279,8 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             + "{.hamburger{display:none!important}}"
             + "</style>"
             '<script src="../JS/includes.min.js?v=20261221-turnstile" defer></script>'
+            '<script src="/JS/kg-redesign.js?v=20260701-unified-includes" defer></script>'
+            '<script src="../JS/kg-redesign.min.js?v=20260622-compact-buttons" defer></script>'
             '<script src="/JS/kg-analytics.js?v=20260912-lead"></script>'
             '<script src="../JS/kg-analytics.min.js?v=20261205-tier0" defer></script>'
             "</head><body></body></html>"
@@ -2287,6 +2289,14 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         self.assertIn(f'href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}"', synced)
         self.assertIn(f'href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}"', synced)
         self.assertIn(f'src="/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}"', synced)
+        self.assertEqual(
+            synced.count(
+                f'<script src="/JS/kg-redesign.min.js?v={self.versions_mod.REDESIGN_JS_VERSION}" defer></script>'
+            ),
+            2,
+        )
+        self.assertNotIn("kg-redesign.js", synced)
+        self.assertNotIn("../JS/kg-redesign", synced)
         self.assertIn(
             f'<script src="/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}"></script>',
             synced,
@@ -2296,7 +2306,8 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             synced,
         )
         self.assertNotIn("/JS/kg-analytics.js", synced)
-        self.assertNotIn("20261205-tier0", synced)
+        self.assertNotIn("kg-analytics.min.js?v=20261205-tier0", synced)
+        self.assertNotIn("kg-redesign.min.css?v=20261205-tier0", synced)
         self.assertNotIn("max-width:190px", synced)
         self.assertIn("max-width:none", synced)
         self.assertIn(".company-name__suffix{", synced)
@@ -2332,13 +2343,26 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         issues = self.sync_mod.check_header_include_assets("thank-you.html", bare_page)
         self.assertTrue(any("header.min.css" in i for i in issues))
         self.assertTrue(any("kg-redesign.min.css" in i for i in issues))
-        self.assertTrue(any("kg-redesign(.min).js" in i for i in issues))
+        self.assertTrue(any("/JS/kg-redesign.min.js" in i for i in issues))
+
+        unminified_page = (
+            "<!DOCTYPE html><html><head>"
+            f'<link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}">'
+            f'<link id="kg-redesign-css" rel="stylesheet" href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}">'
+            '<script src="/JS/kg-redesign.js?v=20260701-unified-includes" defer></script>'
+            "</head><body>"
+            '<div id="header-include"></div>'
+            f'<script src="/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}" defer></script>'
+            "</body></html>"
+        )
+        unminified_issues = self.sync_mod.check_header_include_assets("PolicyPages/privacy-policy.html", unminified_page)
+        self.assertTrue(any("/JS/kg-redesign.min.js" in i for i in unminified_issues))
 
         complete_page = (
             "<!DOCTYPE html><html><head>"
             f'<link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}">'
             f'<link id="kg-redesign-css" rel="stylesheet" href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}">'
-            '<script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>'
+            f'<script src="/JS/kg-redesign.min.js?v={self.versions_mod.REDESIGN_JS_VERSION}" defer></script>'
             "</head><body>"
             '<div id="header-include"></div>'
             f'<script src="/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}" defer></script>'
@@ -2363,6 +2387,7 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 + "@media (max-width:1200px){"
                 + self.sync_mod.LEGACY_INDEX_TABLET_LOCKUP
                 + "{}}</style>"
+                '<script src="/JS/kg-redesign.js?v=20260701-unified-includes" defer></script>'
                 '<script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>'
                 '<script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>'
                 "</head><body></body></html>",
@@ -2470,6 +2495,11 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             workflow,
             "static-site.yml must gate test_analytics_datalayer.mjs",
         )
+        self.assertIn(
+            "node --test scripts/test_ballpark_estimator.mjs",
+            workflow,
+            "static-site.yml must gate test_ballpark_estimator.mjs",
+        )
 
         for generator in (
             "build-seo-pages.py",
@@ -2485,6 +2515,17 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 src,
                 f"{generator} still hardcodes legacy header.min.css?v=20261005-nav",
             )
+            self.assertNotIn(
+                "kg-redesign.js",
+                src,
+                f"{generator} still references unminified kg-redesign.js",
+            )
+            if generator != "inject-kg-analytics.py":
+                self.assertIn(
+                    "REDESIGN_JS_VERSION",
+                    src,
+                    f"{generator} should import and use REDESIGN_JS_VERSION",
+                )
             for legacy_analytics in (
                 "kg-analytics.js?v=20260912-lead",
                 "kg-analytics.js?v=20260823-analytics",
@@ -2495,6 +2536,36 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                     src,
                     f"{generator} still hardcodes legacy {legacy_analytics}",
                 )
+
+    def test_patch_policy_pages_normalizes_minified_redesign_js_idempotently(self) -> None:
+        patch_mod = _load_script("patch-policy-pages.py", "patch_policy_pages_test_mod")
+        expected_redesign = f'/JS/kg-redesign.min.js?v={self.versions_mod.REDESIGN_JS_VERSION}'
+        expected_analytics = f'/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}'
+        self.assertIn(expected_redesign, patch_mod.HEAD_ASSETS)
+        self.assertNotIn("kg-redesign.js", patch_mod.HEAD_ASSETS)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "privacy-policy.html"
+            page.write_text(
+                "<!DOCTYPE html><html><head>"
+                f'<link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}">'
+                f'<link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}">'
+                '<script src="/JS/kg-redesign.js?v=20260701-unified-includes" defer></script>'
+                '<script src="/JS/kg-analytics.js?v=20260912-lead"></script>'
+                '</head><body class="kg-page kg-policy-page">'
+                '<div id="header-include"></div>'
+                '<main id="main-content"><div class="kg-policy-stack"></div></main>'
+                '<script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>'
+                "</body></html>",
+                encoding="utf-8",
+            )
+            self.assertTrue(patch_mod.patch_file(page))
+            patched = page.read_text(encoding="utf-8")
+            self.assertIn(f'<script src="{expected_redesign}" defer></script>', patched)
+            self.assertIn(f'<script src="{expected_analytics}"></script>', patched)
+            self.assertNotIn("kg-redesign.js", patched)
+            # Second pass must be a no-op (idempotent).
+            self.assertFalse(patch_mod.patch_file(page))
 
 
 if __name__ == "__main__":

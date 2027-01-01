@@ -363,6 +363,7 @@ describe('Hard KG Compliance, Anti-Leakage & Embedded Site Integration', () => {
     assert.match(htmlText, /id="footer-include"/);
     assert.match(htmlText, /\/CSS\/header\.min\.css\?v=20261226-header-sync/);
     assert.match(htmlText, /\/CSS\/kg-redesign\.min\.css\?v=20261226-header-sync/);
+    assert.match(htmlText, /\/JS\/kg-redesign\.min\.js\?v=20261205-tier0/);
     assert.match(htmlText, /\/JS\/includes\.min\.js\?v=20261226-header-sync/);
     assert.match(htmlText, /\/JS\/kg-analytics\.min\.js/);
     assert.match(htmlText, /action="https:\/\/kg-contact-turnstile\.knightlogics\.workers\.dev"/);

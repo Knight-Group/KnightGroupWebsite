@@ -16,17 +16,17 @@ from asset_versions import (  # noqa: E402
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
+    REDESIGN_JS_VERSION,
 )
 
 ROOT = SCRIPT_DIR.parent
 POLICY_DIR = ROOT / "PolicyPages"
 INCLUDE_VERSION = INCLUDES_JS_VERSION
-ASSET_VERSION = REDESIGN_CSS_VERSION
 
 HEAD_ASSETS = f"""
     <link rel="stylesheet" href="/CSS/header.min.css?v={HEADER_CSS_VERSION}">
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
-    <script src="/JS/kg-redesign.js?v={ASSET_VERSION}" defer></script>
+    <script src="/JS/kg-redesign.min.js?v={REDESIGN_JS_VERSION}" defer></script>
 """.strip()
 
 POLICY_INLINE_STYLE = (
@@ -92,6 +92,11 @@ def patch_file(path: Path) -> bool:
         f'<script src="/JS/includes.min.js?v={INCLUDE_VERSION}" defer></script>',
         text,
         count=1,
+    )
+    text = re.sub(
+        r'src=(["\'])(?:\.\./|/)?JS/kg-redesign(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
+        lambda m: f'src={m.group(1)}/JS/kg-redesign.min.js?v={REDESIGN_JS_VERSION}{m.group(1)}',
+        text,
     )
     text = re.sub(
         r'src=(["\'])(?:\.\./|/)?JS/kg-analytics(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
