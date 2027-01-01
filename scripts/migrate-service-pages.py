@@ -14,6 +14,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from asset_versions import (  # noqa: E402
+    ANALYTICS_JS_VERSION,
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
@@ -383,6 +384,7 @@ def render_page(slug: str, page_html: str) -> str:
     <link rel="stylesheet" href="/CSS/header.min.css?v={HEADER_CSS_VERSION}">
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
     <script src="../JS/kg-redesign.js?v={VERSION}" defer></script>
+    <script src="/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}" defer></script>
     <script>window.addEventListener('load',function(){{setTimeout(function(){{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional';document.head.appendChild(l)}},1500)}})</script>
 </head>
 <body class="kg-page kg-service">

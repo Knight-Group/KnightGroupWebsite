@@ -12,6 +12,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from asset_versions import (  # noqa: E402
+    ANALYTICS_JS_VERSION,
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
@@ -91,6 +92,11 @@ def patch_file(path: Path) -> bool:
         f'<script src="/JS/includes.min.js?v={INCLUDE_VERSION}" defer></script>',
         text,
         count=1,
+    )
+    text = re.sub(
+        r'src=(["\'])(?:\.\./|/)?JS/kg-analytics(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
+        lambda m: f'src={m.group(1)}/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}{m.group(1)}',
+        text,
     )
 
     if text != original:

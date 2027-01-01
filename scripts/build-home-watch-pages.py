@@ -13,6 +13,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 from asset_versions import (  # noqa: E402
+    ANALYTICS_JS_VERSION,
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
@@ -401,7 +402,7 @@ def page(
 <link rel="stylesheet" href="/CSS/header.min.css?v={HEADER_CSS_VERSION}">
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
     <script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>
-    <script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>
+    <script src="/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}" defer></script>
     <script src="/JS/kg-site-config.js?v=20261221-turnstile" defer></script>
     <script src="/JS/kg-form-guard.js?v=20261221-turnstile" defer></script>
     <link rel="preload" as="image" href="/Images/knight-hero-cutout-680w.webp" fetchpriority="high" imagesrcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w, /Images/knight-hero-cutout-960w.webp 960w" imagesizes="(max-width: 760px) 72vw, 340px">

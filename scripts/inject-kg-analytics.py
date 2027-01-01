@@ -4,10 +4,21 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SKIP_FILES = {"header.html", "footer.html", "socialCards.html"}
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from asset_versions import (  # noqa: E402
+    ANALYTICS_JS_VERSION,
+    INCLUDES_JS_VERSION,
+)
+from io_guards import atomic_write_text  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
+SKIP_FILES = {"header.html", "footer.html", "head-gtm.html", "socialCards.html"}
 SKIP_DIR_NAMES = {
     "node_modules",
     "website-audit",
@@ -16,17 +27,19 @@ SKIP_DIR_NAMES = {
     "audit-report",
     "PolicyPages",
     "admin",
+    "geo-proof",
 }
-ANALYTICS_SRC = "/JS/kg-analytics.js?v=20260912-lead"
-ANALYTICS_TAG = f'    <script src="{ANALYTICS_SRC}"></script>\n'
+ANALYTICS_SRC = f"/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}"
+ANALYTICS_TAG = f'    <script src="{ANALYTICS_SRC}" defer></script>\n'
 NOSCRIPT = (
     '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNHVDBHG" '
     'height="0" width="0" style="display:none;visibility:hidden" '
     'title="Google Tag Manager"></iframe></noscript>\n'
 )
 INCLUDES_PAT = re.compile(r"/JS/includes\.min\.js\?v=[^\"']+")
-INCLUDES_NEW = "/JS/includes.min.js?v=20260912-lead"
-ANALYTICS_PAT = re.compile(r"/JS/kg-analytics\.js\?v=[^\"']+")
+INCLUDES_NEW = f"/JS/includes.min.js?v={INCLUDES_JS_VERSION}"
+ANALYTICS_PAT = re.compile(r"/JS/kg-analytics(?:\.min)?\.js(?:\?v=[^\"']*)?")
+ANALYTICS_PRESENT_RE = re.compile(r"kg-analytics(?:\.min)?\.js", re.IGNORECASE)
 HEAD_CLOSE = re.compile(r"</head>", re.IGNORECASE)
 BODY_OPEN = re.compile(r"<body\b[^>]*>", re.IGNORECASE)
 
@@ -42,7 +55,7 @@ def should_skip(path: Path) -> bool:
 
 
 def inject_analytics(text: str) -> tuple[str, bool]:
-    if ANALYTICS_SRC in text or "kg-analytics.js" in text:
+    if ANALYTICS_PRESENT_RE.search(text):
         return text, False
     match = HEAD_CLOSE.search(text)
     if not match:
@@ -85,17 +98,17 @@ def main() -> int:
             noscript_added += 1
 
         new_text, n = INCLUDES_PAT.subn(INCLUDES_NEW, text)
-        if n:
+        if n and new_text != text:
             includes_updated += 1
             text = new_text
 
         new_text, n = ANALYTICS_PAT.subn(ANALYTICS_SRC, text)
-        if n:
+        if n and new_text != text:
             analytics_bumped += 1
             text = new_text
 
         if text != original:
-            path.write_text(text, encoding="utf-8", newline="\n")
+            atomic_write_text(path, text)
 
     print(f"kg-analytics injected: {analytics_added}")
     print(f"GTM noscript injected: {noscript_added}")

@@ -15,6 +15,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from asset_versions import (  # noqa: E402
+    ANALYTICS_JS_VERSION,
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
@@ -71,7 +72,7 @@ SEO = ROOT / "seo"
 VERSION = "20261205-tier0"
 TURNSTILE_VERSION = "20261221-turnstile"
 INCLUDES_VERSION = INCLUDES_JS_VERSION
-ANALYTICS_VERSION = "20261205-tier0"
+ANALYTICS_VERSION = ANALYTICS_JS_VERSION
 BASE = "https://www.knightgroup.com"
 
 GALLERY_PICKS = [

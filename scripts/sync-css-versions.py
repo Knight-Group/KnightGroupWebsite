@@ -18,6 +18,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from asset_versions import (  # noqa: E402
+    ANALYTICS_JS_VERSION,
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
@@ -40,6 +41,7 @@ PARTIAL_HTML_FILES = frozenset({
     "head-gtm.html",
     "header.html",
 })
+AUXILIARY_SYNC_HTML_FILES = ("admin/index.html",)
 
 # Canonical header.min.css inline-critical brand lockup rules (aligned with CSS/header.min.css).
 LEGACY_BASE_COMPANY_NAME = (
@@ -103,6 +105,10 @@ INCLUDES_JS_SRC_RE = re.compile(
     r'src=(["\'])(?:\.\./|/)?JS/includes\.min\.js(?:\?v=[^"\']*)?\1',
     re.IGNORECASE,
 )
+ANALYTICS_JS_SRC_RE = re.compile(
+    r'src=(["\'])(?:\.\./|/)?JS/kg-analytics(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
 STYLE_BLOCK_RE = re.compile(r"(<style[^>]*>)(.*?)(</style>)", re.DOTALL | re.IGNORECASE)
 
 
@@ -145,6 +151,10 @@ def sync_html_content(text: str) -> str:
         lambda m: f'src={m.group(1)}/JS/includes.min.js?v={INCLUDES_JS_VERSION}{m.group(1)}',
         updated,
     )
+    updated = ANALYTICS_JS_SRC_RE.sub(
+        lambda m: f'src={m.group(1)}/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}{m.group(1)}',
+        updated,
+    )
 
     def _replace_style(match: re.Match[str]) -> str:
         body = match.group(2)
@@ -180,6 +190,7 @@ def check_includes_runtime(root: Path = ROOT) -> list[str]:
     issues: list[str] = []
     expected_header = f"/CSS/header.min.css?v={HEADER_CSS_VERSION}"
     expected_redesign = f"/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}"
+    expected_analytics = f"/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}"
 
     includes_js = root / "JS" / "includes.js"
     if includes_js.is_file():
@@ -190,6 +201,10 @@ def check_includes_runtime(root: Path = ROOT) -> list[str]:
             issues.append(f"JS/includes.js: motionVersion does not match {REDESIGN_CSS_VERSION}")
         if "kg-redesign.min.css" not in src:
             issues.append("JS/includes.js: ensureKgMotionAssets does not check/load kg-redesign.min.css")
+        if expected_analytics not in src:
+            issues.append(f"JS/includes.js: missing {expected_analytics}")
+        if "/JS/kg-analytics.js" in src:
+            issues.append("JS/includes.js: references unminified /JS/kg-analytics.js")
     else:
         issues.append("JS/includes.js: file missing")
 
@@ -202,8 +217,22 @@ def check_includes_runtime(root: Path = ROOT) -> list[str]:
             issues.append(f"JS/includes.min.js: missing {expected_redesign}")
         if 'link[href*="kg-redesign.min.css"]' not in min_src and "link[href*='kg-redesign.min.css']" not in min_src:
             issues.append("JS/includes.min.js: ensureKgMotionAssets missing kg-redesign.min.css selector")
+        if expected_analytics not in min_src:
+            issues.append(f"JS/includes.min.js: missing {expected_analytics}")
+        if "/JS/kg-analytics.js" in min_src:
+            issues.append("JS/includes.min.js: references unminified /JS/kg-analytics.js")
     else:
         issues.append("JS/includes.min.js: file missing")
+
+    canonical_js = root / "JS" / "canonical-redirect.js"
+    if canonical_js.is_file():
+        canon_src = canonical_js.read_text(encoding="utf-8")
+        if expected_analytics not in canon_src:
+            issues.append(f"JS/canonical-redirect.js: missing {expected_analytics}")
+        if "/JS/kg-analytics.js" in canon_src:
+            issues.append("JS/canonical-redirect.js: references unminified /JS/kg-analytics.js")
+    else:
+        issues.append("JS/canonical-redirect.js: file missing")
 
     return issues
 
@@ -213,16 +242,24 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
     if not html_files:
         return 0, [f"No public HTML files found under {root}"]
 
+    sync_targets = list(html_files)
+    seen = set(sync_targets)
+    for rel_extra in AUXILIARY_SYNC_HTML_FILES:
+        extra_path = root / rel_extra
+        if extra_path.is_file() and extra_path not in seen:
+            sync_targets.append(extra_path)
+            seen.add(extra_path)
+
     changed = 0
     drift: list[str] = []
 
-    for path in html_files:
+    for path in sync_targets:
         rel_label = path.relative_to(root).as_posix()
         original = path.read_text(encoding="utf-8")
         updated = sync_html_content(original)
         if updated != original:
             if check_only:
-                drift.append(f"{rel_label}: out-of-sync CSS/includes version or inline critical header CSS")
+                drift.append(f"{rel_label}: out-of-sync CSS/includes/analytics version or inline critical header CSS")
             else:
                 atomic_write_text(path, updated)
                 changed += 1
@@ -259,13 +296,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check:
         print(
-            f"OK: {len(iter_public_html_files(ROOT))} public HTML files and JS/includes runtime "
-            f"in sync (header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, includes={INCLUDES_JS_VERSION})."
+            f"OK: {len(iter_public_html_files(ROOT))} public HTML files (+ auxiliary) and JS runtime "
+            f"in sync (header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, "
+            f"includes={INCLUDES_JS_VERSION}, analytics={ANALYTICS_JS_VERSION})."
         )
     else:
         print(
             f"Synced {changed} HTML file(s) "
-            f"(header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, includes={INCLUDES_JS_VERSION})."
+            f"(header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, "
+            f"includes={INCLUDES_JS_VERSION}, analytics={ANALYTICS_JS_VERSION})."
         )
     return 0
 

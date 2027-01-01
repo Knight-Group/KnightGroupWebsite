@@ -2279,12 +2279,24 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             + "{.hamburger{display:none!important}}"
             + "</style>"
             '<script src="../JS/includes.min.js?v=20261221-turnstile" defer></script>'
+            '<script src="/JS/kg-analytics.js?v=20260912-lead"></script>'
+            '<script src="../JS/kg-analytics.min.js?v=20261205-tier0" defer></script>'
             "</head><body></body></html>"
         )
         synced = self.sync_mod.sync_html_content(sample_index)
         self.assertIn(f'href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}"', synced)
         self.assertIn(f'href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}"', synced)
         self.assertIn(f'src="/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}"', synced)
+        self.assertIn(
+            f'<script src="/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}"></script>',
+            synced,
+        )
+        self.assertIn(
+            f'<script src="/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}" defer></script>',
+            synced,
+        )
+        self.assertNotIn("/JS/kg-analytics.js", synced)
+        self.assertNotIn("20261205-tier0", synced)
         self.assertNotIn("max-width:190px", synced)
         self.assertIn("max-width:none", synced)
         self.assertIn(".company-name__suffix{", synced)
@@ -2314,6 +2326,7 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "JS").mkdir()
+            (root / "admin").mkdir()
             (root / "index.html").write_text(
                 '<!DOCTYPE html><html><head>'
                 '<link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">'
@@ -2323,47 +2336,101 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 + "@media (max-width:1200px){"
                 + self.sync_mod.LEGACY_INDEX_TABLET_LOCKUP
                 + "{}}</style>"
+                '<script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>'
                 '<script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>'
+                "</head><body></body></html>",
+                encoding="utf-8",
+            )
+            (root / "admin" / "index.html").write_text(
+                '<!DOCTYPE html><html><head>'
+                '<script src="/JS/kg-analytics.js?v=20260823-analytics"></script>'
                 "</head><body></body></html>",
                 encoding="utf-8",
             )
             (root / "JS" / "includes.js").write_text(
                 f"const headerVersion = '{self.versions_mod.HEADER_CSS_VERSION}';\n"
                 f"const motionVersion = '{self.versions_mod.REDESIGN_CSS_VERSION}';\n"
+                f"script.src = '/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}';\n"
                 "document.querySelector('link[href*=\"kg-redesign.min.css\"]');\n",
                 encoding="utf-8",
             )
             (root / "JS" / "includes.min.js").write_text(
                 f'const a="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}";'
                 f'const b="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}";'
+                f'const c="/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}";'
                 'document.querySelector(\'link[href*="kg-redesign.min.css"]\');',
+                encoding="utf-8",
+            )
+            (root / "JS" / "canonical-redirect.js").write_text(
+                f"script.src = '/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}';\n",
                 encoding="utf-8",
             )
 
             changed, drift = self.sync_mod.sync_all(root, check_only=True)
             self.assertEqual(changed, 0)
-            self.assertGreaterEqual(len(drift), 2)
+            self.assertGreaterEqual(len(drift), 3)
+            self.assertTrue(any("admin/index.html" in item for item in drift))
 
             changed, drift = self.sync_mod.sync_all(root, check_only=False)
-            self.assertEqual(changed, 1)
+            self.assertEqual(changed, 2)
             self.assertEqual(drift, [])
+            self.assertIn(
+                f'/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}',
+                (root / "admin" / "index.html").read_text(encoding="utf-8"),
+            )
 
             changed, drift = self.sync_mod.sync_all(root, check_only=True)
             self.assertEqual(changed, 0)
             self.assertEqual(drift, [])
 
-            # Corrupt JS/includes.min.js to verify runtime parity fails closed.
+            # Corrupt JS/includes.min.js and JS/canonical-redirect.js to verify runtime parity fails closed.
             (root / "JS" / "includes.min.js").write_text(
-                'const a="/CSS/header.min.css?v=20261005-nav";',
+                'const a="/CSS/header.min.css?v=20261005-nav";'
+                'const c="/JS/kg-analytics.js?v=20260912-lead";',
+                encoding="utf-8",
+            )
+            (root / "JS" / "canonical-redirect.js").write_text(
+                "script.src = '/JS/kg-analytics.js?v=20260823-analytics';\n",
                 encoding="utf-8",
             )
             _, runtime_drift = self.sync_mod.sync_all(root, check_only=True)
             self.assertTrue(any("JS/includes.min.js" in item for item in runtime_drift))
+            self.assertTrue(any("JS/canonical-redirect.js" in item for item in runtime_drift))
+
+    def test_inject_kg_analytics_uses_canonical_minified_versions_and_avoids_duplicate_injection(self) -> None:
+        inject_mod = _load_script("inject-kg-analytics.py", "inject_kg_analytics_test_mod")
+        expected_src = f"/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}"
+        expected_includes = f"/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}"
+        self.assertEqual(inject_mod.ANALYTICS_SRC, expected_src)
+        self.assertEqual(inject_mod.INCLUDES_NEW, expected_includes)
+
+        already_minified = f'<html><head><script src="{expected_src}" defer></script></head><body></body></html>'
+        updated, added = inject_mod.inject_analytics(already_minified)
+        self.assertFalse(added)
+        self.assertEqual(updated, already_minified)
+
+        bare_html = "<html><head><title>New</title></head><body></body></html>"
+        updated, added = inject_mod.inject_analytics(bare_html)
+        self.assertTrue(added)
+        self.assertIn(f'<script src="{expected_src}" defer></script>', updated)
+
+        legacy_html = (
+            '<script src="/JS/kg-analytics.js?v=20260912-lead"></script>'
+            '<script src="/JS/kg-analytics.js?v=20260823-analytics"></script>'
+            '<script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>'
+        )
+        bumped, count = inject_mod.ANALYTICS_PAT.subn(inject_mod.ANALYTICS_SRC, legacy_html)
+        self.assertEqual(count, 3)
+        self.assertNotIn("kg-analytics.js", bumped)
+        self.assertNotIn("20261205-tier0", bumped)
+        self.assertEqual(bumped.count(expected_src), 3)
+        self.assertTrue(inject_mod.should_skip(self.REPO_ROOT / "head-gtm.html"))
+        self.assertTrue(inject_mod.should_skip(self.REPO_ROOT / "seo" / "geo-proof" / "snippet.html"))
 
     def test_live_repo_css_versions_inline_critical_css_and_ci_gate(self) -> None:
         changed, drift = self.sync_mod.sync_all(self.REPO_ROOT, check_only=True)
         self.assertEqual(changed, 0)
-        self.assertEqual(drift, [], f"Live repo CSS version / inline critical CSS drift: {drift[:10]}")
+        self.assertEqual(drift, [], f"Live repo CSS/analytics version / inline critical CSS drift: {drift[:10]}")
 
         workflow = (self.REPO_ROOT / ".github" / "workflows" / "static-site.yml").read_text(encoding="utf-8")
         self.assertIn(
@@ -2371,12 +2438,18 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             workflow,
             "static-site.yml must gate sync-css-versions.py --check",
         )
+        self.assertIn(
+            "node --test scripts/test_analytics_datalayer.mjs",
+            workflow,
+            "static-site.yml must gate test_analytics_datalayer.mjs",
+        )
 
         for generator in (
             "build-seo-pages.py",
             "build-home-watch-pages.py",
             "migrate-service-pages.py",
             "patch-policy-pages.py",
+            "inject-kg-analytics.py",
         ):
             src = (SCRIPT_DIR / generator).read_text(encoding="utf-8")
             self.assertIn("from asset_versions import", src, f"{generator} should import canonical asset_versions")
@@ -2385,6 +2458,16 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 src,
                 f"{generator} still hardcodes legacy header.min.css?v=20261005-nav",
             )
+            for legacy_analytics in (
+                "kg-analytics.js?v=20260912-lead",
+                "kg-analytics.js?v=20260823-analytics",
+                "kg-analytics.min.js?v=20261205-tier0",
+            ):
+                self.assertNotIn(
+                    legacy_analytics,
+                    src,
+                    f"{generator} still hardcodes legacy {legacy_analytics}",
+                )
 
 
 if __name__ == "__main__":

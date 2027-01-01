@@ -143,12 +143,20 @@ function createSandbox({
 
 test('canonical-redirect.js and includes.js do not duplicate-load when kg-analytics.min.js is already present', () => {
   const sb = createSandbox({
-    scriptsInDom: [{ src: '/JS/kg-analytics.min.js?v=20261205-tier0' }]
+    scriptsInDom: [{ src: '/JS/kg-analytics.min.js?v=20261226-datalayer' }]
   });
   vm.runInContext(CANONICAL_SRC, sb.ctx);
   assert.equal(sb.appendedScripts.length, 0, 'canonical-redirect must not inject second kg-analytics script');
   assert.ok(INCLUDES_SRC.includes('script[src*="kg-analytics."]'));
   assert.ok(INCLUDES_MIN_SRC.includes('script[src*="kg-analytics."]'));
+  for (const [label, src] of [
+    ['JS/canonical-redirect.js', CANONICAL_SRC],
+    ['JS/includes.js', INCLUDES_SRC],
+    ['JS/includes.min.js', INCLUDES_MIN_SRC]
+  ]) {
+    assert.ok(src.includes('/JS/kg-analytics.min.js?v=20261226-datalayer'), `${label} must target canonical minified kg-analytics version`);
+    assert.equal(src.includes('/JS/kg-analytics.js'), false, `${label} must not reference unminified /JS/kg-analytics.js`);
+  }
 });
 
 test('kg-analytics.js is idempotent if loaded twice and captures wbraid/gbraid/gclid/fbclid with 30d persistence', () => {
