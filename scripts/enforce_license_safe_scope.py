@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Guard only self-licensing claims. Do not strip fixture or fan offers.
+"""Guard public HTML against self-licensing or regulated plumbing/electrical claims.
 
-Owner policy (2026-09-12): Pinellas ceiling fans, light fixtures, switches,
-like-for-like outlets, and basic no-permit plumbing are Knight Group work.
-Never claim Knight Group is a licensed plumber, electrician, or GC.
-Hillsborough permit rules can be tighter — confirm on the estimate.
+Policy (AGENTS.md §2.6 & BBB Gate 2 cure): Knight Group Handyman Services LLC is
+'experienced, registered and insured' operating strictly within Florida's non-permitted
+<$2,500 handyman scope (F.S. 489.103(9) & 489.117(4)(a)1). Never claim or imply
+licensed plumbing, electrical, HVAC, roofing, or GC contracting.
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ from pathlib import Path
 
 def main() -> int:
     print(
-        "Fixture/fan/basic-plumbing offers stay. This guard only checks "
-        "that public HTML does not say Knight Group is licensed & insured."
+        "Verifying public HTML has zero self-licensing or regulated plumbing/electrical "
+        "titles, H1s, or credential claims."
     )
     result = runpy.run_path(str(Path(__file__).with_name("verify-licensed-wording.py")))
     return int(result.get("main", lambda: 0)())

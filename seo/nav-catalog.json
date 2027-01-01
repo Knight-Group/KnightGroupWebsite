@@ -26,22 +26,22 @@
       },
       {
         "id": "plumbing",
-        "label": "Fixture & Leak Repairs",
+        "label": "Fixture & Finish Scope",
         "links": [
-          { "label": "Fixture & Leak Repairs", "href": "/Services/plumbing-services" },
-          { "label": "Sink & Faucet Repair", "href": "/Services/sink-faucet-repair" },
-          { "label": "Faucet Replacement", "href": "/Services/faucet-replacement" },
-          { "label": "Toilet Repair", "href": "/Services/toilet-repair" },
-          { "label": "Garbage Disposal", "href": "/Services/garbage-disposal-replacement" },
-          { "label": "Shutoff Valve Repair", "href": "/Services/shutoff-valve-repair" },
-          { "label": "Drain Unclogging", "href": "/Services/drain-unclogging" }
+          { "label": "Kitchen & Bath Finish Scope", "href": "/Services/plumbing-services" },
+          { "label": "Sink Area Finish & Scope", "href": "/Services/sink-faucet-repair" },
+          { "label": "Faucet Area & Vanity Closeout", "href": "/Services/faucet-replacement" },
+          { "label": "Bath Finish & Toilet Scope", "href": "/Services/toilet-repair" },
+          { "label": "Under-Sink Cabinet & Scope", "href": "/Services/garbage-disposal-replacement" },
+          { "label": "Shutoff Access & Wall Closeout", "href": "/Services/shutoff-valve-repair" },
+          { "label": "Drain Area Finish & Scope", "href": "/Services/drain-unclogging" }
         ]
       },
       {
         "id": "electrical",
-        "label": "Fans, Lights & Swaps",
+        "label": "Mounting & Finish Scope",
         "links": [
-          { "label": "Fans, Lights & Swaps", "href": "/Services/electrical-work" }
+          { "label": "Mounting & Finish Scope", "href": "/Services/electrical-work" }
         ]
       },
       {
@@ -108,7 +108,7 @@
           { "label": "Instant Ballpark Estimator", "href": "/ballpark-estimator", "emphasis": true },
           { "label": "Handyman by the Hour", "href": "/pricing-handyman-by-the-hour" },
           { "label": "Flat Rate Handyman", "href": "/pricing-flat-rate-handyman" },
-          { "label": "Plumbing Repair Prices", "href": "/pricing-plumbing-repair-prices" }
+          { "label": "Fixture & Finish Pricing", "href": "/pricing-plumbing-repair-prices" }
         ]
       },
       {

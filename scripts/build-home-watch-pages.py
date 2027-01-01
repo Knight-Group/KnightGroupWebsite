@@ -138,7 +138,7 @@ CHECKLIST_FAQS = [
     ),
     (
         "Do you inspect the garage, HVAC drain, or breaker panel?",
-        "We observe what is visible and accessible without tools: garage door condition, an accessible condensate pan or drain if we can see it, appliance error lights, and whether power is on. We do not perform electrical work, mechanical service, or licensed inspections.",
+        "We observe what is visible and accessible without tools: garage door condition, an accessible condensate pan or drain if we can see it, appliance error lights, and whether power is on. We do not perform licensed electrical contracting, mechanical service, or licensed inspections.",
     ),
 ]
 

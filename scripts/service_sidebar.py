@@ -119,12 +119,12 @@ def render_service_sidebar(
         highlight_lines = [
             "No 2-hour minimums",
             "Transparent, upfront pricing",
-            "Registered and insured",
+            "Experienced, registered & insured",
             "Free written quotes from photos",
             "Local Safety Harbor business",
             "5.0 Google rating",
-            "+15 Years as Journeyman Plumber",
-            "+20 Years Property Management",
+            "15+ years residential repair experience",
+            "10+ years Florida property management",
             f"{county_name} coverage",
         ]
     highlights_items = "\n                                    ".join(

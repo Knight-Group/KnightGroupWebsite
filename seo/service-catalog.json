@@ -16,16 +16,16 @@
     },
     {
       "slug": "plumbing-services",
-      "name": "Fixture & Leak Repairs",
-      "serviceType": "Non-permitted fixture maintenance and repair",
-      "description": "Faucet, toilet, sink, shutoff, and fixture repairs on existing connections. Repipes, sewer mains, gas, and new rough-in are referred.",
+      "name": "Fixture & Finish Scope",
+      "serviceType": "Non-permitted kitchen and bath finish maintenance and licensed-plumber coordination",
+      "description": "Non-permitted caulking, vanity and cabinet repairs, drywall closeout, and licensed-plumber referral coordination in Pinellas County under Florida's $2,500 handyman scope.",
       "image": "services/plumbing-services.jpg"
     },
     {
       "slug": "electrical-work",
-      "name": "Fans, Lights & Device Swaps",
-      "serviceType": "Minor ceiling fan, light fixture, switch, and outlet swaps",
-      "description": "Ceiling fans, light fixtures, switches, and like-for-like outlet swaps on existing circuits. New circuits and panel work are referred.",
+      "name": "Mounting & Finish Scope",
+      "serviceType": "Non-electrical mounting, cover-plate swaps, finish closeout, and licensed-electrician coordination",
+      "description": "Non-electrical wall mounting, cover plates, bulbs, drywall closeout, and licensed-electrician referral coordination in Pinellas County under Florida's $2,500 handyman scope.",
       "image": "services/electrical-work.jpg"
     },
     {

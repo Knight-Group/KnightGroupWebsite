@@ -13,10 +13,10 @@ def build_trust_prose(defn: dict) -> str:
         return prose_block(
             [
                 defn["lead"],
-                "Most handyman ads say “we do plumbing.” Few can explain whether your leak is a failed gasket, a corroded shutoff, or the start of a repipe. Vince Knight spent <strong>15 years as a journeyman plumber</strong> before launching Knight Group — that trade background shapes how we diagnose fixture-level work, not a license claim.",
-                "Knight Group Handyman Services LLC is <strong>registered and insured</strong> in Florida. We are not a licensed plumbing contractor. Vince’s journeyman background shows up on faucet, toilet, sink, shutoff, and fixture work on existing connections. Opening walls, sewer mains, gas, and new rough-in are referred.",
-                "That honesty matters in Pinellas County homes: older shutoffs, mixed DIY history, and Florida humidity create jobs that look simple until someone opens the wall. Experience helps you get a straight answer before drywall is torn out or the wrong part is ordered.",
-                "See <a href=\"/Services/plumbing-services\">plumbing services</a>, read <a href=\"/handyman-scope-florida\">what handyman scope includes in Florida</a>, or <a href=\"/booking\">get a free written estimate</a> with photos of the problem area.",
+                "Many repair ads blur the line between handyman maintenance and state-licensed trade contracting. Co-owner Vince Knight brings <strong>15+ years of residential repair and field-service experience</strong> plus a decade in Florida property management — helping homeowners spot quickly whether an issue fits Florida’s non-permitted handyman scope (under $2,500) or requires a Florida-licensed plumber or electrician.",
+                "Knight Group Handyman Services LLC is <strong>experienced, registered, and insured</strong> in Florida (Sunbiz L24000528363). We are not a state-licensed plumbing, electrical, HVAC, roofing, or general contractor. We handle non-permitted finish and maintenance work — drywall patching, texture matching, painting, trim carpentry, interior doors, cabinets, caulking, screens, and non-wire mounting — and refer regulated plumbing and electrical connections to Florida-licensed contractors.",
+                "That honesty matters in Pinellas County homes: older water lines, mixed DIY history, and Florida humidity create jobs that look simple until someone opens a wall. Practical field experience helps you get a straight answer before drywall is cut or the wrong trade is dispatched.",
+                "See <a href=\"/Services/plumbing-services\">kitchen &amp; bath finish scope</a>, read <a href=\"/handyman-scope-florida\">what handyman scope includes in Florida</a>, or <a href=\"/booking\">get a free written estimate</a> with photos of the problem area.",
             ]
         )
     if slug == "rental-turnover-handyman":
@@ -24,7 +24,7 @@ def build_trust_prose(defn: dict) -> str:
             [
                 defn["lead"],
                 "Vince Knight managed Florida rental properties for roughly <strong>ten years</strong> before Knight Group — useful when you need move-in ready work on a deadline, not a homeowner-paced hobby project. One registered team can knock out mixed punch lists instead of coordinating four separate trades for small items.",
-                "Typical turnover scopes include door and hardware adjustments, drywall patches and touch-up paint, caulk refresh, blind and screen repairs, garbage disposal replacement, minor flooring transitions, and the “tenant broke it” items that stack up between leases.",
+                "Typical turnover scopes include door and hardware adjustments, drywall patches and touch-up paint, caulk refresh, blind and screen repairs, cabinet hinge and drawer fixes, minor flooring transitions, and the “tenant broke it” items that stack up between leases.",
                 "We work with individual landlords and small property managers across Safety Harbor, Clearwater, Dunedin, Palm Harbor, Largo, and nearby Pinellas communities. Share a unit address, photos, and your target ready date — we return a written estimate and confirm what fits handyman scope versus licensed trade work.",
                 "Pricing can be hourly for mixed lists or flat-rate for defined scopes. There is <a href=\"/pricing-no-2-hour-minimum\">no 2-hour minimum</a> on small jobs. See <a href=\"/Services/general-repairs\">general repairs</a> and <a href=\"/Services/painting-finishing\">painting &amp; finishing</a>, or <a href=\"/contact\">contact us</a> for multi-unit schedules.",
                 "To add <strong>Knight Group Handyman Services LLC</strong> as a recurring vendor — W-9, GL certificate, work-order photos — use the <a href=\"/property-manager-handyman\">property manager vendor page</a>. This page stays the vacant-unit punch list.",
@@ -34,12 +34,11 @@ def build_trust_prose(defn: dict) -> str:
         return prose_block(
             [
                 defn["lead"],
-                "Florida homeowners search “licensed handyman” constantly — but handyman businesses are typically <strong>registered and insured</strong>, not licensed plumbers, electricians, or general contractors. Knight Group is transparent about that distinction. Public claims on this site follow current <a href=\"https://www2.myfloridalicense.com/services-requiring-a-dbpr-license/\">DBPR consumer guidance</a>.",
-                "<strong>Knight Group handles</strong> drywall and finish work, interior paint, trim carpentry, interior door adjustment, screens and hardware, caulking, punch-list items, Home Watch observation, ceiling fans, light fixtures, switches, like-for-like outlets, plumbing fixtures on existing connections, and closeout after licensed trades finish.",
-                "<strong>Licensed trades are required</strong> for new circuits, panel work, whole-home rewires, repipes, sewer mains, gas lines, new rough-in, roofing repairs, new-window installation, structural additions, HVAC, and mold remediation of more than 10 square feet of contaminated material. Ceiling fans, light fixtures, switches, like-for-like outlets, and plumbing fixtures on existing connections are handyman work Knight Group performs.",
-                "<strong>Pinellas permit note:</strong> effective July 1, 2026, some projects under $7,500 can qualify for limited permit exemptions only with Building Official approval. A permit exemption is not a contractor-license exemption.",
-                "<strong>Hillsborough note:</strong> Fixture and fan work is quoted the same way when the job does not need a permit. Hillsborough permit rules can be tighter than Pinellas, so we confirm the county requirement on the written estimate.",
-                "Owner Vince Knight’s journeyman plumbing <em>experience</em> helps on diagnosis and honest routing; it does not replace a plumbing license. Read <a href=\"/plumber-background-handyman\">why that experience still matters</a>.",
+                "Florida homeowners search “licensed handyman” constantly — but handyman businesses operate as <strong>experienced, registered, and insured</strong> LLCs, not state-licensed plumbers, electricians, HVAC contractors, roofers, or general contractors. Knight Group operates strictly within Florida’s casual, minor handyman exemption under <strong>F.S. &sect; 489.103(9)</strong> and <strong>&sect; 489.117(4)(a)1</strong> (combined labor and materials strictly under <strong>$2,500</strong>, zero building permits) and follows <a href=\"https://www2.myfloridalicense.com/services-requiring-a-dbpr-license/\">DBPR consumer guidance</a>.",
+                "<strong>Knight Group handles</strong> drywall patching and texture matching, interior and exterior painting, trim and finish carpentry, interior door and hardware adjustments, small-area flooring and tile/grout repair, cabinet and shelving installation, caulking, window and door screen repair, non-wire wall mounting, furniture assembly, cover plates and bulbs, rental turnover punch lists, Pinellas Home Watch visual observation visits, and drywall/paint closeout after licensed trades finish.",
+                "<strong>Florida-licensed contractors are required</strong> for all regulated electrical contracting (panels, circuits, wiring, outlets, switches, hardwired fixtures, troubleshooting), regulated plumbing contracting (potable-water supply/drain connections, water heaters, repipes, sewer mains, gas lines), HVAC/refrigerant, roofing, structural framing, new-window or permitted exterior-door installation, mold remediation over 10 square feet, and any work requiring a building permit. We decline or refer those items upfront.",
+                "<strong>Aggregate cap &amp; county rules:</strong> Under F.S. &sect; 489.103(9), non-permitted handyman projects must remain strictly under $2,500 combined labor and materials, and larger projects are never split to evade limits. Pinellas, Hillsborough, and Pasco county rules are confirmed on every written estimate.",
+                "Co-owner Vince Knight’s 15+ years of residential repair and property-management background helps with clear scope triage and honest referrals; it never replaces a state trade license. Read <a href=\"/plumber-background-handyman\">why field experience and clear scope matter</a>.",
             ]
         )
     if slug == "hurricane-repair-handyman-pinellas":
@@ -168,7 +167,7 @@ def _property_manager_vendor_prose() -> str:
 <li>Pinellas vacant-house walkthroughs on <a href="/home-watch-pinellas">Home Watch</a> (observation and photos, not a repair ticket)</li>
 <li>Small commercial suites and offices when the work is the same handyman scope as a rental</li>
 </ul>
-<p>Related finish work: <a href="/Services/general-repairs">general repairs</a>, <a href="/Services/drywall-repair">drywall repair</a>, <a href="/Services/painting-finishing">painting and finishing</a>, <a href="/Services/doors-windows">doors and windows</a>. Fixture plumbing and fan installs: <a href="/plumber-background-handyman">journeyman plumbing background</a> and <a href="/Services/plumbing-services">plumbing services</a>.</p>
+<p>Related finish work: <a href="/Services/general-repairs">general repairs</a>, <a href="/Services/drywall-repair">drywall repair</a>, <a href="/Services/painting-finishing">painting and finishing</a>, <a href="/Services/doors-windows">doors and windows</a>. Scope boundaries and finish closeout: <a href="/plumber-background-handyman">field experience &amp; scope</a> and <a href="/Services/plumbing-services">fixture &amp; finish scope</a>.</p>
 
 <h2>What this vendor will not sign</h2>
 <p>In-wall plumbing, sewer mains, panel or new-circuit work, permitted additions, structural repairs, HVAC, and mold remediation over ten square feet are referred. Hillsborough permit rules can be tighter than Pinellas — we confirm on the estimate. We will tell you that instead of hoping the work order closes.</p>
@@ -191,19 +190,19 @@ def trust_faqs(slug: str) -> list[tuple[str, str]]:
         return [
             (
                 "Is Knight Group a licensed plumbing company?",
-                "No. Knight Group Handyman Services LLC is a registered and insured handyman business. Vince Knight has journeyman plumbing experience from his prior career, which informs fixture-level repairs — not a current plumbing contractor license.",
+                "No. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman business (Sunbiz L24000528363). We operate strictly within Florida's non-permitted handyman scope under $2,500 and never claim a state plumbing license.",
             ),
             (
-                "What plumbing work can an experienced handyman handle?",
-                "Typical handyman-scope work around water includes faucets, toilets, sinks, disposals, shutoffs, traps, and small leaks on existing connections. Opening walls, sewer mains, gas lines, and new rough-in need a licensed plumber.",
+                "What kitchen and bath tasks fit Florida handyman scope?",
+                "Non-permitted cosmetic and finish work under $2,500: tub/shower/countertop caulking, cabinet and vanity repairs, towel bars, toilet seats/lids, and drywall, texture, and paint closeout. Regulated plumbing connections, supply/drain lines, water heaters, and repipes are referred to a Florida-licensed plumber.",
             ),
             (
-                "Why does journeyman experience matter if you are not licensed now?",
-                "It speeds honest diagnosis — you hear sooner whether a job is a gasket, a valve, or a reason to call a licensed plumber, which saves time and bad tear-outs on Pinellas County homes.",
+                "Why does field experience matter if you refer licensed trades?",
+                "It gives you an honest answer upfront — you know immediately whether your project is a cosmetic finish repair we can quote in writing or a regulated trade issue that belongs with a Florida-licensed plumber or electrician.",
             ),
             (
-                "Do you serve Clearwater and Safety Harbor for plumbing handyman work?",
-                "Yes — Knight Group is based in Safety Harbor and serves Pinellas County communities including Clearwater, Dunedin, Palm Harbor, and Largo.",
+                "Do you serve Clearwater and Safety Harbor for finish repairs?",
+                "Yes — Knight Group is based in Safety Harbor and serves Pinellas County communities including Clearwater, Dunedin, Palm Harbor, and Largo for non-permitted handyman repairs.",
             ),
         ]
     if slug == "rental-turnover-handyman":
@@ -229,19 +228,19 @@ def trust_faqs(slug: str) -> list[tuple[str, str]]:
         return [
             (
                 "What registration and insurance does Knight Group carry?",
-                "Knight Group is registered and insured in Florida as a handyman services company. We are not licensed as a plumber, electrician, or general contractor — we are clear about that and refer licensed trades when required.",
+                "Knight Group Handyman Services LLC is experienced, registered (Sunbiz L24000528363), and insured ($1M/$2M GL) in Florida as a handyman services company. We are not a state-licensed plumber, electrician, HVAC contractor, roofer, or general contractor, and we refer licensed trades whenever required.",
             ),
             (
                 "What work does Knight Group quote as handyman scope?",
-                "Knight Group quotes drywall, paint, carpentry, interior doors, screens, hardware, caulking, punch-list work, ceiling fans, light fixtures, switches, outlets, and basic plumbing that does not need a permit. New circuits, panel work, in-wall plumbing, and sewer work are referred. We are not a licensed electrician, plumber, or general contractor.",
+                "Knight Group quotes non-permitted repairs strictly under Florida's $2,500 handyman cap (F.S. 489.103(9)): drywall patching and texture matching, painting, trim carpentry, interior doors and hardware, screens, cabinets, shelving, caulking, non-wire wall mounting, furniture assembly, and finish closeout. Regulated electrical, plumbing, HVAC, roofing, structural, and permitted work are referred to Florida-licensed contractors.",
             ),
             (
-                "When should I hire a licensed plumber instead of a handyman?",
-                "Opening walls, sewer mains, gas lines, new rough-in, and permit-sign-off jobs need a licensed plumber. Fixture plumbing on existing connections — faucets, toilets, sinks, disposals, shutoffs — is Knight Group work. We quote eligible finish work around a referred job.",
+                "When should I hire a licensed plumber or electrician instead of a handyman?",
+                "Hire a Florida-licensed plumber for potable-water supply/drain connections, water heaters, repipes, sewer mains, or gas lines, and a Florida-licensed electrician for wiring, circuits, panels, breakers, outlets, switches, hardwired fixtures, or electrical troubleshooting. Knight Group handles non-permitted drywall, cabinet, caulk, and paint closeout afterward.",
             ),
             (
-                "Does experience replace a license?",
-                "No. Experience helps with diagnosis and honest scope; it does not replace a license when Florida law or your insurance requires one. Knight Group refers out rather than overpromising.",
+                "Does experience replace a state contractor license?",
+                "No. Field experience helps with honest scope triage; it never replaces a license when Florida law or a building permit requires one. Knight Group declines or refers regulated trade work rather than overpromising.",
             ),
         ]
     if slug == "hurricane-repair-handyman-pinellas":
@@ -301,7 +300,7 @@ def trust_related_links(slug: str) -> list[tuple[str, str]]:
     ]
     if slug == "plumber-background-handyman":
         return [
-            ("/Services/plumbing-services", "Plumbing services"),
+            ("/Services/plumbing-services", "Fixture & finish scope"),
             ("/handyman-scope-florida", "Handyman scope in Florida"),
             *common,
         ]
@@ -330,7 +329,7 @@ def trust_related_links(slug: str) -> list[tuple[str, str]]:
             *common,
         ]
     return [
-        ("/plumber-background-handyman", "Journeyman plumbing experience"),
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/plumber-background-handyman", "Field experience & scope"),
+        ("/Services/plumbing-services", "Fixture & finish scope"),
         *common,
     ]

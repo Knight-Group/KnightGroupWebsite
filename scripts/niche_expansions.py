@@ -28,7 +28,7 @@ NICHE_BODY: dict[str, str] = {
 </ul>
 
 <h2>Why neighbors choose a local handyman company</h2>
-<p>Franchise dispatch lines and out-of-county contractors add delays when you only need practical repairs. Vince Knight brings journeyman plumbing experience and a decade of Florida property-management work — useful when a job touches water, occupied units, or tight move-out dates. You speak with the person who shows up.</p>
+<p>Franchise dispatch lines and out-of-county contractors add delays when you only need practical repairs. Vince Knight brings 15+ years of residential repair experience and a decade of Florida property-management work — useful when a job touches water, occupied units, or tight move-out dates. You speak with the person who shows up.</p>
 
 <h3>How to start a home repair request</h3>
 <p>Send photos through our <a href="/booking">booking form</a>, call <a href="tel:+18136493341">(813) 649-3341</a>, or browse the <a href="/galleries">project gallery</a> for local proof. We confirm scope, materials, and whether any item needs a licensed trade before scheduling.</p>
@@ -48,7 +48,7 @@ NICHE_BODY: dict[str, str] = {
 </ul>
 
 <h2>Stacking tasks to save setup time</h2>
-<p>Small does not mean rushed. We protect floors, label parts we remove, and leave work areas broom-clean. If your list mixes trades — for example a shutoff swap plus drywall and paint — we sequence the work so wet areas dry before finish coats.</p>
+<p>Small does not mean rushed. We protect floors, label parts we remove, and leave work areas broom-clean. If your list mixes trades — for example a cabinet repair plus drywall and paint — we sequence the work so wet areas dry before finish coats.</p>
 
 <h3>Pricing small jobs clearly</h3>
 <p>Defined scopes can be quoted flat-rate after photos. Open-ended “while you are here” lists may bill hourly with a published minimum visit. Compare options on our <a href="/pricing">pricing hub</a> or request a written number before we start.</p>
@@ -75,7 +75,7 @@ NICHE_BODY: dict[str, str] = {
 """,
     "sink-faucet-repair": """
 <h2>Sink and faucet repair in Clearwater and Pinellas County</h2>
-<p><strong>Sink repair in Clearwater</strong> and similar searches usually start with water pooling in the cabinet, a handle that never fully stops dripping, or a sprayer hose that splits under pressure. Owner Vince Knight carries journeyman plumbing experience on handyman-scope fixture work — we diagnose supply lines, traps, gaskets, and shutoffs before recommending a licensed plumber for repipe or permit jobs.</p>
+<p><strong>Sink repair in Clearwater</strong> and similar searches usually start with water pooling in the cabinet, a handle that never fully stops dripping, or a sprayer hose that splits under pressure. Co-owner Vince Knight brings 15+ years of residential repair experience to non-permitted finish work under Florida's $2,500 handyman cap — we diagnose supply lines, traps, gaskets, and shutoffs before recommending a licensed plumber for repipe or permit jobs.</p>
 
 <h3>Common sink and faucet issues we correct</h3>
 <ul>
@@ -87,10 +87,10 @@ NICHE_BODY: dict[str, str] = {
 </ul>
 
 <h2>When a sink repair needs a licensed plumber</h2>
-<p>Fixture plumbing on existing connections is everyday Knight Group work: faucets, toilets, sinks, disposals, showerheads, shutoffs, and traps. Repipes, sewer mains, gas, and new rough-in are referred. Closeout drywall and paint can stay with our crew.</p>
+<p>Knight Group handles non-permitted kitchen and bath finish work under Florida's $2,500 handyman cap (caulking, cabinet repairs, drywall/paint closeout); potable-water and drain plumbing are referred to Florida-licensed plumbers. Repipes, sewer mains, gas, and new rough-in are referred. Closeout drywall and paint can stay with our crew.</p>
 
 <h3>After the leak: drywall and cabinet drying</h3>
-<p>Many sink calls include swollen cabinet bottoms or stained drywall. Knight Group can patch and paint after plumbing stabilizes. See <a href="/Services/water-damage-repair">water damage repair</a>, <a href="/Services/faucet-replacement">faucet replacement</a>, and <a href="/pricing-plumbing-repair-prices">handyman plumbing prices</a>.</p>
+<p>Many sink calls include swollen cabinet bottoms or stained drywall. Knight Group can patch and paint after plumbing stabilizes. See <a href="/Services/water-damage-repair">water damage repair</a>, <a href="/Services/faucet-replacement">faucet replacement</a>, and <a href="/pricing-plumbing-repair-prices">kitchen &amp; bath finish pricing</a>.</p>
 """,
     "drywall-repair": """
 <h2>Drywall repair near me — patches that disappear in paint</h2>
@@ -163,10 +163,10 @@ NICHE_BODY: dict[str, str] = {
 </ul>
 
 <h2>Act fast to limit mold and swelling</h2>
-<p>Florida humidity accelerates swelling and microbial growth. Shut off the source, document for insurance if applicable, and get airflow on wet cavities. We can coordinate with your plumber or handle fixture-level shutoff swaps when that is the root cause.</p>
+<p>Florida humidity accelerates swelling and microbial growth. Shut off the source, document for insurance if applicable, and get airflow on wet cavities. We can coordinate with your plumber or handle the non-permitted cabinet, drywall, and paint closeout once a Florida-licensed plumber fixes the root cause.</p>
 
 <h3>Linked services</h3>
-<p>Explore <a href="/Services/emergency-services">emergency services</a> for active leaks, <a href="/Services/drywall-repair">drywall repair</a>, and <a href="/Services/plumbing-services">plumbing services</a> for fixture corrections.</p>
+<p>Explore <a href="/Services/emergency-services">emergency services</a> for active leaks, <a href="/Services/drywall-repair">drywall repair</a>, and <a href="/Services/plumbing-services">fixture &amp; finish scope</a> for fixture corrections.</p>
 """,
     "screen-door-repair": """
 <h2>Screen door repair built for Florida seasons</h2>
@@ -208,7 +208,7 @@ NICHE_BODY: dict[str, str] = {
 """,
     "faucet-replacement": """
 <h2>Faucet replacement on existing supply connections</h2>
-<p><strong>Faucet replacement handyman</strong> calls usually arrive with a box from the hardware store and a hope that nothing leaks on first use. Knight Group removes old faucets, cleans mounting surfaces, installs your new unit or one we supply, and pressure-tests hot and cold lines within handyman plumbing scope.</p>
+<p><strong>Faucet replacement handyman</strong> calls usually arrive with a box from the hardware store and a hope that nothing leaks on first use. Knight Group removes old faucets, cleans mounting surfaces, installs your new unit or one we supply, and pressure-tests hot and cold lines under Florida's non-permitted $2,500 handyman scope.</p>
 
 <h3>Kitchen and bath faucet scopes</h3>
 <ul>
@@ -223,7 +223,7 @@ NICHE_BODY: dict[str, str] = {
 <p>We run both valves, look for weeps at cartridges and hose connections, and confirm drains still align with tailpieces. If shutoffs fail during the swap, we quote <a href="/Services/shutoff-valve-repair">shutoff valve repair</a> before forcing old valves.</p>
 
 <h3>Related plumbing pages</h3>
-<p><a href="/Services/sink-faucet-repair">Sink &amp; faucet repair</a>, <a href="/Services/plumbing-services">plumbing services</a>, <a href="/pricing-plumbing-repair-prices">plumbing price guide</a>.</p>
+<p><a href="/Services/sink-faucet-repair">Sink &amp; faucet repair</a>, <a href="/Services/plumbing-services">fixture &amp; finish scope</a>, <a href="/pricing-plumbing-repair-prices">kitchen &amp; bath finish pricing</a>.</p>
 """,
     "toilet-repair": """
 <h2>Toilet repair and replacement within handyman scope</h2>
@@ -261,11 +261,11 @@ NICHE_BODY: dict[str, str] = {
 <p>Simple cord-and-plug swaps differ from new circuits or panel work — electrical beyond device replacement goes to a licensed electrician. If sink plumbing is brittle, we may recommend <a href="/Services/sink-faucet-repair">sink repair</a> or trap replacement in the same visit.</p>
 
 <h3>More plumbing help</h3>
-<p><a href="/Services/plumbing-services">Plumbing services</a>, <a href="/Services/faucet-replacement">faucet replacement</a>, <a href="/pricing-plumbing-repair-prices">fixture pricing</a>.</p>
+<p><a href="/Services/plumbing-services">Fixture &amp; finish scope</a>, <a href="/Services/faucet-replacement">faucet replacement</a>, <a href="/pricing-plumbing-repair-prices">fixture pricing</a>.</p>
 """,
     "shutoff-valve-repair": """
 <h2>Shutoff valve repair before a small drip becomes a flood</h2>
-<p>Corroded angle stops and multi-turn gate valves often fail the moment you need them most. Knight Group replaces shutoffs at fixtures — lavatories, toilets, dishwashers, and laundry trays — when connections are accessible and within handyman plumbing scope.</p>
+<p>Corroded angle stops and multi-turn gate valves often fail the moment you need them most. Knight Group replaces shutoffs at fixtures — lavatories, toilets, dishwashers, and laundry trays — when connections are accessible and under Florida's non-permitted $2,500 handyman scope.</p>
 
 <h3>Valve work we perform</h3>
 <ul>
@@ -280,7 +280,7 @@ NICHE_BODY: dict[str, str] = {
 <p>Emergency shutoffs during active leaks cause rushed cuts, torn drywall, and after-hours premiums. Scheduling valve replacement during calm conditions keeps control at the fixture and simplifies future faucet or toilet work.</p>
 
 <h3>Pair with fixture projects</h3>
-<p>Plan valve swaps alongside <a href="/Services/faucet-replacement">faucet replacement</a> or <a href="/Services/toilet-repair">toilet repair</a>. See <a href="/Services/plumbing-services">plumbing services</a> for the full fixture menu.</p>
+<p>Plan valve swaps alongside <a href="/Services/faucet-replacement">faucet replacement</a> or <a href="/Services/toilet-repair">toilet repair</a>. See <a href="/Services/plumbing-services">fixture &amp; finish scope</a> for the full fixture menu.</p>
 """,
     "drain-unclogging": """
 <h2>Drain unclogging within handyman scope</h2>
@@ -299,7 +299,7 @@ NICHE_BODY: dict[str, str] = {
 <p>Multiple fixtures backing up, sewage odors at the cleanout, or recurring clogs after camera evidence usually mean main-line work. We explain that clearly and can coordinate drywall or access panel restoration after licensed clearing.</p>
 
 <h3>Related pages</h3>
-<p><a href="/Services/toilet-repair">Toilet repair</a>, <a href="/Services/garbage-disposal-replacement">garbage disposal replacement</a>, <a href="/Services/plumbing-services">plumbing services</a>.</p>
+<p><a href="/Services/toilet-repair">Toilet repair</a>, <a href="/Services/garbage-disposal-replacement">garbage disposal replacement</a>, <a href="/Services/plumbing-services">fixture &amp; finish scope</a>.</p>
 """,
     "hole-in-wall-repair": """
 <h2>Hole in wall repair from impacts to outlet moves</h2>
@@ -558,7 +558,7 @@ NICHE_FAQ: dict[str, list[tuple[str, str]]] = {
         ("Do you serve Clearwater for carpentry services near me?", "Yes — Clearwater and the wider Pinellas County area are within our normal service routes."),
     ],
     "sink-faucet-repair": [
-        ("Can you fix a leaking sink in Clearwater?", "Yes — many leaks are failed supply lines, traps, or faucet seals. Knight Group serves Clearwater with fixture-level repairs within handyman plumbing scope."),
+        ("Can you fix a leaking sink in Clearwater?", "Yes — many leaks are failed supply lines, traps, or faucet seals. Knight Group serves Clearwater with fixture-level repairs under Florida's non-permitted $2,500 handyman scope."),
         ("Do I need a plumber for every sink leak?", "Not always. Accessible fixture and trap repairs often fit handyman scope. Repipes, hidden line failures, and permit work need a licensed plumber."),
         ("How much does sink repair cost locally?", "Price depends on access, parts, and whether shutoffs or supply lines must be replaced. We provide free written quotes from photos before work starts."),
         ("Can you repair kitchen and bathroom sinks?", "Yes — both are common. We test hot and cold lines and check drains after repairs."),
@@ -614,7 +614,7 @@ NICHE_FAQ: dict[str, list[tuple[str, str]]] = {
         ("Do you handle rental property trim damage?", "Yes — landlords often book baseboard and casing fixes between tenants."),
     ],
     "faucet-replacement": [
-        ("Can a handyman replace a kitchen faucet?", "Yes when connecting to existing shutoffs and sink openings within handyman plumbing scope."),
+        ("Can a handyman replace a kitchen faucet?", "Yes when connecting to existing shutoffs and sink openings under Florida's non-permitted $2,500 handyman scope."),
         ("Do I need to buy the faucet before you come?", "You may supply your own fixture or ask us to quote supply — specify when booking."),
         ("What if my shutoff valves fail during replacement?", "We quote shutoff replacement before proceeding — forcing old valves often causes bigger leaks."),
         ("Do you haul away the old faucet?", "Old fixtures are typically removed from the work area; disposal details can be noted in your estimate."),
@@ -639,7 +639,7 @@ NICHE_FAQ: dict[str, list[tuple[str, str]]] = {
     ],
     "shutoff-valve-repair": [
         ("Why replace shutoff valves before they leak?", "Frozen valves fail when you need them during a faucet or toilet swap — proactive replacement avoids emergency cuts and water damage."),
-        ("Can you replace angle stops under a sink?", "Yes when accessible and within handyman plumbing scope."),
+        ("Can you replace angle stops under a sink?", "Yes when accessible and under Florida's non-permitted $2,500 handyman scope."),
         ("Do you upgrade old gate valves to quarter-turn valves?", "Yes — quarter-turn ball valves are preferred for reliability at fixtures."),
         ("Will you replace supply lines at the same time?", "Often recommended when lines are stiff, corroded, or leaking at ferrules — included when quoted."),
         ("Is shutoff work included with faucet replacement?", "It can be bundled if valves are failing — mention concerns when booking."),
@@ -675,7 +675,7 @@ NICHE_FAQ: dict[str, list[tuple[str, str]]] = {
         ("Do you work in mobile home parks with entry rules?", "Yes — provide gate and parking details when booking so we arrive prepared."),
         ("Can you handle rental turnovers in mobile units?", "Yes — landlords often bundle fixture, door, and patch work between tenants."),
         ("Do you install skirting panels?", "Section replacements and access door adjustments are typical when compatible materials are available."),
-        ("Are plumbing repairs available in mobile homes?", "Fixture-level plumbing within handyman scope is available — main line work needs licensed plumbers."),
+        ("Does Knight Group perform licensed plumbing work in mobile homes?", "No. Knight Group handles non-permitted handyman repairs strictly under Florida's $2,500 cap and refers regulated plumbing work to Florida-licensed plumbers."),
     ],
     "custom-shelving": [
         ("Do you build custom closet shelving?", "Yes — rods, shelves, and layouts tailored to your closet dimensions are regular projects."),
@@ -769,7 +769,7 @@ NICHE_RELATED: dict[str, list[tuple[str, str]]] = {
         ("/Services/door-frame-repair", "Door frame repair"),
     ],
     "sink-faucet-repair": [
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/Services/plumbing-services", "Fixture &amp; finish scope"),
         ("/Services/faucet-replacement", "Faucet replacement"),
         ("/Services/shutoff-valve-repair", "Shutoff valve repair"),
         ("/Services/toilet-repair", "Toilet repair"),
@@ -795,7 +795,7 @@ NICHE_RELATED: dict[str, list[tuple[str, str]]] = {
     "water-damage-repair": [
         ("/Services/emergency-services", "Emergency services"),
         ("/Services/drywall-repair", "Drywall repair"),
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/Services/plumbing-services", "Fixture &amp; finish scope"),
         ("/Services/caulking-repair", "Caulking repair"),
     ],
     "screen-door-repair": [
@@ -811,31 +811,31 @@ NICHE_RELATED: dict[str, list[tuple[str, str]]] = {
         ("/Services/small-job-carpenter", "Small job carpenter"),
     ],
     "faucet-replacement": [
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/Services/plumbing-services", "Fixture &amp; finish scope"),
         ("/Services/sink-faucet-repair", "Sink & faucet repair"),
         ("/Services/shutoff-valve-repair", "Shutoff valves"),
         ("/Services/toilet-repair", "Toilet repair"),
     ],
     "toilet-repair": [
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/Services/plumbing-services", "Fixture &amp; finish scope"),
         ("/Services/drain-unclogging", "Drain unclogging"),
         ("/Services/shutoff-valve-repair", "Shutoff valve repair"),
         ("/Services/emergency-services", "Emergency services"),
     ],
     "garbage-disposal-replacement": [
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/Services/plumbing-services", "Fixture &amp; finish scope"),
         ("/Services/sink-faucet-repair", "Sink repair"),
         ("/Services/faucet-replacement", "Faucet replacement"),
         ("/Services/drain-unclogging", "Drain unclogging"),
     ],
     "shutoff-valve-repair": [
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/Services/plumbing-services", "Fixture &amp; finish scope"),
         ("/Services/faucet-replacement", "Faucet replacement"),
         ("/Services/toilet-repair", "Toilet repair"),
         ("/Services/sink-faucet-repair", "Sink & faucet repair"),
     ],
     "drain-unclogging": [
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/Services/plumbing-services", "Fixture &amp; finish scope"),
         ("/Services/toilet-repair", "Toilet repair"),
         ("/Services/garbage-disposal-replacement", "Garbage disposal"),
         ("/Services/sink-faucet-repair", "Sink repair"),
@@ -850,7 +850,7 @@ NICHE_RELATED: dict[str, list[tuple[str, str]]] = {
         ("/Services/general-repairs", "General repairs"),
         ("/Services/water-damage-repair", "Water damage repair"),
         ("/Services/doors-windows", "Doors & windows"),
-        ("/Services/plumbing-services", "Plumbing services"),
+        ("/Services/plumbing-services", "Fixture &amp; finish scope"),
     ],
     "mobile-home-repairs": [
         ("/Services/general-repairs", "General repairs"),

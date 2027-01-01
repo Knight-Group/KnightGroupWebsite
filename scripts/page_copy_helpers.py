@@ -89,16 +89,22 @@ def cta_lead(slug: str, h1: str, county_name: str = "Pinellas County") -> str:
 def scope_disclaimer_html(slug: str) -> str:
     if slug in PLUMBING_SCOPE_SLUGS or any(token in slug for token in ("plumb", "faucet", "toilet", "drain", "disposal", "shutoff", "sink")):
         body = (
-            "<strong>Plumbing scope:</strong> Knight Group replaces faucets, toilets, sinks, shutoffs, traps, "
-            "and other fixtures on existing connections. Vince Knight’s journeyman plumbing background informs that work. "
-            "We are not a licensed plumbing contractor. Opening walls, sewer mains, gas lines, and new rough-in are referred. "
+            "<strong>Florida handyman scope notice:</strong> Knight Group Handyman Services LLC is experienced, "
+            "registered, and insured for non-permitted kitchen and bath finish work (caulking, vanity and cabinet "
+            "repairs, drywall/texture/paint closeout, and visual documentation) strictly under Florida’s $2,500 "
+            "handyman cap (F.S. &sect; 489.103(9) &amp; &sect; 489.117(4)(a)1). We are not a state-licensed plumbing "
+            "contractor; regulated plumbing, potable-water supply/drain connections, water heaters, repipes, sewer "
+            "mains, and gas lines are referred to a Florida-licensed plumber. "
             "See <a href=\"/handyman-scope-florida\">handyman scope in Florida</a>."
         )
     elif slug in ELECTRICAL_SCOPE_SLUGS or "electrical" in slug:
         body = (
-            "<strong>Electrical scope:</strong> Knight Group hangs ceiling fans, swaps light fixtures, and replaces "
-            "switches and outlets on existing circuits. We are not a licensed electrician. New circuits, panel work, "
-            "aluminum wiring, and rewires are referred. See "
+            "<strong>Florida handyman scope notice:</strong> Knight Group Handyman Services LLC is experienced, "
+            "registered, and insured for non-electrical wall mounting, cover-plate and bulb swaps, battery "
+            "replacements, and drywall/texture/paint closeout strictly under Florida’s $2,500 handyman cap "
+            "(F.S. &sect; 489.103(9) &amp; &sect; 489.117(4)(a)1). We are not a state-licensed electrician; electrical "
+            "wiring, circuits, panels, breakers, outlets, switches, hardwired fixtures, and electrical troubleshooting "
+            "are referred to a Florida-licensed electrician. See "
             "<a href=\"/handyman-scope-florida\">handyman scope in Florida</a>."
         )
     elif slug == "emergency-services":
@@ -111,11 +117,12 @@ def scope_disclaimer_html(slug: str) -> str:
         )
     else:
         body = (
-            "<strong>Handyman scope notice:</strong> Knight Group is registered and insured for handyman-scope repairs, "
-            "including ceiling fans, fixtures, switches, outlets, and basic plumbing that does not need a permit. "
-            "Florida licenses new circuits, panel work, in-wall/sewer plumbing, gas, roofing, new-window "
-            "installation, structural additions, and mold remediation over 10 square feet. We identify that during the "
-            "estimate and refer licensed trades. Hillsborough permit rules can be tighter than Pinellas. "
+            "<strong>Handyman scope notice:</strong> Knight Group Handyman Services LLC is experienced, registered, "
+            "and insured for non-permitted handyman repairs strictly under Florida’s $2,500 aggregate cap "
+            "(F.S. &sect; 489.103(9) &amp; &sect; 489.117(4)(a)1) — drywall, paint, trim carpentry, interior doors, "
+            "screens, hardware, cabinets, caulking, and non-wire mounting. Florida licenses regulated electrical, "
+            "plumbing, HVAC, gas, roofing, new-window installation, structural additions, and mold remediation over "
+            "10 square feet; we identify those upfront and refer Florida-licensed contractors. "
             "See <a href=\"/handyman-scope-florida\">handyman scope in Florida</a>."
         )
     return f"""

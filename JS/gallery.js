@@ -309,8 +309,8 @@
                 var categories = (data.categories || [{ id: 'all', label: 'All projects' }]).map(function (category) {
                     var labels = {
                         all: 'All project photos',
-                        plumbing: 'Historical plumbing',
-                        'mold-remediation': 'Drywall / mold history'
+                        plumbing: 'Archived docs',
+                        'mold-remediation': 'Drywall / moisture history'
                     };
                     return { id: category.id, label: labels[category.id] || category.label };
                 });

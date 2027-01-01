@@ -14,6 +14,7 @@ Rules (per 2026-10-31-gallery-hub-linking-plan.md):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -24,6 +25,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from gallery_scope import is_regulated_gallery_group  # noqa: E402
 from io_guards import atomic_write_text  # noqa: E402
 
 ROOT = SCRIPT_DIR.parent
@@ -64,21 +66,33 @@ def load_manifest_titles() -> dict[str, str]:
     return titles
 
 
+def _historical_slug_label(slug: str) -> str:
+    m = re.search(r"-([0-9a-f]{7})-before-after$", slug)
+    ref = m.group(1) if m else hashlib.sha1(slug.encode("utf-8")).hexdigest()[:7]
+    return f"Historical project documentation (ref {ref}) — before & after"
+
+
 def resolve_title(slug: str, manifest_titles: dict[str, str]) -> str:
+    raw_title = ""
     if slug in manifest_titles:
-        return manifest_titles[slug]
-    page = GALLERY_DIR / f"{slug}.html"
-    if page.is_file():
-        raw = page.read_text(encoding="utf-8", errors="ignore")
-        m = TITLE_RE.search(raw)
-        if m:
-            t = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip()
-            t = re.sub(r"\s*\|\s*Knight Group.*$", "", t, flags=re.I).strip()
-            if t:
-                return t
-    clean = re.sub(r"-[0-9a-f]{7}-before-after$", "", slug)
-    clean = re.sub(r"-before-after$", "", clean)
-    return clean.replace("-", " ").strip().capitalize() + " — before & after"
+        raw_title = manifest_titles[slug]
+    else:
+        page = GALLERY_DIR / f"{slug}.html"
+        if page.is_file():
+            raw = page.read_text(encoding="utf-8", errors="ignore")
+            m = TITLE_RE.search(raw)
+            if m:
+                t = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip()
+                t = re.sub(r"\s*\|\s*Knight Group.*$", "", t, flags=re.I).strip()
+                if t:
+                    raw_title = t
+        if not raw_title:
+            clean = re.sub(r"-[0-9a-f]{7}-before-after$", "", slug)
+            clean = re.sub(r"-before-after$", "", clean)
+            raw_title = clean.replace("-", " ").strip().capitalize() + " — before & after"
+    if is_regulated_gallery_group({"id": slug, "title": raw_title}):
+        return _historical_slug_label(slug)
+    return raw_title
 
 
 def build_updated_html(original: str) -> tuple[str, int, int]:

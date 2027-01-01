@@ -21,7 +21,7 @@ NICHE_DETAIL: dict[str, str] = {
 <p>Pinellas County houses mix block, stucco, and wood-frame construction — each ages differently in salt air. Knight Group addresses the maintenance backlog that accumulates between major remodels.</p>
 <ul>
 <li>Interior wall and ceiling patches with texture-ready finishes</li>
-<li>Kitchen and bath fixture corrections within handyman plumbing scope</li>
+<li>Kitchen and bath caulking, cabinet repairs, and finish closeout under Florida's $2,500 handyman scope</li>
 <li>Interior and exterior door tuning, hardware, and weather seals</li>
 <li>Caulk renewal at tubs, windows, and lanai transitions</li>
 <li>Landlord punch lists spanning multiple rooms in one appointment</li>
@@ -43,14 +43,14 @@ NICHE_DETAIL: dict[str, str] = {
 <h3>Small jobs that deserve a professional finish</h3>
 <p>A “small job” still deserves sharp miter joints, leak-free connections, and clean caulk lines. We treat short scopes with the same surface protection and communication as multi-day punch lists.</p>
 <ul>
-<li>Single-fixture plumbing tweaks and supply line refreshes</li>
+<li>Kitchen &amp; bath caulk refresh, cabinet hardware, and trim touch-ups</li>
 <li>Hang mirrors, artwork, and flat-screen mounts on stud or anchor</li>
 <li>Replace torn window screens and sticky door closers</li>
 <li>Patch drywall scars left by removed anchors or old intercoms</li>
 <li>Swap door hardware, deadbolts, and passage sets on existing bores</li>
 <li>Install grab bars when blocking is already present or accessible</li>
 <li>Assemble flat-pack furniture and anchor tall units for stability</li>
-<li>Reset tripping GFCI devices and replace cover plates after paint</li>
+<li>Replace wall cover plates, light bulbs, and smoke-alarm batteries</li>
 </ul>
 
 <h3>Scheduling flexibility for busy households</h3>
@@ -88,8 +88,8 @@ NICHE_DETAIL: dict[str, str] = {
 <li>Soap dispenser holes leaking when unused ports are unsealed</li>
 </ul>
 
-<h3>Journeyman plumbing background on site</h3>
-<p>Owner Vince Knight spent fifteen years as a journeyman plumber before launching Knight Group. That experience shortens diagnostics on stubborn leaks and clarifies when Florida law requires a licensed plumber for your specific connection.</p>
+<h3>15+ years of residential repair experience</h3>
+<p>Co-owner Vince Knight brings 15+ years of residential repair experience before launching Knight Group. That experience shortens diagnostics on stubborn leaks and clarifies when Florida law requires a licensed plumber for your specific connection.</p>
 <p>Active leaks deserve a phone call — see <a href="/Services/emergency-services">emergency services</a> for same-day triage language.</p>
 """,
     "drywall-repair": """

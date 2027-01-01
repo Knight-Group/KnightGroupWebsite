@@ -7,7 +7,7 @@
     "phoneDisplay": "(813) 649-3341",
     "email": "nknight@knightgroup.com",
     "foundingDate": "2024",
-    "slogan": "Registered and insured handyman services in Safety Harbor and Tampa Bay"
+    "slogan": "Experienced, registered and insured handyman services in Safety Harbor and Tampa Bay"
   },
   "address": {
     "streetAddress": "1225 7th St S",
@@ -55,7 +55,7 @@
       "jobTitle": "Co-Owner & Field Operations Lead",
       "url": "https://www.knightgroup.com/about#vince-knight",
       "isPublicFounderRelationship": true,
-      "description": "Co-owner and Field Operations Lead of Knight Group Handyman Services LLC with journeyman plumbing experience and Florida property management background."
+      "description": "Co-owner and Field Operations Lead of Knight Group Handyman Services LLC with 15+ years of residential repair, field operations, and Florida property management background."
     },
     "ownershipCopy": "Knight Group is locally co-owned and centrally managed from Safety Harbor. Vince Knight serves as Co-Owner & Field Operations Lead, with vetted local field professionals dispatched according to scope, location and availability."
   },
@@ -85,8 +85,8 @@
     "globalPriceRange": null
   },
   "scopeRules": {
-    "electrical": "Ceiling fans, light fixtures, switches, and like-for-like outlet swaps on existing circuits. New circuits, panel work, and rewires are referred.",
-    "plumbing": "Faucet, toilet, sink, shutoff, and fixture repairs on existing connections. Repipes, sewer mains, gas, and new rough-in are referred to a licensed plumber.",
+    "electrical": "Non-electrical wall mounting, cover plates, bulbs, drywall closeout, and licensed-electrician coordination strictly under Florida's $2,500 handyman scope (F.S. 489.103(9)). Electrical wiring, circuits, panels, breakers, outlets, switches, hardwired fixtures, and troubleshooting are referred to a Florida-licensed electrician.",
+    "plumbing": "Non-permitted kitchen and bath finish work (caulking, cabinet and vanity repairs, drywall and paint closeout, visual documentation) strictly under Florida's $2,500 handyman scope (F.S. 489.103(9)). Regulated plumbing, potable-water supply/drain connections, water heaters, repipes, sewer mains, and gas lines are referred to a Florida-licensed plumber.",
     "doorsWindows": "Door adjustments, locks/hardware, screens, weatherstripping and eligible maintenance. Full window-unit and new exterior-door replacement is referred when licensed/permitted work is required.",
     "emergency": "During posted hours and after-hours callback when available. Not a 24/7 dispatch service. No guaranteed response time. Panel work, new circuits, sewer mains, HVAC, roofing and structural emergencies are referred to appropriately licensed trades.",
     "handymanExamples": [
@@ -95,8 +95,8 @@
       "caulk refresh",
       "screen repair",
       "shelving",
-      "ceiling fans and light fixtures",
-      "carpentry",
+      "trim and finish carpentry",
+      "non-wire wall mounting",
       "heavy-item handling"
     ]
   },

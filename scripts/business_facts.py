@@ -170,9 +170,9 @@ def write_entity_json_files() -> None:
         "worksFor": {"@id": f"{BASE}/#organization"},
         "knowsAbout": [
             "Handyman services",
-            "Plumbing-related diagnosis",
+            "Non-permitted fixture and hardware maintenance",
             "Drywall repair",
-            "Home renovations",
+            "Finish carpentry",
             "Property maintenance",
             "Pinellas County home repair",
         ],

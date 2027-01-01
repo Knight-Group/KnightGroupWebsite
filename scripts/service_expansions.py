@@ -2,30 +2,30 @@
 
 EXPANSIONS = {
     "plumbing-services": """
-<h2>Plumbing diagnosis in Clearwater and across Pinellas County</h2>
-<p>Search demand for sink leaks in Clearwater usually starts with water under the cabinet, a faucet that will not shut off, or a drain that will not clear. Knight Group is based in Safety Harbor. Owner Vince Knight has <strong>15 years of journeyman plumbing experience</strong> — that background shows up on fixture work, not as a plumbing contractor license.</p>
-<p>Faucets, toilets, sinks, disposals, shutoffs, traps, and small leaks on existing connections are everyday Knight Group work. Opening walls, sewer mains, gas lines, and new rough-in are referred.</p>
+<h2>Kitchen &amp; bath finish closeout across Pinellas County</h2>
+<p>Many Pinellas homeowners reach out after a leak under a cabinet, caulk failure at a tub or counter, or wall openings left behind after a licensed plumber finishes a pipe repair. Knight Group Handyman Services LLC is an <strong>experienced, registered, and insured</strong> Safety Harbor handyman company operating strictly within Florida's non-permitted $2,500 handyman scope (F.S. &sect; 489.103(9) &amp; &sect; 489.117(4)(a)1).</p>
+<p>We are <strong>not a state-licensed plumbing contractor</strong>. Regulated plumbing — potable-water supply and drain connections, faucets, toilets, valves, water heaters, repipes, sewer mains, and gas lines — is declined or referred to a Florida-licensed plumber.</p>
 
 <h3>What we handle vs. what we refer</h3>
 <ul>
-<li>Faucet, toilet, sink, disposal, shutoff, and trap repairs on existing connections</li>
-<li>Small leaks that do not need a permit or opening the wall</li>
-<li>Caulk, cabinet, drywall, texture, and paint closeout on the same visit</li>
-<li>Referral for in-wall plumbing, repipes, sewer, gas, and new rough-in</li>
+<li>Non-permitted cabinet, vanity floor, baseboard, and drywall closeout once moisture is stopped</li>
+<li>Silicone caulk refresh around tubs, showers, sinks, and backsplashes</li>
+<li>Texture matching, stain-blocking primer, and finish paint on the same visit</li>
+<li>Visual condition documentation and honest referral to Florida-licensed plumbers for regulated work</li>
 </ul>
 
-<h2>Experience without overclaiming a license</h2>
-<p>Vince’s trade background is why the first conversation is clearer. You hear sooner whether the job is a gasket, a valve, or a reason to call a licensed plumber. That honesty is the point of the <a href="/plumber-background-handyman">plumbing-experience page</a> and <a href="/handyman-scope-florida">Florida handyman scope</a>.</p>
+<h2>Clear scope without overclaiming a license</h2>
+<p>Co-owner Vince Knight brings 15+ years of residential repair and Florida property-management experience so you get an honest scope answer upfront — whether your project is a cosmetic finish repair we can quote in writing or a regulated plumbing job that needs a Florida-licensed plumber. See <a href="/plumber-background-handyman">field experience &amp; scope</a> and <a href="/handyman-scope-florida">Florida handyman scope</a>.</p>
 
 <h3>When to call Knight Group first</h3>
 <ul>
-<li>A faucet, toilet, sink, or disposal on an existing connection</li>
-<li>A rental turnover with mixed punch-list items plus a plumbing fixture</li>
-<li>A leak already damaged drywall and you need repair closeout afterward</li>
+<li>A leak has already been repaired by a licensed plumber and you need drywall, cabinet, trim, or paint closeout</li>
+<li>A rental turnover punch list needs caulk renewal, hardware fixes, doors, and paint under $2,500</li>
+<li>You want visual documentation and a written quote on non-permitted cosmetic repairs</li>
 </ul>
 
-<h2>Local plumbing questions in Safety Harbor and Clearwater</h2>
-<p>Describe the fixture, urgency, and address. We provide <a href="/booking">free written quotes from photos</a> for fixture plumbing and route permit or in-wall work to a licensed plumber.</p>
+<h2>Kitchen &amp; bath finish questions in Safety Harbor and Clearwater</h2>
+<p>Describe the finish damage, urgency, and address. We provide <a href="/booking">free written quotes from photos</a> for non-permitted handyman finish work under $2,500 and refer regulated plumbing work to Florida-licensed contractors.</p>
 <p>See also: <a href="/Services/emergency-services">urgent property-damage response</a>, <a href="/Services/general-repairs">general repairs</a> for drywall follow-up, and <a href="/pinellas-handyman">Pinellas coverage</a>.</p>
 """,
     "general-repairs": """
@@ -68,21 +68,20 @@ EXPANSIONS = {
 <p>Knight Group is registered and insured in Florida. Vince Knight serves as Co-Owner & Field Operations Lead, with vetted local field professionals dispatched from Safety Harbor. Browse the <a href="/galleries">project gallery</a> for local proof, or read reviews on our <a href="/about#about-reviews">about page</a>.</p>
 """,
     "electrical-work": """
-<h2>Fans, fixtures, switches — and when we refer</h2>
-<p>Homeowners call us to hang a fan, swap a light, or replace a dead outlet. That is everyday Knight Group work on existing circuits. We are not a licensed electrician.</p>
-<p>New circuits, panel work, aluminum wiring, and whole-home rewires are referred. A permit exemption is not a contractor-license exemption.</p>
+<h2>Non-electrical mounting, cover plates &amp; finish closeout</h2>
+<p>Knight Group Handyman Services LLC is an <strong>experienced, registered, and insured</strong> Safety Harbor handyman company — <strong>not a state-licensed electrician</strong>. We stay strictly within Florida's non-permitted $2,500 handyman scope (F.S. &sect; 489.103(9) &amp; &sect; 489.117(4)(a)1).</p>
+<p>All electrical wiring, circuits, breaker panels, outlets, switches, hardwired fixtures, ceiling fans tied to electrical boxes, and electrical troubleshooting require a Florida-licensed electrician and are declined or referred upfront.</p>
 
-<h3>What we will do</h3>
+<h3>What Knight Group handles (non-electrical scope)</h3>
 <ul>
-<li>Ceiling fan hanging and repair on existing, suitable boxes</li>
-<li>Light fixture swaps, ballast and fluorescent-to-LED upgrades</li>
-<li>Like-for-like outlet, switch, dimmer, and GFCI replacements</li>
-<li>Cover plates, bulbs, and troubleshooting that stays on the existing circuit</li>
-<li>Drywall, texture, and paint closeout after the electrical work</li>
+<li>Non-wire wall mounting for TVs, mirrors, shelving, soundbars, and curtain hardware</li>
+<li>Surface cable raceways, wall cover-plate swaps, light-bulb changes, and smoke-alarm batteries</li>
+<li>Drywall patching, texture matching, and paint closeout after a Florida-licensed electrician finishes</li>
+<li>Honest scope triage and referral to a Florida-licensed electrician when wiring is involved</li>
 </ul>
 
-<h2>What requires a licensed electrician</h2>
-<p>New homeruns, panel changes, aluminum wiring, and permitted electrical work need a licensed electrician. Pair with <a href="/Services/general-repairs">general repairs</a> when drywall or paint follows the install. Read <a href="/handyman-scope-florida">handyman scope in Florida</a>.</p>
+<h2>What requires a Florida-licensed electrician</h2>
+<p>Electrical panels, breakers, new circuits, outlets, switches, dimmers, GFCIs, hardwired lighting, ceiling fans, aluminum wiring, electrical troubleshooting, and permitted electrical contracting require a Florida-licensed electrician. Pair with <a href="/Services/general-repairs">general repairs</a> when drywall or paint follows the licensed install, or read <a href="/handyman-scope-florida">handyman scope in Florida</a>.</p>
 """,
     "carpentry-framing": """
 <h2>Carpentry services near you in Pinellas County</h2>

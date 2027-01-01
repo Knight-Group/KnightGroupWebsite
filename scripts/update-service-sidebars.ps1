@@ -70,12 +70,12 @@ foreach ($svc in $services) {
                                 <ul>
                                     <li>No 2-hour minimums</li>
                                     <li>Transparent, upfront pricing</li>
-                                    <li>Registered and insured</li>
+                                    <li>Experienced, registered &amp; insured</li>
                                     <li>Free written quotes from photos</li>
                                     <li>Local Safety Harbor business</li>
                                     <li>5.0 Google rating</li>
-                                    <li>+15 Years as Journeyman Plumber</li>
-                                    <li>+20 Years Property Management</li>
+                                    <li>15+ years residential repair experience</li>
+                                    <li>10+ years Florida property management</li>
                                     <li>Pinellas County coverage</li>
                                 </ul>
                             </div>

@@ -11,8 +11,12 @@ SKIP = {"legacy", "__pycache__", "scripts"}
 
 BANNED = [
     re.compile(r"licensed\s*&\s*insured", re.I),
+    re.compile(r"licensed\s+and\s+insured", re.I),
     re.compile(r"Licensed,\s*insured", re.I),
     re.compile(r"Is Knight Group licensed and insured", re.I),
+    re.compile(r"<title>[^<]*(?:Plumbing\s+Services|Electrical\s+Work|Journeyman\s+Plumber|Handyman\s+Plumbing)[^<]*</title>", re.I),
+    re.compile(r"<h1[^>]*>[^<]*(?:Plumbing\s+Services|Electrical\s+Work|Journeyman\s+Plumb|Handyman\s+plumbing)[^<]*</h1>", re.I),
+    re.compile(r"\+15\s+Years\s+as\s+Journeyman\s+Plumber", re.I),
 ]
 
 

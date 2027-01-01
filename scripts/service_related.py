@@ -44,22 +44,22 @@ NICHE_PARENT: dict[str, str] = {item["slug"]: item["parent"] for item in NICHE_S
 CORE_GEO_RELATED: list[tuple[str, str]] = [
     ("/Services/handyman", "Handyman services"),
     ("/Services/general-repairs", "General repairs"),
-    ("/Services/plumbing-services", "Plumbing services"),
+    ("/Services/plumbing-services", "Fixture & finish scope"),
     ("/Services/doors-windows", "Doors & windows"),
 ]
 
 # Fourth related service on combo pages when parent is already in the list above.
 PARENT_NICHE_EXTRAS: dict[str, tuple[str, str]] = {
-    "plumbing-services": ("/Services/faucet-replacement", "Faucet replacement planning"),
+    "plumbing-services": ("/Services/faucet-replacement", "Faucet area & vanity closeout"),
     "general-repairs": ("/Services/drywall-repair", "Drywall repair"),
     "handyman": ("/Services/small-jobs", "Small jobs"),
     "carpentry-framing": ("/Services/trim-repair", "Trim repair"),
     "painting-finishing": ("/Services/interior-painting", "Interior painting"),
     "doors-windows": ("/Services/door-adjustment", "Door adjustment"),
-    "electrical-work": ("/Services/electrical-work", "Electrical work"),
+    "electrical-work": ("/Services/electrical-work", "Mounting & finish scope"),
     "home-renovations": ("/Services/custom-projects", "Custom projects"),
     "emergency-services": ("/Services/emergency-services", "Emergency services"),
-    "custom-projects": ("/Services/carpentry-framing", "Carpentry & framing"),
+    "custom-projects": ("/Services/carpentry-framing", "Carpentry & trim"),
 }
 
 SAFE_RELATED_LABELS: dict[str, str] = {}
@@ -512,7 +512,7 @@ def combo_related_services(parent: str, niche_slug: str, service_label: str) -> 
 def pricing_related_services() -> list[tuple[str, str]]:
     return [
         ("/Services/handyman", "Handyman services"),
-        ("/Services/plumbing-services", "Plumbing assessment"),
+        ("/Services/plumbing-services", "Fixture & finish scope"),
         ("/Services/general-repairs", "General repairs"),
         ("/Services/emergency-services", "Emergency services"),
     ]

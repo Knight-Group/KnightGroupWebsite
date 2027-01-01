@@ -23,8 +23,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Standard visits are $150 for the first hour and $75 each additional hour, with no two-hour minimum. Defined Tampa scopes can be quoted as a flat rate after photos.",
         ),
         (
-            "Can Knight Group do plumbing or electrical work in Tampa?",
-            "Yes. Ceiling fans, light fixtures, switches, outlets, and basic plumbing (faucets, toilets, sinks, shutoffs) on existing connections are Knight Group work in Tampa. Opening walls, sewer mains, new circuits, and panel work are referred. We are not a licensed plumber or electrician. Hillsborough permit rules can be tighter than Pinellas, so we confirm the county requirement on the written estimate.",
+            "Does Knight Group perform licensed plumbing or electrical contracting in Tampa?",
+            "No. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company — not a licensed plumber, electrician, HVAC contractor, roofer, or general contractor. We handle non-permitted maintenance and finish work strictly under Florida's $2,500 handyman cap (drywall, paint, trim, doors, screens, cabinets, caulking, non-wire mounting, and finish closeout) and refer regulated plumbing, electrical, and permitted work to Florida-licensed contractors.",
         ),
         (
             "How soon can you reach Tampa?",
@@ -57,8 +57,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Standard visits are $150 for the first hour and $75 each additional hour, with no two-hour minimum. Defined Clearwater scopes can be quoted as a flat rate after photos.",
         ),
         (
-            "Can Knight Group do plumbing or electrical work in Clearwater?",
-            "Yes. Ceiling fans, light fixtures, switches, outlets, and basic plumbing (faucets, toilets, sinks, shutoffs) on existing connections are Knight Group work in Clearwater. Opening walls, sewer mains, new circuits, and panel work are referred. We are not a licensed plumber or electrician.",
+            "Does Knight Group perform licensed plumbing or electrical contracting in Clearwater?",
+            "No. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company — not a licensed plumber, electrician, HVAC contractor, roofer, or general contractor. We handle non-permitted maintenance and finish work strictly under Florida's $2,500 handyman cap (drywall, paint, trim, doors, screens, cabinets, caulking, non-wire mounting, and finish closeout) and refer regulated plumbing, electrical, and permitted work to Florida-licensed contractors.",
         ),
         (
             "How soon can you reach Clearwater?",
@@ -70,7 +70,7 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
         ),
         (
             "What kinds of jobs do you do in Clearwater?",
-            "Mostly repairs and small projects: drywall and texture, ceiling fans, faucets and toilets on existing connections, cabinet and door fixes, flooring patches after leaks, gutter downspout clogs, and punch lists. Recent Clearwater jobs include a kitchen floor repaired after a refrigerator leak and six ceiling fans replaced in one visit.",
+            "Non-permitted repairs and small projects strictly under Florida's $2,500 handyman scope: drywall patching and texture matching, interior doors and locksets, cabinet and trim fixes, caulking, window screens, flooring patches after leaks, gutter downspout clearing, and punch lists. Regulated plumbing and electrical jobs are referred to Florida-licensed contractors.",
         ),
         (
             "Who will come to my Clearwater home?",
@@ -91,8 +91,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Standard visits are $150 for the first hour and $75 each additional hour, with no two-hour minimum. Defined Pinellas Park scopes can be quoted as a flat rate after photos.",
         ),
         (
-            "Can Knight Group do plumbing or electrical work in Pinellas Park?",
-            "Yes. Ceiling fans, light fixtures, switches, outlets, and basic plumbing (faucets, toilets, sinks, shutoffs) on existing connections are Knight Group work in Pinellas Park. Opening walls, sewer mains, new circuits, and panel work are referred. We are not a licensed plumber or electrician.",
+            "Does Knight Group perform licensed plumbing or electrical contracting in Pinellas Park?",
+            "No. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company — not a licensed plumber, electrician, HVAC contractor, roofer, or general contractor. We handle non-permitted maintenance and finish work strictly under Florida's $2,500 handyman cap (drywall, paint, trim, doors, screens, cabinets, caulking, non-wire mounting, and finish closeout) and refer regulated plumbing, electrical, and permitted work to Florida-licensed contractors.",
         ),
         (
             "How soon can you reach Pinellas Park?",
@@ -126,7 +126,7 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
         ),
         (
             "Can you handle home repairs in Largo?",
-            "Yes. Typical Largo home repairs include drywall and ceiling patches, door and lock fixes, faucet and toilet work on existing connections, tub drain clogs, washer hookups, and yard gate repairs. Send photos so we can confirm the scope. Work that needs a licensed plumber, electrician, or contractor is referred.",
+            "Yes. Typical Largo home repairs under Florida's $2,500 handyman scope include drywall and ceiling patches, door and lock fixes, trim and cabinet repairs, caulking, window screens, and yard gate repairs. Send photos so we can confirm the scope. Work requiring a Florida-licensed plumber, electrician, or contractor is referred.",
         ),
         (
             "How much does a typical handyman visit cost in Largo?",
@@ -141,8 +141,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Yes. We patch and paint-ready finish ceiling and wall drywall after a leak or impact, once the source is fixed. A recent Largo visit was a water-stained ceiling that Vince skimmed and painted. Larger water-damage closeout is quoted from photos.",
         ),
         (
-            "Can Knight Group do plumbing or electrical work in Largo?",
-            "Yes. Ceiling fans, light fixtures, switches, outlets, and basic plumbing (faucets, toilets, sinks, shutoffs) on existing connections are Knight Group work in Largo. Opening walls, sewer mains, new circuits, and panel work are referred. We are not a licensed plumber or electrician.",
+            "Does Knight Group perform licensed plumbing or electrical contracting in Largo?",
+            "No. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company — not a licensed plumber, electrician, HVAC contractor, roofer, or general contractor. We handle non-permitted maintenance and finish work strictly under Florida's $2,500 handyman cap (drywall, paint, trim, doors, screens, cabinets, caulking, non-wire mounting, and finish closeout) and refer regulated plumbing, electrical, and permitted work to Florida-licensed contractors.",
         ),
         (
             "How soon can you reach Largo?",
@@ -163,8 +163,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Often yes — we sequence drying and finishing so patches do not flash under paint. Mention related rooms when you book.",
         ),
         (
-            "Are you licensed and insured?",
-            "Knight Group is registered and insured in Florida for handyman-scope work and refers licensed trades when required.",
+            "Are you registered and insured?",
+            "Yes. Knight Group Handyman Services LLC is experienced, registered, and insured in Florida for non-permitted handyman scope under $2,500, and refers Florida-licensed trades whenever regulated work or a permit is required.",
         ),
         (
             "How do I schedule?",
@@ -197,8 +197,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Yes, from photos and details. Send a short description and photos for a free written quote. We do not do free in-person estimate visits. Work starts after you sign the written estimate, and any on-site scope change is revised with you before extra work begins.",
         ),
         (
-            "Can Knight Group do plumbing or electrical work in Pinellas County?",
-            "Yes, within handyman scope on existing connections: ceiling fans, light fixtures, switches, like-for-like outlets, faucets, toilets, sinks, shutoffs, and traps. We are an experienced, registered, and insured handyman company — not a licensed plumber, electrician, HVAC contractor, roofer, or general contractor. Opening walls, sewer mains, new circuits, panels, and permitted work are referred.",
+            "Does Knight Group perform licensed plumbing or electrical contracting in Pinellas County?",
+            "No. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company — not a licensed plumber, electrician, HVAC contractor, roofer, or general contractor. We perform non-permitted maintenance and finish work strictly under Florida's $2,500 handyman cap (drywall, paint, trim, doors, screens, cabinets, caulking, non-wire mounting, and finish closeout) and refer regulated plumbing, electrical, and permitted work to Florida-licensed contractors.",
         ),
         (
             "What kinds of Pinellas County jobs have you actually completed?",
@@ -231,8 +231,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Standard visits are $150 for the first hour and $75 each additional hour, with no two-hour minimum. Defined St. Petersburg scopes can be quoted as a flat rate after photos.",
         ),
         (
-            "Can Knight Group do plumbing or electrical work in St. Petersburg?",
-            "Yes. Ceiling fans, light fixtures, switches, outlets, and basic plumbing (faucets, toilets, sinks, shutoffs) on existing connections are Knight Group work in St. Petersburg. Opening walls, sewer mains, new circuits, and panel work are referred. We are not a licensed plumber or electrician.",
+            "Does Knight Group perform licensed plumbing or electrical contracting in St. Petersburg?",
+            "No. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company — not a licensed plumber, electrician, HVAC contractor, roofer, or general contractor. We handle non-permitted maintenance and finish work strictly under Florida's $2,500 handyman cap (drywall, paint, trim, doors, screens, cabinets, caulking, non-wire mounting, and finish closeout) and refer regulated plumbing, electrical, and permitted work to Florida-licensed contractors.",
         ),
         (
             "How soon can you reach St. Petersburg?",
@@ -269,8 +269,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Standard visits are $150 for the first hour and $75 each additional hour, with no two-hour minimum. Defined Safety Harbor scopes can be quoted as a flat rate after photos.",
         ),
         (
-            "Can Knight Group do plumbing or electrical work in Safety Harbor?",
-            "Yes. Ceiling fans, light fixtures, switches, outlets, and basic plumbing (faucets, toilets, sinks, shutoffs) on existing connections are Knight Group work in Safety Harbor. Opening walls, sewer mains, new circuits, and panel work are referred. We are not a licensed plumber or electrician.",
+            "Does Knight Group perform licensed plumbing or electrical contracting in Safety Harbor?",
+            "No. Knight Group Handyman Services LLC is an experienced, registered, and insured Florida handyman company — not a licensed plumber, electrician, HVAC contractor, roofer, or general contractor. We handle non-permitted maintenance and finish work strictly under Florida's $2,500 handyman cap (drywall, paint, trim, doors, screens, cabinets, caulking, non-wire mounting, and finish closeout) and refer regulated plumbing, electrical, and permitted work to Florida-licensed contractors.",
         ),
         (
             "How soon can you reach Safety Harbor?",
@@ -311,8 +311,8 @@ GEO_FAQ: dict[str, list[tuple[str, str]]] = {
             "Often yes — we sequence drying and finishing so patches do not flash under paint. Mention related rooms when you book.",
         ),
         (
-            "Are you licensed and insured?",
-            "Knight Group is registered and insured in Florida for handyman-scope work and refers licensed trades when required.",
+            "Are you registered and insured?",
+            "Yes. Knight Group Handyman Services LLC is experienced, registered, and insured in Florida for non-permitted handyman scope under $2,500, and refers Florida-licensed trades whenever regulated work or a permit is required.",
         ),
         (
             "How do I schedule?",

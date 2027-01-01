@@ -191,10 +191,11 @@ def build_combo_body(combo_slug: str, city_name: str, city_slug: str, service_la
     service_link = f'<a href="/Services/{niche_slug}">{service_label}</a>'
     plumbing_topic = any(token in service_label.lower() for token in ("sink", "faucet", "toilet", "plumb", "drain", "disposal", "shutoff"))
     safe_plumbing_opening = (
-        f"Knight Group handles {city_name} {service_label} on existing connections — backed by Vince Knight's "
-        "journeyman plumbing experience — plus cabinet, caulk, drywall, texture, trim, and paint closeout. "
-        "We are an experienced, registered, and insured handyman team (not a licensed plumbing contractor); "
-        "opening walls, sewer mains, gas lines, and new rough-in are referred to a licensed plumber."
+        f"Knight Group handles non-permitted {city_name} kitchen and bath finish work under Florida's $2,500 "
+        "handyman cap (F.S. 489.103(9)) — cabinet and vanity repairs, caulk renewal, drywall, texture, trim, and "
+        "paint closeout. We are an experienced, registered, and insured handyman team (not a state-licensed "
+        "plumbing contractor); potable-water connections, supply/drain piping, water heaters, repipes, sewer mains, "
+        "and gas lines are referred to a Florida-licensed plumber."
     )
     opening = safe_plumbing_opening if plumbing_topic else (seo.get("opening") or profile["focus"])
     focus = profile["focus"]
@@ -321,7 +322,7 @@ def geo_faq_for_combo(combo_slug: str, city_name: str, service_label: str) -> li
             "Often yes — we sequence drying and finishing so patches do not flash under paint. Mention related rooms when you book.",
         ),
         (
-            "Are you licensed and insured?",
+            "Are you registered and insured?",
             "Knight Group is registered and insured in Florida for handyman-scope work and refers licensed trades when required.",
         ),
         (
