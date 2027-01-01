@@ -346,7 +346,7 @@ def render_page(slug: str, page_html: str) -> str:
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="../JS/canonical-redirect.js"></script>
+    <script src="/JS/canonical-redirect.js"></script>
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" type="image/png" sizes="32x32" href="../Images/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png">

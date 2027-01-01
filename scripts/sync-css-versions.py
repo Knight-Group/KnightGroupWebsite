@@ -125,6 +125,19 @@ NAV_MEGA_JS_SRC_RE = re.compile(
     r'src=(["\'])(?:\.\./|/)?JS/kg-nav-mega\.js(?:\?v=[^"\']*)?\1',
     re.IGNORECASE,
 )
+CANONICAL_REDIRECT_JS_SRC_RE = re.compile(
+    r'src=(["\'])(?:\.\./|/)?JS/canonical-redirect\.js(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
+HEADER_PRELOAD_LINK_RE = re.compile(
+    r'<link\b[^>]*\bhref=(["\'])[^"\']*header\.html(?:\?[^"\']*)?\1[^>]*>',
+    re.IGNORECASE,
+)
+META_REFRESH_RE = re.compile(
+    r'<meta\b[^>]*\bhttp-equiv=(["\'])refresh\1[^>]*>',
+    re.IGNORECASE,
+)
+HERO_FX_REF_RE = re.compile(r'CSS/hero-fx(?:\.min)?\.css', re.IGNORECASE)
 HEADER_INCLUDE_DIV_RE = re.compile(r'<div\b[^>]*\bid=(["\'])header-include\1', re.IGNORECASE)
 TURNSTILE_FORM_RE = re.compile(r'(?:data-kg-guard\b|kg-contact-turnstile)', re.IGNORECASE)
 REDESIGN_JS_SRC_RE = re.compile(
@@ -197,6 +210,10 @@ def sync_html_content(text: str) -> str:
         lambda m: f'src={m.group(1)}/JS/kg-nav-mega.js?v={NAV_MEGA_JS_VERSION}{m.group(1)}',
         updated,
     )
+    updated = CANONICAL_REDIRECT_JS_SRC_RE.sub(
+        lambda m: f'src={m.group(1)}/JS/canonical-redirect.js{m.group(1)}',
+        updated,
+    )
 
     def _replace_style(match: re.Match[str]) -> str:
         body = match.group(2)
@@ -245,6 +262,25 @@ def check_turnstile_guard_assets(rel_label: str, text: str) -> list[str]:
         issues.append(
             f"{rel_label}: Turnstile-guarded form page missing canonical /JS/kg-form-guard.js?v={TURNSTILE_JS_VERSION}"
         )
+    return issues
+
+
+def check_redirect_stub_and_preload_hygiene(rel_label: str, text: str) -> list[str]:
+    """Fail closed on stale static header.html preloads and bloated legacy redirect stubs."""
+    issues: list[str] = []
+    if HEADER_PRELOAD_LINK_RE.search(text):
+        issues.append(
+            f"{rel_label}: contains static <link> referencing header.html (partials are prefetched via JS with PARTIAL_HTML_VERSION)"
+        )
+    if META_REFRESH_RE.search(text) and not HEADER_INCLUDE_DIV_RE.search(text):
+        if "#header-include" in text or ".company-name" in text:
+            issues.append(
+                f"{rel_label}: redirect stub without #header-include must not embed unused header critical CSS"
+            )
+        if HERO_FX_REF_RE.search(text):
+            issues.append(
+                f"{rel_label}: redirect stub without #header-include must not preload/load hero-fx stylesheet"
+            )
     return issues
 
 
@@ -365,7 +401,7 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
         if updated != original:
             if check_only:
                 drift.append(
-                    f"{rel_label}: out-of-sync CSS/redesign/includes/analytics/turnstile/nav-mega asset version or inline critical header CSS"
+                    f"{rel_label}: out-of-sync CSS/redesign/includes/analytics/turnstile/nav-mega/canonical-redirect asset path or inline critical header CSS"
                 )
             else:
                 atomic_write_text(path, updated)
@@ -374,6 +410,7 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
         drift.extend(check_inline_critical_invariants(rel_label, final_text))
         drift.extend(check_header_include_assets(rel_label, final_text))
         drift.extend(check_turnstile_guard_assets(rel_label, final_text))
+        drift.extend(check_redirect_stub_and_preload_hygiene(rel_label, final_text))
 
     header_html = root / "header.html"
     if header_html.is_file():

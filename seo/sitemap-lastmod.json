@@ -8,16 +8,16 @@
   "sha256": "e9884dc6cc1d2ff3bc61baebcf9322b1f32a953f0de50191962db63fdf203bed"
  },
  "https://www.knightgroup.com/Services/carpentry-framing": {
-  "lastmod": "2026-12-31",
-  "sha256": "4b0b7e7a9002af97a5e3b8c63f61845daf85520056275b219a8629d190bebd97"
+  "lastmod": "2027-01-01",
+  "sha256": "0c576a4c467d6ba2861564140236c3bbe05ba9c58bd9f169db34f6313e2c0fa1"
  },
  "https://www.knightgroup.com/Services/caulking-repair": {
   "lastmod": "2026-12-31",
   "sha256": "acf125b96e726435d69ce70194e9d677d1cc53337a014c43c747e956af3957bb"
  },
  "https://www.knightgroup.com/Services/custom-projects": {
-  "lastmod": "2026-12-31",
-  "sha256": "5af7e58e0cf7031808e7f26702840a9e0620a1898e41734dc2a34828134ebc39"
+  "lastmod": "2027-01-01",
+  "sha256": "df3a0be0d96b3ef81389eb38583c3875271d378cc42b340fdbc3422b727cd505"
  },
  "https://www.knightgroup.com/Services/custom-shelving": {
   "lastmod": "2026-12-31",
@@ -32,8 +32,8 @@
   "sha256": "d2af863e2525dcbb8cf1df3559fdeb6ccd6d441cd89ab5df6cf84ac302a69b6f"
  },
  "https://www.knightgroup.com/Services/doors-windows": {
-  "lastmod": "2026-12-31",
-  "sha256": "1a4c8083c15bbdc141ac3046f7602a4d800639ddf4341092bec036ad844739a6"
+  "lastmod": "2027-01-01",
+  "sha256": "6eb7b613faddf46eacec1325bbf2e0358adca564e695ced9fd6d91f334e40286"
  },
  "https://www.knightgroup.com/Services/drain-unclogging": {
   "lastmod": "2026-12-31",
@@ -48,12 +48,12 @@
   "sha256": "614e9ce3c229a628dbc6abc475ac771297d1bc7f8ca194c473563775bc73cbc9"
  },
  "https://www.knightgroup.com/Services/electrical-work": {
-  "lastmod": "2026-12-31",
-  "sha256": "781b431466a43f026bcb7bb6ad0fd25646f4e9b68d379543b6f30fd751200e41"
+  "lastmod": "2027-01-01",
+  "sha256": "9ded62d1af5f066de6c83def535e2f2fe0b03b7f560f4f763b68fe2fa60f05da"
  },
  "https://www.knightgroup.com/Services/emergency-services": {
-  "lastmod": "2026-12-31",
-  "sha256": "f462c96f0d4b379036a4511d725ac271d3866b47c660488d23c4ba76609366a1"
+  "lastmod": "2027-01-01",
+  "sha256": "e1eb1bb2ca47b4c1cfe5fe968139de643dc69a613142c59b146fb60317f2713b"
  },
  "https://www.knightgroup.com/Services/faucet-replacement": {
   "lastmod": "2026-12-31",
@@ -64,20 +64,20 @@
   "sha256": "b0699ea77ecde2f419fe6a3925a68d1be528fb7417afe151cce57253b5ff310b"
  },
  "https://www.knightgroup.com/Services/general-repairs": {
-  "lastmod": "2026-12-31",
-  "sha256": "fa6a77c3f7fe0652601eb4f3cf1ac1d1bdef8963532cad9e9ffdfd2182870d0c"
+  "lastmod": "2027-01-01",
+  "sha256": "e9322abf6d28cf37d1c5539ad873378125d88a45b5d814c1c549f8b8f4d0ecf2"
  },
  "https://www.knightgroup.com/Services/handyman": {
-  "lastmod": "2026-12-31",
-  "sha256": "735fe35f44cce0afd7616f68a57e9eaf35cd741452047efa0081ddd767e5f43c"
+  "lastmod": "2027-01-01",
+  "sha256": "db7db33aeed5fa0c5688641a1406f13e22fd6906c8e23fcb0415f336ccc26078"
  },
  "https://www.knightgroup.com/Services/hole-in-wall-repair": {
   "lastmod": "2026-12-31",
   "sha256": "ffd123e4c27814cea0ea7833426ecf8a62901bb0fc55ae949c30d905c3bced7a"
  },
  "https://www.knightgroup.com/Services/home-renovations": {
-  "lastmod": "2026-12-31",
-  "sha256": "94203f7ddd9ce23ce9d392be96598d4aa2429135eb1035f4393a0005858b20ae"
+  "lastmod": "2027-01-01",
+  "sha256": "f2f3509fcfd873c5f06c7e9c288236ed51037f9ce922fc188a5b448779e987d0"
  },
  "https://www.knightgroup.com/Services/home-repair-near-me": {
   "lastmod": "2026-12-31",
@@ -92,12 +92,12 @@
   "sha256": "c7cbf9cd710a021375b771c92665e0a64295de83280aeb3e324fc44ea9e1d5ac"
  },
  "https://www.knightgroup.com/Services/painting-finishing": {
-  "lastmod": "2026-12-31",
-  "sha256": "db48bcf7c3cf067a5f6db30731f1056397349725cd625f545192f636d7dba2ce"
+  "lastmod": "2027-01-01",
+  "sha256": "665d67f0096eb3525b6719d8c9bc573c0848b0029afea700759b9843662d0bb6"
  },
  "https://www.knightgroup.com/Services/plumbing-services": {
-  "lastmod": "2026-12-31",
-  "sha256": "dd10b6966ed37d4189ac2b4bcaf9fdf1aa634d4ffb963a38fcad5302383850f5"
+  "lastmod": "2027-01-01",
+  "sha256": "990aae055cb4b3111fe0d17e2a14d0a1094999d2c1ff83c34f149a366851cea1"
  },
  "https://www.knightgroup.com/Services/screen-door-repair": {
   "lastmod": "2026-12-31",

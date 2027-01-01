@@ -2420,6 +2420,48 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         no_form = "<!DOCTYPE html><html><head><title>Policy</title></head><body><main>Text</main></body></html>"
         self.assertEqual(self.sync_mod.check_turnstile_guard_assets("PolicyPages/terms.html", no_form), [])
 
+    def test_canonical_redirect_normalization_and_redirect_stub_hygiene_guards(self) -> None:
+        relative_html = (
+            '<!DOCTYPE html><html><head>'
+            '<script src="../JS/canonical-redirect.js"></script>'
+            '<script src="JS/canonical-redirect.js?v=old"></script>'
+            "</head><body></body></html>"
+        )
+        synced = self.sync_mod.sync_html_content(relative_html)
+        self.assertEqual(synced.count('src="/JS/canonical-redirect.js"'), 2)
+        self.assertNotIn("../JS/canonical-redirect.js", synced)
+        self.assertNotIn("?v=old", synced)
+
+        bloated_stub = (
+            '<!DOCTYPE html><html><head>'
+            '<meta http-equiv="refresh" content="0; url=https://www.knightgroup.com/Services/custom-projects">'
+            '<link rel="preload" as="fetch" href="../header.html?v=20260530-social-cleanup" crossorigin>'
+            "<style>#header-include{min-height:96px}.company-name{color:#fff}</style>"
+            '<link rel="preload" as="style" href="/CSS/hero-fx.min.css">'
+            "</head><body><p>Redirecting...</p></body></html>"
+        )
+        stub_issues = self.sync_mod.check_redirect_stub_and_preload_hygiene(
+            "Services/handcraftedfurniture&resins.html", bloated_stub
+        )
+        self.assertEqual(len(stub_issues), 3)
+        self.assertTrue(any("header.html" in item for item in stub_issues))
+        self.assertTrue(any("header critical CSS" in item for item in stub_issues))
+        self.assertTrue(any("hero-fx" in item for item in stub_issues))
+
+        clean_stub = (
+            '<!DOCTYPE html><html><head>'
+            '<meta http-equiv="refresh" content="0; url=https://www.knightgroup.com/Services/custom-projects">'
+            '<script>window.location.replace("https://www.knightgroup.com/Services/custom-projects");</script>'
+            f'<script src="/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}"></script>'
+            "</head><body><p>Redirecting...</p></body></html>"
+        )
+        self.assertEqual(
+            self.sync_mod.check_redirect_stub_and_preload_hygiene(
+                "Services/handcraftedfurniture&resins.html", clean_stub
+            ),
+            [],
+        )
+
     def test_sync_all_check_mode_fails_closed_on_drift_and_passes_after_sync(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -2648,6 +2690,10 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         self.assertIn("from asset_versions import NAV_MEGA_JS_VERSION", build_nav_src)
         self.assertNotIn("20260622-seo-nav", build_nav_src)
         self.assertNotIn("20260624-mobile-submenu-fix", build_nav_src)
+
+        migrate_src = (SCRIPT_DIR / "migrate-service-pages.py").read_text(encoding="utf-8")
+        self.assertIn('src="/JS/canonical-redirect.js"', migrate_src)
+        self.assertNotIn("../JS/canonical-redirect.js", migrate_src)
 
         bump_inc_src = (SCRIPT_DIR / "bump-includes-version.py").read_text(encoding="utf-8")
         self.assertIn("from asset_versions import INCLUDES_JS_VERSION", bump_inc_src)
