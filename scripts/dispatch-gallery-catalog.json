@@ -7314,5 +7314,30 @@
     "photoBefore": 3,
     "photoProcess": 1,
     "photoAfter": 3
+  },
+  "before-after-knob-for-drawer-fd2f334.webp": {
+    "group": "knob-for-drawer-fd2f334-before-after",
+    "groupTitle": "Knob for drawer \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a knob for drawer job completed by Knight Group in St. Petersburg.",
+    "category": "general-repairs",
+    "serviceLink": "/Services/general-repairs",
+    "step": 1,
+    "title": "Knob for drawer before and after",
+    "description": "Before-and-after comparison from a knob for drawer job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "knob-for-drawer-fd2f334",
+    "source": "dispatch",
+    "cluster": "general",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "January 2027",
+    "workNotes": "Kitchen sink leak: Right side slip nut was missing a gasket installed proper gasket and tested. Both basket strainers were also leaking was able to take apart clean apply new puddy and reinstall no leaks; Patch hole in bedroom: With hot mud I patched hole in bedroom. Knocked flat then skim coated to blend. Area has been primed and paint has been purchased needs rolled in when primer dries and bid is accepted;\u2026",
+    "photoBefore": 1,
+    "photoProcess": 0,
+    "photoAfter": 1
   }
 }
