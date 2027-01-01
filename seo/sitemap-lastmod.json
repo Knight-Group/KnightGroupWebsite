@@ -213,7 +213,7 @@
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2027-01-01",
-  "sha256": "03571bd94599702728252f21357df95a91984adbf7b0b6fe2db8ac40f7dc201c"
+  "sha256": "93ae19d8f63c110e4c0024f4ffff91a268371f81b19455e5747cccdc0d21b728"
  },
  "https://www.knightgroup.com/gallery/2-panes-of-glass-8446432-before-after": {
   "lastmod": "2027-01-01",
@@ -372,12 +372,12 @@
   "sha256": "d84bc0a3024385d1d09b45a616fc99c8e98718f1607ce265385804191248438f"
  },
  "https://www.knightgroup.com/gallery/ceiling-fan-and-light-repair-c977b5e-before-after": {
-  "lastmod": "2026-12-31",
-  "sha256": "b9cf60a2a6c310312fe9851a1c27e1ec13db247d907203815b029defa7cfb764"
+  "lastmod": "2027-01-01",
+  "sha256": "9780e9ed07a9531856cd134302da769f66298ce35d527e0c867b09682651fc19"
  },
  "https://www.knightgroup.com/gallery/ceiling-fan-repair-1e73090-before-after": {
-  "lastmod": "2026-12-31",
-  "sha256": "a6e69b6198b3832a0be4bd7fbb58257e96eb9ec6e5b8b21ca30365a9564328f1"
+  "lastmod": "2027-01-01",
+  "sha256": "8d0fb67ef3c7967d160e6b6e929b503ff613796b0e037de780e8e62e6982a027"
  },
  "https://www.knightgroup.com/gallery/ceiling-water-staining-concern-d4a39ad-before-after": {
   "lastmod": "2027-01-01",
@@ -576,8 +576,8 @@
   "sha256": "de1b9dd40e44d84cc9c8f5ddf9c473593ae55902ca277f5d1487fe61e66d251c"
  },
  "https://www.knightgroup.com/gallery/fan-repair-57c8acf-before-after": {
-  "lastmod": "2026-12-31",
-  "sha256": "8d1282948172f0fedd889a02a36b748450f827863e6a8099afbba0564a1327ac"
+  "lastmod": "2027-01-01",
+  "sha256": "62fc67a1e6084b446a9f0a9461642fc6ce7758530b0337bfa04bae1db2dcd9b9"
  },
  "https://www.knightgroup.com/gallery/fence-and-garage-5544008-before-after": {
   "lastmod": "2026-12-31",
@@ -706,6 +706,10 @@
  "https://www.knightgroup.com/gallery/get-windows-to-open-and-secure-screens-6f74b01-before-after": {
   "lastmod": "2027-01-01",
   "sha256": "7c038127a46f223daaf835a74c3aa691c93b0e3d2a14572aff1f34c7b5c94b28"
+ },
+ "https://www.knightgroup.com/gallery/globes-and-bulbs-for-all-fans-facc282-before-after": {
+  "lastmod": "2027-01-01",
+  "sha256": "c33ae27fd373f941a0bac596a002d32d2a804349941c37824006a5444600a7ac"
  },
  "https://www.knightgroup.com/gallery/guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after": {
   "lastmod": "2027-01-01",
@@ -964,8 +968,8 @@
   "sha256": "d507603ed44a92c9f74a6b5d426aaf286b8f524c305a0b0ca09b483454256b47"
  },
  "https://www.knightgroup.com/gallery/noisy-bathroom-ceiling-fan-light-heater-4c3701f-before-after": {
-  "lastmod": "2026-12-31",
-  "sha256": "1c6c3e270c4dc597de61215d45599fc0d18dda96cab6dac0931285572707b77d"
+  "lastmod": "2027-01-01",
+  "sha256": "443e23c87ba8fa201385b60c3030c6b5f49c0a24d9366a283a3b52283a9f7def"
  },
  "https://www.knightgroup.com/gallery/office-flooring-and-quarter-round-instal-eb3403d-before-after": {
   "lastmod": "2026-12-31",
@@ -1148,8 +1152,8 @@
   "sha256": "4c8b5ba498574bf6ff2011d9828a6824603f4cd6d679e6c7da1752244626fcc4"
  },
  "https://www.knightgroup.com/gallery/repair-upstairs-fan-8c7bf88-before-after": {
-  "lastmod": "2026-12-31",
-  "sha256": "6715daeb6380b745f423b88350848c649c883bbea0c00a68736117e59fc6a808"
+  "lastmod": "2027-01-01",
+  "sha256": "c4f25350075ffb4651bdff195945177cffed4224e5f1d6b5cde589c9ace6b573"
  },
  "https://www.knightgroup.com/gallery/repair-wall-and-add-wall-protection-b0d3de5-before-after": {
   "lastmod": "2027-01-01",
