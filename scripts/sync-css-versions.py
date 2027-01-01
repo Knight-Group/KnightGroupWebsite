@@ -21,8 +21,11 @@ from asset_versions import (  # noqa: E402
     ANALYTICS_JS_VERSION,
     HEADER_CSS_VERSION,
     INCLUDES_JS_VERSION,
+    NAV_MEGA_JS_VERSION,
+    PARTIAL_HTML_VERSION,
     REDESIGN_CSS_VERSION,
     REDESIGN_JS_VERSION,
+    TURNSTILE_JS_VERSION,
 )
 from io_guards import atomic_write_text  # noqa: E402
 
@@ -110,7 +113,20 @@ ANALYTICS_JS_SRC_RE = re.compile(
     r'src=(["\'])(?:\.\./|/)?JS/kg-analytics(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
     re.IGNORECASE,
 )
+SITE_CONFIG_JS_SRC_RE = re.compile(
+    r'src=(["\'])(?:\.\./|/)?JS/kg-site-config\.js(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
+FORM_GUARD_JS_SRC_RE = re.compile(
+    r'src=(["\'])(?:\.\./|/)?JS/kg-form-guard\.js(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
+NAV_MEGA_JS_SRC_RE = re.compile(
+    r'src=(["\'])(?:\.\./|/)?JS/kg-nav-mega\.js(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
 HEADER_INCLUDE_DIV_RE = re.compile(r'<div\b[^>]*\bid=(["\'])header-include\1', re.IGNORECASE)
+TURNSTILE_FORM_RE = re.compile(r'(?:data-kg-guard\b|kg-contact-turnstile)', re.IGNORECASE)
 REDESIGN_JS_SRC_RE = re.compile(
     r'src=(["\'])(?:\.\./|/)?JS/kg-redesign(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
     re.IGNORECASE,
@@ -169,6 +185,18 @@ def sync_html_content(text: str) -> str:
         lambda m: f'src={m.group(1)}/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}{m.group(1)}',
         updated,
     )
+    updated = SITE_CONFIG_JS_SRC_RE.sub(
+        lambda m: f'src={m.group(1)}/JS/kg-site-config.js?v={TURNSTILE_JS_VERSION}{m.group(1)}',
+        updated,
+    )
+    updated = FORM_GUARD_JS_SRC_RE.sub(
+        lambda m: f'src={m.group(1)}/JS/kg-form-guard.js?v={TURNSTILE_JS_VERSION}{m.group(1)}',
+        updated,
+    )
+    updated = NAV_MEGA_JS_SRC_RE.sub(
+        lambda m: f'src={m.group(1)}/JS/kg-nav-mega.js?v={NAV_MEGA_JS_VERSION}{m.group(1)}',
+        updated,
+    )
 
     def _replace_style(match: re.Match[str]) -> str:
         body = match.group(2)
@@ -193,6 +221,30 @@ def check_header_include_assets(rel_label: str, text: str) -> list[str]:
         issues.append(f"{rel_label}: #header-include page missing canonical /JS/kg-redesign.min.js script (required for desktop kgFitHeaderNav)")
     if not INCLUDES_JS_SRC_RE.search(text):
         issues.append(f"{rel_label}: #header-include page missing /JS/includes.min.js script")
+    return issues
+
+
+def check_turnstile_guard_assets(rel_label: str, text: str) -> list[str]:
+    """Ensure every public HTML page with a Turnstile-guarded form loads canonical site-config and form-guard JS."""
+    if not TURNSTILE_FORM_RE.search(text):
+        return []
+    issues: list[str] = []
+    expected_site_config = re.compile(
+        rf'src=(["\'])/JS/kg-site-config\.js\?v={re.escape(TURNSTILE_JS_VERSION)}\1',
+        re.IGNORECASE,
+    )
+    expected_form_guard = re.compile(
+        rf'src=(["\'])/JS/kg-form-guard\.js\?v={re.escape(TURNSTILE_JS_VERSION)}\1',
+        re.IGNORECASE,
+    )
+    if not expected_site_config.search(text):
+        issues.append(
+            f"{rel_label}: Turnstile-guarded form page missing canonical /JS/kg-site-config.js?v={TURNSTILE_JS_VERSION}"
+        )
+    if not expected_form_guard.search(text):
+        issues.append(
+            f"{rel_label}: Turnstile-guarded form page missing canonical /JS/kg-form-guard.js?v={TURNSTILE_JS_VERSION}"
+        )
     return issues
 
 
@@ -221,6 +273,7 @@ def check_includes_runtime(root: Path = ROOT) -> list[str]:
     expected_header = f"/CSS/header.min.css?v={HEADER_CSS_VERSION}"
     expected_redesign = f"/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}"
     expected_analytics = f"/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}"
+    expected_nav_mega = f"/JS/kg-nav-mega.js?v={NAV_MEGA_JS_VERSION}"
 
     includes_js = root / "JS" / "includes.js"
     if includes_js.is_file():
@@ -229,6 +282,16 @@ def check_includes_runtime(root: Path = ROOT) -> list[str]:
             issues.append(f"JS/includes.js: headerVersion does not match {HEADER_CSS_VERSION}")
         if f"motionVersion = '{REDESIGN_CSS_VERSION}'" not in src and f'motionVersion = "{REDESIGN_CSS_VERSION}"' not in src:
             issues.append(f"JS/includes.js: motionVersion does not match {REDESIGN_CSS_VERSION}")
+        if f"navVersion = '{NAV_MEGA_JS_VERSION}'" not in src and f'navVersion = "{NAV_MEGA_JS_VERSION}"' not in src:
+            issues.append(f"JS/includes.js: navVersion does not match {NAV_MEGA_JS_VERSION}")
+        if "/JS/kg-nav-mega.js?v=" not in src:
+            issues.append("JS/includes.js: missing /JS/kg-nav-mega.js?v= loader")
+        if f"partialVersion = '{PARTIAL_HTML_VERSION}'" not in src and f'partialVersion = "{PARTIAL_HTML_VERSION}"' not in src:
+            issues.append(f"JS/includes.js: partialVersion does not match {PARTIAL_HTML_VERSION}")
+        if f"includeVersion = '{PARTIAL_HTML_VERSION}'" not in src and f'includeVersion = "{PARTIAL_HTML_VERSION}"' not in src:
+            issues.append(f"JS/includes.js: includeVersion does not match {PARTIAL_HTML_VERSION}")
+        if f"var version = '{PARTIAL_HTML_VERSION}'" not in src and f'var version = "{PARTIAL_HTML_VERSION}"' not in src:
+            issues.append(f"JS/includes.js: early partial prefetch version does not match {PARTIAL_HTML_VERSION}")
         if "kg-redesign.min.css" not in src:
             issues.append("JS/includes.js: ensureKgMotionAssets does not check/load kg-redesign.min.css")
         if expected_analytics not in src:
@@ -245,6 +308,12 @@ def check_includes_runtime(root: Path = ROOT) -> list[str]:
             issues.append(f"JS/includes.min.js: missing {expected_header}")
         if expected_redesign not in min_src:
             issues.append(f"JS/includes.min.js: missing {expected_redesign}")
+        if expected_nav_mega not in min_src:
+            issues.append(f"JS/includes.min.js: missing {expected_nav_mega}")
+        if min_src.count(PARTIAL_HTML_VERSION) < 3:
+            issues.append(
+                f"JS/includes.min.js: expected >=3 occurrences of partial version {PARTIAL_HTML_VERSION}"
+            )
         if 'link[href*="kg-redesign.min.css"]' not in min_src and "link[href*='kg-redesign.min.css']" not in min_src:
             issues.append("JS/includes.min.js: ensureKgMotionAssets missing kg-redesign.min.css selector")
         if expected_analytics not in min_src:
@@ -263,6 +332,12 @@ def check_includes_runtime(root: Path = ROOT) -> list[str]:
             issues.append("JS/canonical-redirect.js: references unminified /JS/kg-analytics.js")
     else:
         issues.append("JS/canonical-redirect.js: file missing")
+
+    header_html = root / "header.html"
+    if header_html.is_file():
+        header_src = header_html.read_text(encoding="utf-8")
+        if "kg-nav-mega.js" in header_src and expected_nav_mega not in header_src:
+            issues.append(f"header.html: missing canonical {expected_nav_mega}")
 
     return issues
 
@@ -289,13 +364,30 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
         updated = sync_html_content(original)
         if updated != original:
             if check_only:
-                drift.append(f"{rel_label}: out-of-sync CSS/redesign/includes/analytics asset version or inline critical header CSS")
+                drift.append(
+                    f"{rel_label}: out-of-sync CSS/redesign/includes/analytics/turnstile/nav-mega asset version or inline critical header CSS"
+                )
             else:
                 atomic_write_text(path, updated)
                 changed += 1
         final_text = original if check_only else updated
         drift.extend(check_inline_critical_invariants(rel_label, final_text))
         drift.extend(check_header_include_assets(rel_label, final_text))
+        drift.extend(check_turnstile_guard_assets(rel_label, final_text))
+
+    header_html = root / "header.html"
+    if header_html.is_file():
+        header_original = header_html.read_text(encoding="utf-8")
+        header_updated = NAV_MEGA_JS_SRC_RE.sub(
+            lambda m: f'src={m.group(1)}/JS/kg-nav-mega.js?v={NAV_MEGA_JS_VERSION}{m.group(1)}',
+            header_original,
+        )
+        if header_updated != header_original:
+            if check_only:
+                drift.append(f"header.html: out-of-sync /JS/kg-nav-mega.js version (expected {NAV_MEGA_JS_VERSION})")
+            else:
+                atomic_write_text(header_html, header_updated)
+                changed += 1
 
     drift.extend(check_includes_runtime(root))
     return changed, drift
@@ -327,17 +419,19 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check:
         print(
-            f"OK: {len(iter_public_html_files(ROOT))} public HTML files (+ auxiliary) and JS runtime "
+            f"OK: {len(iter_public_html_files(ROOT))} public HTML files (+ auxiliary/partials) and JS runtime "
             f"in sync (header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, "
             f"redesign_js={REDESIGN_JS_VERSION}, includes={INCLUDES_JS_VERSION}, "
-            f"analytics={ANALYTICS_JS_VERSION})."
+            f"analytics={ANALYTICS_JS_VERSION}, turnstile={TURNSTILE_JS_VERSION}, "
+            f"nav_mega={NAV_MEGA_JS_VERSION}, partial={PARTIAL_HTML_VERSION})."
         )
     else:
         print(
             f"Synced {changed} HTML file(s) "
             f"(header={HEADER_CSS_VERSION}, redesign={REDESIGN_CSS_VERSION}, "
             f"redesign_js={REDESIGN_JS_VERSION}, includes={INCLUDES_JS_VERSION}, "
-            f"analytics={ANALYTICS_JS_VERSION})."
+            f"analytics={ANALYTICS_JS_VERSION}, turnstile={TURNSTILE_JS_VERSION}, "
+            f"nav_mega={NAV_MEGA_JS_VERSION}, partial={PARTIAL_HTML_VERSION})."
         )
     return 0
 

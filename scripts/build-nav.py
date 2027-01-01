@@ -6,9 +6,17 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from asset_versions import NAV_MEGA_JS_VERSION  # noqa: E402
+from io_guards import atomic_write_text  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 HEADER = ROOT / "header.html"
 CATALOG = ROOT / "seo" / "nav-catalog.json"
 MARKER_START = "<!-- KG-NAV-BUILD:START -->"
@@ -208,14 +216,22 @@ def patch_header(catalog: dict) -> None:
             flags=re.S,
         )
 
-    if "kg-nav-mega.js" not in text:
+    nav_mega_src = f"/JS/kg-nav-mega.js?v={NAV_MEGA_JS_VERSION}"
+    if "kg-nav-mega.js" in text:
+        text = re.sub(
+            r'src=(["\'])(?:\.\./|/)?JS/kg-nav-mega\.js(?:\?v=[^"\']*)?\1',
+            lambda m: f"src={m.group(1)}{nav_mega_src}{m.group(1)}",
+            text,
+            flags=re.I,
+        )
+    else:
         text = text.replace(
             "</nav><script>",
-            '</nav><script src="/JS/kg-nav-mega.js?v=20260622-seo-nav" defer></script><script>',
+            f'</nav><script src="{nav_mega_src}" defer></script><script>',
             1,
         )
 
-    HEADER.write_text(text, encoding="utf-8")
+    atomic_write_text(HEADER, text)
     print(f"Updated {HEADER.relative_to(ROOT)}")
 
 

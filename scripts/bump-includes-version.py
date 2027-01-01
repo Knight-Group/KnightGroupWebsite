@@ -2,11 +2,18 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from asset_versions import INCLUDES_JS_VERSION  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 PAT = re.compile(r"/JS/includes\.min\.js\?v=[^\"']+")
-NEW = "/JS/includes.min.js?v=20260701-unified-includes"
+NEW = f"/JS/includes.min.js?v={INCLUDES_JS_VERSION}"
 
 
 def main() -> int:

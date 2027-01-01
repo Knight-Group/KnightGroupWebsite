@@ -2283,6 +2283,9 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             '<script src="../JS/kg-redesign.min.js?v=20260622-compact-buttons" defer></script>'
             '<script src="/JS/kg-analytics.js?v=20260912-lead"></script>'
             '<script src="../JS/kg-analytics.min.js?v=20261205-tier0" defer></script>'
+            '<script src="/JS/kg-site-config.js" defer></script>'
+            '<script src="../JS/kg-form-guard.js?v=20261219-tier0" defer></script>'
+            '<script src="/JS/kg-nav-mega.js?v=20260624-mobile-submenu-fix" defer></script>'
             "</head><body></body></html>"
         )
         synced = self.sync_mod.sync_html_content(sample_index)
@@ -2305,6 +2308,20 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             f'<script src="/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}" defer></script>',
             synced,
         )
+        self.assertIn(
+            f'<script src="/JS/kg-site-config.js?v={self.versions_mod.TURNSTILE_JS_VERSION}" defer></script>',
+            synced,
+        )
+        self.assertIn(
+            f'<script src="/JS/kg-form-guard.js?v={self.versions_mod.TURNSTILE_JS_VERSION}" defer></script>',
+            synced,
+        )
+        self.assertIn(
+            f'<script src="/JS/kg-nav-mega.js?v={self.versions_mod.NAV_MEGA_JS_VERSION}" defer></script>',
+            synced,
+        )
+        self.assertNotIn("kg-form-guard.js?v=20261219-tier0", synced)
+        self.assertNotIn("kg-nav-mega.js?v=20260624-mobile-submenu-fix", synced)
         self.assertNotIn("/JS/kg-analytics.js", synced)
         self.assertNotIn("kg-analytics.min.js?v=20261205-tier0", synced)
         self.assertNotIn("kg-redesign.min.css?v=20261205-tier0", synced)
@@ -2373,6 +2390,36 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         no_header_page = "<!DOCTYPE html><html><head><title>404</title></head><body><main>Not found</main></body></html>"
         self.assertEqual(self.sync_mod.check_header_include_assets("404.html", no_header_page), [])
 
+    def test_turnstile_guard_asset_invariant_fails_closed_when_scripts_missing_or_stale(self) -> None:
+        missing_scripts = (
+            '<!DOCTYPE html><html><head><title>Contact</title></head>'
+            '<body><form action="https://kg-contact-turnstile.knightlogics.workers.dev" data-kg-guard></form></body></html>'
+        )
+        issues = self.sync_mod.check_turnstile_guard_assets("contact.html", missing_scripts)
+        self.assertEqual(len(issues), 2)
+        self.assertTrue(any("kg-site-config.js" in i for i in issues))
+        self.assertTrue(any("kg-form-guard.js" in i for i in issues))
+
+        stale_scripts = (
+            '<!DOCTYPE html><html><head>'
+            '<script src="/JS/kg-site-config.js" defer></script>'
+            '<script src="/JS/kg-form-guard.js?v=20261219-tier0" defer></script>'
+            '</head><body><form data-kg-guard></form></body></html>'
+        )
+        stale_issues = self.sync_mod.check_turnstile_guard_assets("booking.html", stale_scripts)
+        self.assertEqual(len(stale_issues), 2)
+
+        canonical_scripts = (
+            "<!DOCTYPE html><html><head>"
+            f'<script src="/JS/kg-site-config.js?v={self.versions_mod.TURNSTILE_JS_VERSION}" defer></script>'
+            f'<script src="/JS/kg-form-guard.js?v={self.versions_mod.TURNSTILE_JS_VERSION}" defer></script>'
+            '</head><body><form action="https://kg-contact-turnstile.knightlogics.workers.dev" data-kg-guard></form></body></html>'
+        )
+        self.assertEqual(self.sync_mod.check_turnstile_guard_assets("contact.html", canonical_scripts), [])
+
+        no_form = "<!DOCTYPE html><html><head><title>Policy</title></head><body><main>Text</main></body></html>"
+        self.assertEqual(self.sync_mod.check_turnstile_guard_assets("PolicyPages/terms.html", no_form), [])
+
     def test_sync_all_check_mode_fails_closed_on_drift_and_passes_after_sync(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -2389,8 +2436,14 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 + "{}}</style>"
                 '<script src="/JS/kg-redesign.js?v=20260701-unified-includes" defer></script>'
                 '<script src="/JS/kg-analytics.min.js?v=20261205-tier0" defer></script>'
+                '<script src="/JS/kg-site-config.js" defer></script>'
+                '<script src="/JS/kg-form-guard.js?v=20261219-tier0" defer></script>'
                 '<script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>'
-                "</head><body></body></html>",
+                '</head><body><form data-kg-guard></form></body></html>',
+                encoding="utf-8",
+            )
+            (root / "header.html").write_text(
+                '<header></header></nav><script src="/JS/kg-nav-mega.js?v=20260624-mobile-submenu-fix" defer></script>',
                 encoding="utf-8",
             )
             (root / "admin" / "index.html").write_text(
@@ -2400,16 +2453,25 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (root / "JS" / "includes.js").write_text(
+                f"var version = '{self.versions_mod.PARTIAL_HTML_VERSION}';\n"
                 f"const headerVersion = '{self.versions_mod.HEADER_CSS_VERSION}';\n"
+                f"const partialVersion = '{self.versions_mod.PARTIAL_HTML_VERSION}';\n"
                 f"const motionVersion = '{self.versions_mod.REDESIGN_CSS_VERSION}';\n"
+                f"const navVersion = '{self.versions_mod.NAV_MEGA_JS_VERSION}';\n"
+                "script.src = '/JS/kg-nav-mega.js?v=' + navVersion;\n"
+                f"const includeVersion = '{self.versions_mod.PARTIAL_HTML_VERSION}';\n"
                 f"script.src = '/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}';\n"
                 "document.querySelector('link[href*=\"kg-redesign.min.css\"]');\n",
                 encoding="utf-8",
             )
             (root / "JS" / "includes.min.js").write_text(
+                f'var v="{self.versions_mod.PARTIAL_HTML_VERSION}";'
+                f'const p1="{self.versions_mod.PARTIAL_HTML_VERSION}";'
+                f'const p2="{self.versions_mod.PARTIAL_HTML_VERSION}";'
                 f'const a="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}";'
                 f'const b="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}";'
                 f'const c="/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}";'
+                f'const d="/JS/kg-nav-mega.js?v={self.versions_mod.NAV_MEGA_JS_VERSION}";'
                 'document.querySelector(\'link[href*="kg-redesign.min.css"]\');',
                 encoding="utf-8",
             )
@@ -2420,25 +2482,46 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
 
             changed, drift = self.sync_mod.sync_all(root, check_only=True)
             self.assertEqual(changed, 0)
-            self.assertGreaterEqual(len(drift), 3)
+            self.assertGreaterEqual(len(drift), 4)
             self.assertTrue(any("admin/index.html" in item for item in drift))
+            self.assertTrue(any("header.html" in item for item in drift))
 
             changed, drift = self.sync_mod.sync_all(root, check_only=False)
-            self.assertEqual(changed, 2)
+            self.assertEqual(changed, 3)
             self.assertEqual(drift, [])
             self.assertIn(
                 f'/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}',
                 (root / "admin" / "index.html").read_text(encoding="utf-8"),
+            )
+            self.assertIn(
+                f'/JS/kg-nav-mega.js?v={self.versions_mod.NAV_MEGA_JS_VERSION}',
+                (root / "header.html").read_text(encoding="utf-8"),
+            )
+            self.assertIn(
+                f'/JS/kg-form-guard.js?v={self.versions_mod.TURNSTILE_JS_VERSION}',
+                (root / "index.html").read_text(encoding="utf-8"),
             )
 
             changed, drift = self.sync_mod.sync_all(root, check_only=True)
             self.assertEqual(changed, 0)
             self.assertEqual(drift, [])
 
-            # Corrupt JS/includes.min.js and JS/canonical-redirect.js to verify runtime parity fails closed.
+            # Corrupt JS/includes.js, JS/includes.min.js, and JS/canonical-redirect.js to verify runtime parity fails closed.
+            (root / "JS" / "includes.js").write_text(
+                f"var version = '20260101-stale';\n"
+                f"const headerVersion = '{self.versions_mod.HEADER_CSS_VERSION}';\n"
+                f"const partialVersion = '{self.versions_mod.PARTIAL_HTML_VERSION}';\n"
+                f"const motionVersion = '{self.versions_mod.REDESIGN_CSS_VERSION}';\n"
+                "const navVersion = '20260622-seo-nav';\n"
+                f"const includeVersion = '{self.versions_mod.PARTIAL_HTML_VERSION}';\n"
+                f"script.src = '/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}';\n"
+                "document.querySelector('link[href*=\"kg-redesign.min.css\"]');\n",
+                encoding="utf-8",
+            )
             (root / "JS" / "includes.min.js").write_text(
                 'const a="/CSS/header.min.css?v=20261005-nav";'
-                'const c="/JS/kg-analytics.js?v=20260912-lead";',
+                'const c="/JS/kg-analytics.js?v=20260912-lead";'
+                'const d="/JS/kg-nav-mega.js?v=20260622-seo-nav";',
                 encoding="utf-8",
             )
             (root / "JS" / "canonical-redirect.js").write_text(
@@ -2446,7 +2529,9 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 encoding="utf-8",
             )
             _, runtime_drift = self.sync_mod.sync_all(root, check_only=True)
-            self.assertTrue(any("JS/includes.min.js" in item for item in runtime_drift))
+            self.assertTrue(any("JS/includes.js" in item and "navVersion" in item for item in runtime_drift))
+            self.assertTrue(any("JS/includes.js" in item and "prefetch version" in item for item in runtime_drift))
+            self.assertTrue(any("JS/includes.min.js" in item and "kg-nav-mega.js" in item for item in runtime_drift))
             self.assertTrue(any("JS/canonical-redirect.js" in item for item in runtime_drift))
 
     def test_inject_kg_analytics_uses_canonical_minified_versions_and_avoids_duplicate_injection(self) -> None:
@@ -2536,6 +2621,37 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                     src,
                     f"{generator} still hardcodes legacy {legacy_analytics}",
                 )
+
+        for turnstile_gen in (
+            "build-seo-pages.py",
+            "build-home-watch-pages.py",
+            "migrate-service-pages.py",
+        ):
+            src = (SCRIPT_DIR / turnstile_gen).read_text(encoding="utf-8")
+            self.assertIn(
+                "TURNSTILE_JS_VERSION",
+                src,
+                f"{turnstile_gen} should import and use TURNSTILE_JS_VERSION from asset_versions",
+            )
+            self.assertNotIn(
+                "20261221-turnstile",
+                src,
+                f"{turnstile_gen} still hardcodes inline 20261221-turnstile",
+            )
+            self.assertNotIn(
+                "20261219-tier0",
+                src,
+                f"{turnstile_gen} still hardcodes legacy 20261219-tier0",
+            )
+
+        build_nav_src = (SCRIPT_DIR / "build-nav.py").read_text(encoding="utf-8")
+        self.assertIn("from asset_versions import NAV_MEGA_JS_VERSION", build_nav_src)
+        self.assertNotIn("20260622-seo-nav", build_nav_src)
+        self.assertNotIn("20260624-mobile-submenu-fix", build_nav_src)
+
+        bump_inc_src = (SCRIPT_DIR / "bump-includes-version.py").read_text(encoding="utf-8")
+        self.assertIn("from asset_versions import INCLUDES_JS_VERSION", bump_inc_src)
+        self.assertNotIn("20260701-unified-includes", bump_inc_src)
 
     def test_patch_policy_pages_normalizes_minified_redesign_js_idempotently(self) -> None:
         patch_mod = _load_script("patch-policy-pages.py", "patch_policy_pages_test_mod")

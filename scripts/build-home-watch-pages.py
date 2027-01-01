@@ -18,6 +18,7 @@ from asset_versions import (  # noqa: E402
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
     REDESIGN_JS_VERSION,
+    TURNSTILE_JS_VERSION,
 )
 from io_guards import atomic_write_text  # noqa: E402
 from schema_graph import business_entity, website_entity  # noqa: E402
@@ -404,8 +405,8 @@ def page(
     <link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={REDESIGN_CSS_VERSION}">
     <script src="/JS/kg-redesign.min.js?v={REDESIGN_JS_VERSION}" defer></script>
     <script src="/JS/kg-analytics.min.js?v={ANALYTICS_JS_VERSION}" defer></script>
-    <script src="/JS/kg-site-config.js?v=20261221-turnstile" defer></script>
-    <script src="/JS/kg-form-guard.js?v=20261221-turnstile" defer></script>
+    <script src="/JS/kg-site-config.js?v={TURNSTILE_JS_VERSION}" defer></script>
+    <script src="/JS/kg-form-guard.js?v={TURNSTILE_JS_VERSION}" defer></script>
     <link rel="preload" as="image" href="/Images/knight-hero-cutout-680w.webp" fetchpriority="high" imagesrcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w, /Images/knight-hero-cutout-960w.webp 960w" imagesizes="(max-width: 760px) 72vw, 340px">
 {css}</head>
 <body class="kg-page kg-service">

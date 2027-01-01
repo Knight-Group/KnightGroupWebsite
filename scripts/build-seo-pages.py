@@ -20,6 +20,7 @@ from asset_versions import (  # noqa: E402
     INCLUDES_JS_VERSION,
     REDESIGN_CSS_VERSION,
     REDESIGN_JS_VERSION,
+    TURNSTILE_JS_VERSION,
 )
 from io_guards import atomic_write_json, atomic_write_text  # noqa: E402
 from gallery_longform import build_gallery_longform  # noqa: E402
@@ -71,7 +72,7 @@ from trust_content import build_trust_prose, trust_faqs, trust_related_links  # 
 ROOT = SCRIPT_DIR.parent
 SEO = ROOT / "seo"
 VERSION = "20261205-tier0"
-TURNSTILE_VERSION = "20261221-turnstile"
+TURNSTILE_VERSION = TURNSTILE_JS_VERSION
 INCLUDES_VERSION = INCLUDES_JS_VERSION
 ANALYTICS_VERSION = ANALYTICS_JS_VERSION
 BASE = "https://www.knightgroup.com"
