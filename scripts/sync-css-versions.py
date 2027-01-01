@@ -109,6 +109,11 @@ ANALYTICS_JS_SRC_RE = re.compile(
     r'src=(["\'])(?:\.\./|/)?JS/kg-analytics(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
     re.IGNORECASE,
 )
+HEADER_INCLUDE_DIV_RE = re.compile(r'<div\b[^>]*\bid=(["\'])header-include\1', re.IGNORECASE)
+REDESIGN_JS_SRC_RE = re.compile(
+    r'src=(["\'])(?:\.\./|/)?JS/kg-redesign(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
+    re.IGNORECASE,
+)
 STYLE_BLOCK_RE = re.compile(r"(<style[^>]*>)(.*?)(</style>)", re.DOTALL | re.IGNORECASE)
 
 
@@ -164,6 +169,22 @@ def sync_html_content(text: str) -> str:
 
     updated = STYLE_BLOCK_RE.sub(_replace_style, updated)
     return updated
+
+
+def check_header_include_assets(rel_label: str, text: str) -> list[str]:
+    """Ensure every public HTML page with #header-include links header/redesign CSS and nav-fit JS."""
+    if not HEADER_INCLUDE_DIV_RE.search(text):
+        return []
+    issues: list[str] = []
+    if not HEADER_CSS_HREF_RE.search(text):
+        issues.append(f"{rel_label}: #header-include page missing /CSS/header.min.css link")
+    if not REDESIGN_CSS_HREF_RE.search(text):
+        issues.append(f"{rel_label}: #header-include page missing /CSS/kg-redesign.min.css link")
+    if not REDESIGN_JS_SRC_RE.search(text):
+        issues.append(f"{rel_label}: #header-include page missing /JS/kg-redesign(.min).js script (required for desktop kgFitHeaderNav)")
+    if not INCLUDES_JS_SRC_RE.search(text):
+        issues.append(f"{rel_label}: #header-include page missing /JS/includes.min.js script")
+    return issues
 
 
 def check_inline_critical_invariants(rel_label: str, text: str) -> list[str]:
@@ -265,6 +286,7 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
                 changed += 1
         final_text = original if check_only else updated
         drift.extend(check_inline_critical_invariants(rel_label, final_text))
+        drift.extend(check_header_include_assets(rel_label, final_text))
 
     drift.extend(check_includes_runtime(root))
     return changed, drift

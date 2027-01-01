@@ -2322,6 +2322,33 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         self.assertIn(f'href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}"', synced_shared)
         self.assertEqual(self.sync_mod.check_inline_critical_invariants("galleries.html", synced_shared), [])
 
+    def test_header_include_asset_invariant_fails_closed_when_header_or_nav_fit_assets_missing(self) -> None:
+        bare_page = (
+            '<!DOCTYPE html><html><head><title>Thank You</title></head>'
+            '<body><div id="header-include"></div>'
+            f'<script src="/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}" defer></script>'
+            "</body></html>"
+        )
+        issues = self.sync_mod.check_header_include_assets("thank-you.html", bare_page)
+        self.assertTrue(any("header.min.css" in i for i in issues))
+        self.assertTrue(any("kg-redesign.min.css" in i for i in issues))
+        self.assertTrue(any("kg-redesign(.min).js" in i for i in issues))
+
+        complete_page = (
+            "<!DOCTYPE html><html><head>"
+            f'<link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}">'
+            f'<link id="kg-redesign-css" rel="stylesheet" href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}">'
+            '<script src="/JS/kg-redesign.min.js?v=20261205-tier0" defer></script>'
+            "</head><body>"
+            '<div id="header-include"></div>'
+            f'<script src="/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}" defer></script>'
+            "</body></html>"
+        )
+        self.assertEqual(self.sync_mod.check_header_include_assets("thank-you.html", complete_page), [])
+
+        no_header_page = "<!DOCTYPE html><html><head><title>404</title></head><body><main>Not found</main></body></html>"
+        self.assertEqual(self.sync_mod.check_header_include_assets("404.html", no_header_page), [])
+
     def test_sync_all_check_mode_fails_closed_on_drift_and_passes_after_sync(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
