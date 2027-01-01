@@ -6722,6 +6722,38 @@
       "photoAfter": 4
     },
     {
+      "id": "repair-remount-all-bifold-c54aceb-before-after",
+      "title": "Repair/remount all bifold \u2014 before & after",
+      "description": "Before-and-after proof from a repair/remount all bifold job completed by Knight Group in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-repair-remount-all-bifold-c54aceb.webp",
+          "filename": "before-after-repair-remount-all-bifold-c54aceb.webp",
+          "step": 1,
+          "title": "Repair/remount all bifold before and after",
+          "seoAlt": "Repair/remount all bifold before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Before-and-after comparison from a repair/remount all bifold job completed in a St. Petersburg home.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "January 2027",
+      "workNotes": "Kitchen sink leak: Right side slip nut was missing a gasket installed proper gasket and tested. Both basket strainers were also leaking was able to take apart clean apply new puddy and reinstall no leaks; Patch hole in bedroom: With hot mud I patched hole in bedroom. Knocked flat then skim coated to blend. Area has been primed and paint has been purchased needs rolled in when primer dries and bid is accepted;\u2026",
+      "photoBefore": 3,
+      "photoProcess": 1,
+      "photoAfter": 3
+    },
+    {
       "id": "replace-7-window-screens-c2796ec-before-after",
       "title": "Replace 7 Window Screens \u2014 before & after",
       "description": "Before-and-after proof from a replace 7 window screens job completed by Knight Group in Pinellas Park.",
@@ -15836,6 +15868,32 @@
       "photoBefore": 1,
       "photoProcess": 1,
       "photoAfter": 1
+    },
+    {
+      "src": "GalleryImages/before-after-repair-remount-all-bifold-c54aceb.webp",
+      "filename": "before-after-repair-remount-all-bifold-c54aceb.webp",
+      "group": "repair-remount-all-bifold-c54aceb-before-after",
+      "step": 1,
+      "title": "Repair/remount all bifold before and after",
+      "seoAlt": "Repair/remount all bifold before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "description": "Before-and-after comparison from a repair/remount all bifold job completed in a St. Petersburg home.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "groupTitle": "Repair/remount all bifold \u2014 before & after",
+      "groupDescription": "Before-and-after proof from a repair/remount all bifold job completed by Knight Group in St. Petersburg.",
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "January 2027",
+      "workNotes": "Kitchen sink leak: Right side slip nut was missing a gasket installed proper gasket and tested. Both basket strainers were also leaking was able to take apart clean apply new puddy and reinstall no leaks; Patch hole in bedroom: With hot mud I patched hole in bedroom. Knocked flat then skim coated to blend. Area has been primed and paint has been purchased needs rolled in when primer dries and bid is accepted;\u2026",
+      "photoBefore": 3,
+      "photoProcess": 1,
+      "photoAfter": 3
     },
     {
       "src": "GalleryImages/before-after-repair-upstairs-fan-8c7bf88.webp",
