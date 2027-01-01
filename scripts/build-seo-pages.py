@@ -299,7 +299,7 @@ def build_pricing_prose(defn: dict) -> str:
             [
                 defn["lead"],
                 "Many Tampa Bay handyman franchises bill a two-hour minimum even when the repair takes forty-five minutes. Knight Group’s published standard rate is <strong>$150 for the first hour and $75 each additional hour, with no two-hour minimum</strong> — not a $75 first-hour rate and not a 20-minute visit billed at a few dollars.",
-                "That matters for small jobs: a single faucet swap, door adjustment, shelf install, or caulk refresh should not cost the same as a half-day block. Punch lists and mixed small tasks are a strong fit for this model.",
+                "That matters for small jobs: a single door adjustment, cabinet hardware swap, shelf install, or caulk refresh should not cost the same as a half-day block. Punch lists and mixed small tasks are a strong fit for this model.",
                 "For defined scopes with known parts and finish, we still offer written flat-rate quotes after photos or a short visit. See <a href=\"/pricing\">full pricing</a> and <a href=\"/pricing-handyman-by-the-hour\">hourly handyman rates</a> for comparison.",
                 "Request a free written quote online or call (813) 649-3341 to describe your list and confirm fit before we schedule.",
             ]

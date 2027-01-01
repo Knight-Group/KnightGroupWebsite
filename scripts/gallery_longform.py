@@ -645,10 +645,10 @@ def _voice_bridge(voice: str, place: str, label: str) -> str:
 
 def _licensed_banner(place: str) -> str:
     return (
-        f"<p><strong>Historical project documentation.</strong> Knight Group is a registered and insured "
-        f"handyman company serving {place}. This page does not offer licensed electrical, plumbing, HVAC, "
-        f"structural, pest-control, or regulated mold contracting. Eligible finish and documentation work "
-        f"is quoted separately; regulated portions are routed before we schedule.</p>"
+        f"<p><strong>Historical project documentation.</strong> Knight Group is an experienced, registered and insured "
+        f"handyman company serving {place}. This page does not offer licensed electrical, plumbing, HVAC, roofing, "
+        f"structural, pest-control, or regulated mold contracting. Eligible non-permitted finish work under Florida's "
+        f"$2,500 handyman scope is quoted separately; regulated portions are referred to Florida-licensed contractors.</p>"
     )
 
 

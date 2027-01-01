@@ -548,8 +548,8 @@ def pricing_offer_catalog() -> dict[str, Any]:
                 "url": f"{BASE}/pricing",
                 "priceCurrency": "USD",
                 "itemOffered": _nested_service(
-                    "Plumbing-area assessment and finish visit",
-                    "Plumbing-related assessment and finish coordination",
+                    "Kitchen and bath finish closeout visit",
+                    "Non-permitted kitchen and bath finish maintenance and licensed-plumber coordination",
                 ),
                 "priceSpecification": [
                     {

@@ -532,7 +532,8 @@
       "slug": "bathroom-tub-window-remodel",
       "path": "gallery/bathroom-tub-window-remodel.html",
       "canonical": "https://www.knightgroup.com/gallery/bathroom-tub-window-remodel",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -546,28 +547,32 @@
       "slug": "bathroom-remodel-cobblestone",
       "path": "gallery/bathroom-remodel-cobblestone.html",
       "canonical": "https://www.knightgroup.com/gallery/bathroom-remodel-cobblestone",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "garbage-disposal-install",
       "path": "gallery/garbage-disposal-install.html",
       "canonical": "https://www.knightgroup.com/gallery/garbage-disposal-install",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "mold-wall-repair",
       "path": "gallery/mold-wall-repair.html",
       "canonical": "https://www.knightgroup.com/gallery/mold-wall-repair",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "pipe-repair-before-after",
       "path": "gallery/pipe-repair-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/pipe-repair-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -581,7 +586,8 @@
       "slug": "tub-drain-replacement",
       "path": "gallery/tub-drain-replacement.html",
       "canonical": "https://www.knightgroup.com/gallery/tub-drain-replacement",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -609,7 +615,8 @@
       "slug": "kitchen-sink-leak-before-after",
       "path": "gallery/kitchen-sink-leak-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-sink-leak-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -686,7 +693,8 @@
       "slug": "2-toilets-7f8c499-before-after",
       "path": "gallery/2-toilets-7f8c499-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/2-toilets-7f8c499-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -714,7 +722,8 @@
       "slug": "a-c-service-request-6963c57-before-after",
       "path": "gallery/a-c-service-request-6963c57-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/a-c-service-request-6963c57-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -728,7 +737,8 @@
       "slug": "ac-filter-and-airflow-service-3b3c0e8-before-after",
       "path": "gallery/ac-filter-and-airflow-service-3b3c0e8-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/ac-filter-and-airflow-service-3b3c0e8-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -749,7 +759,8 @@
       "slug": "attic-drywall-return-visit-54b0dce-before-after",
       "path": "gallery/attic-drywall-return-visit-54b0dce-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/attic-drywall-return-visit-54b0dce-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -777,7 +788,8 @@
       "slug": "baseboard-cap-molding-replacement-056b4de-before-after",
       "path": "gallery/baseboard-cap-molding-replacement-056b4de-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/baseboard-cap-molding-replacement-056b4de-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -833,7 +845,8 @@
       "slug": "cap-the-open-shower-pipe-835ddf1-before-after",
       "path": "gallery/cap-the-open-shower-pipe-835ddf1-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/cap-the-open-shower-pipe-835ddf1-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -847,14 +860,16 @@
       "slug": "ceiling-fan-and-light-repair-c977b5e-before-after",
       "path": "gallery/ceiling-fan-and-light-repair-c977b5e-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/ceiling-fan-and-light-repair-c977b5e-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "ceiling-fan-repair-1e73090-before-after",
       "path": "gallery/ceiling-fan-repair-1e73090-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/ceiling-fan-repair-1e73090-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -903,7 +918,8 @@
       "slug": "chimney-flashing-3ee49a5-before-after",
       "path": "gallery/chimney-flashing-3ee49a5-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/chimney-flashing-3ee49a5-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -931,7 +947,8 @@
       "slug": "clean-ceiling-fan-walls-and-ac-vent-03c193c-before-after",
       "path": "gallery/clean-ceiling-fan-walls-and-ac-vent-03c193c-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/clean-ceiling-fan-walls-and-ac-vent-03c193c-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -973,7 +990,8 @@
       "slug": "clear-clogged-tiki-bar-urinal-drain-4e192a4-before-after",
       "path": "gallery/clear-clogged-tiki-bar-urinal-drain-4e192a4-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/clear-clogged-tiki-bar-urinal-drain-4e192a4-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1029,7 +1047,8 @@
       "slug": "diagnose-leak-at-toilet-base-dd79469-before-after",
       "path": "gallery/diagnose-leak-at-toilet-base-dd79469-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/diagnose-leak-at-toilet-base-dd79469-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1043,7 +1062,8 @@
       "slug": "dishwasher-removal-and-replacement-2756308-before-after",
       "path": "gallery/dishwasher-removal-and-replacement-2756308-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/dishwasher-removal-and-replacement-2756308-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1120,7 +1140,8 @@
       "slug": "electric-stove-fault-diagnosis-0c172f8-before-after",
       "path": "gallery/electric-stove-fault-diagnosis-0c172f8-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/electric-stove-fault-diagnosis-0c172f8-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1155,14 +1176,16 @@
       "slug": "facuet-replacement-d864caa-before-after",
       "path": "gallery/facuet-replacement-d864caa-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/facuet-replacement-d864caa-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "fan-repair-57c8acf-before-after",
       "path": "gallery/fan-repair-57c8acf-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/fan-repair-57c8acf-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1204,7 +1227,8 @@
       "slug": "fill-valve-f6e4347-before-after",
       "path": "gallery/fill-valve-f6e4347-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/fill-valve-f6e4347-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1253,7 +1277,8 @@
       "slug": "fix-toilet-fill-valve-6df05b1-before-after",
       "path": "gallery/fix-toilet-fill-valve-6df05b1-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/fix-toilet-fill-valve-6df05b1-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1295,7 +1320,8 @@
       "slug": "front-carport-roof-leak-8b912ce-before-after",
       "path": "gallery/front-carport-roof-leak-8b912ce-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/front-carport-roof-leak-8b912ce-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1323,7 +1349,8 @@
       "slug": "garbage-disposal-not-d5d1cbb-before-after",
       "path": "gallery/garbage-disposal-not-d5d1cbb-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/garbage-disposal-not-d5d1cbb-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1351,7 +1378,8 @@
       "slug": "guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after",
       "path": "gallery/guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1372,7 +1400,8 @@
       "slug": "hvac-drain-flush-and-filters-4f8205d-before-after",
       "path": "gallery/hvac-drain-flush-and-filters-4f8205d-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/hvac-drain-flush-and-filters-4f8205d-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1470,7 +1499,8 @@
       "slug": "hang-dining-fixture-1128a7e-before-after",
       "path": "gallery/hang-dining-fixture-1128a7e-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/hang-dining-fixture-1128a7e-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1484,14 +1514,16 @@
       "slug": "holes-around-the-exterior-outlet-a3bc464-before-after",
       "path": "gallery/holes-around-the-exterior-outlet-a3bc464-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/holes-around-the-exterior-outlet-a3bc464-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "hot-water-only-in-bath-tub-745e031-before-after",
       "path": "gallery/hot-water-only-in-bath-tub-745e031-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/hot-water-only-in-bath-tub-745e031-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1505,14 +1537,16 @@
       "slug": "inspect-water-leaks-08cb97a-before-after",
       "path": "gallery/inspect-water-leaks-08cb97a-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/inspect-water-leaks-08cb97a-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "install-approximately-10-to-12-feet-of-c-82a0ebc-before-after",
       "path": "gallery/install-approximately-10-to-12-feet-of-c-82a0ebc-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/install-approximately-10-to-12-feet-of-c-82a0ebc-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1526,7 +1560,8 @@
       "slug": "install-two-new-ceiling-fans-f31103d-before-after",
       "path": "gallery/install-two-new-ceiling-fans-f31103d-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/install-two-new-ceiling-fans-f31103d-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1547,7 +1582,8 @@
       "slug": "jeff-snake-bathtub-drains-and-make-sure-4511e27-before-after",
       "path": "gallery/jeff-snake-bathtub-drains-and-make-sure-4511e27-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/jeff-snake-bathtub-drains-and-make-sure-4511e27-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1568,14 +1604,16 @@
       "slug": "kitchen-cabinet-outlet-repair-e5d5832-before-after",
       "path": "gallery/kitchen-cabinet-outlet-repair-e5d5832-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-cabinet-outlet-repair-e5d5832-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "kitchen-ceiling-light-fixture-9fd0b59-before-after",
       "path": "gallery/kitchen-ceiling-light-fixture-9fd0b59-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-ceiling-light-fixture-9fd0b59-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1596,35 +1634,40 @@
       "slug": "kitchen-faucet-sprayer-04f0250-before-after",
       "path": "gallery/kitchen-faucet-sprayer-04f0250-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-faucet-sprayer-04f0250-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "kitchen-flush-mount-led-light-repair-b731715-before-after",
       "path": "gallery/kitchen-flush-mount-led-light-repair-b731715-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-flush-mount-led-light-repair-b731715-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "kitchen-garbage-disposal-repair-3468841-before-after",
       "path": "gallery/kitchen-garbage-disposal-repair-3468841-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-garbage-disposal-repair-3468841-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "kitchen-sink-drain-service-c8d521c-before-after",
       "path": "gallery/kitchen-sink-drain-service-c8d521c-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-sink-drain-service-c8d521c-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "kitchen-sink-slow-drain-923620a-before-after",
       "path": "gallery/kitchen-sink-slow-drain-923620a-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-sink-slow-drain-923620a-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1666,14 +1709,16 @@
       "slug": "leaking-shower-valve-and-handle-repair-606abac-before-after",
       "path": "gallery/leaking-shower-valve-and-handle-repair-606abac-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/leaking-shower-valve-and-handle-repair-606abac-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "leaky-sink-e154113-before-after",
       "path": "gallery/leaky-sink-e154113-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/leaky-sink-e154113-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1715,7 +1760,8 @@
       "slug": "master-bathroom-sink-pop-up-stopper-repa-d7ea620-before-after",
       "path": "gallery/master-bathroom-sink-pop-up-stopper-repa-d7ea620-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/master-bathroom-sink-pop-up-stopper-repa-d7ea620-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1750,7 +1796,8 @@
       "slug": "no-hot-in-water-shower-4d13b15-before-after",
       "path": "gallery/no-hot-in-water-shower-4d13b15-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/no-hot-in-water-shower-4d13b15-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1813,7 +1860,8 @@
       "slug": "plumbing-repairs-d624583-before-after",
       "path": "gallery/plumbing-repairs-d624583-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/plumbing-repairs-d624583-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1876,14 +1924,16 @@
       "slug": "re-caulk-around-3-toilets-ecc0afd-before-after",
       "path": "gallery/re-caulk-around-3-toilets-ecc0afd-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/re-caulk-around-3-toilets-ecc0afd-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "re-pipe-handsink-drains-in-pvc-3e85fb3-before-after",
       "path": "gallery/re-pipe-handsink-drains-in-pvc-3e85fb3-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/re-pipe-handsink-drains-in-pvc-3e85fb3-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1904,7 +1954,8 @@
       "slug": "rear-flat-roof-patch-5bf1a2f-before-after",
       "path": "gallery/rear-flat-roof-patch-5bf1a2f-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/rear-flat-roof-patch-5bf1a2f-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1925,7 +1976,8 @@
       "slug": "recaulk-shower-fb598d0-before-after",
       "path": "gallery/recaulk-shower-fb598d0-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/recaulk-shower-fb598d0-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1967,7 +2019,8 @@
       "slug": "remount-restroom-sinks-3981920-before-after",
       "path": "gallery/remount-restroom-sinks-3981920-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/remount-restroom-sinks-3981920-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1995,7 +2048,8 @@
       "slug": "remove-wasps-from-windows-outside-280cd99-before-after",
       "path": "gallery/remove-wasps-from-windows-outside-280cd99-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/remove-wasps-from-windows-outside-280cd99-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2023,7 +2077,8 @@
       "slug": "repair-upstairs-fan-8c7bf88-before-after",
       "path": "gallery/repair-upstairs-fan-8c7bf88-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/repair-upstairs-fan-8c7bf88-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2058,7 +2113,8 @@
       "slug": "replace-broken-dishwasher-2ce6915-before-after",
       "path": "gallery/replace-broken-dishwasher-2ce6915-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/replace-broken-dishwasher-2ce6915-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2072,14 +2128,16 @@
       "slug": "replace-faucet-99420dc-before-after",
       "path": "gallery/replace-faucet-99420dc-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/replace-faucet-99420dc-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "replace-faucet-d8cc4d7-before-after",
       "path": "gallery/replace-faucet-d8cc4d7-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/replace-faucet-d8cc4d7-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2135,21 +2193,24 @@
       "slug": "restroom-flush-valves-and-toilet-supplie-834a924-before-after",
       "path": "gallery/restroom-flush-valves-and-toilet-supplie-834a924-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/restroom-flush-valves-and-toilet-supplie-834a924-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "revise-foyer-column-crown-molding-return-379ca40-before-after",
       "path": "gallery/revise-foyer-column-crown-molding-return-379ca40-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/revise-foyer-column-crown-molding-return-379ca40-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "right-rear-roof-vent-58c651d-before-after",
       "path": "gallery/right-rear-roof-vent-58c651d-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/right-rear-roof-vent-58c651d-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2163,7 +2224,8 @@
       "slug": "roof-vent-flashing-4d9a013-before-after",
       "path": "gallery/roof-vent-flashing-4d9a013-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/roof-vent-flashing-4d9a013-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2219,14 +2281,16 @@
       "slug": "secure-outlets-5be7424-before-after",
       "path": "gallery/secure-outlets-5be7424-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/secure-outlets-5be7424-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "secure-three-moved-kitchen-handsinks-35b0a30-before-after",
       "path": "gallery/secure-three-moved-kitchen-handsinks-35b0a30-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/secure-three-moved-kitchen-handsinks-35b0a30-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2254,14 +2318,16 @@
       "slug": "shower-cold-handle-and-exposed-stem-repa-c8351a3-before-after",
       "path": "gallery/shower-cold-handle-and-exposed-stem-repa-c8351a3-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/shower-cold-handle-and-exposed-stem-repa-c8351a3-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "shower-2cf7af0-before-after",
       "path": "gallery/shower-2cf7af0-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/shower-2cf7af0-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2275,21 +2341,24 @@
       "slug": "sink-drain-caulk-trap-leak-7843b10-before-after",
       "path": "gallery/sink-drain-caulk-trap-leak-7843b10-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/sink-drain-caulk-trap-leak-7843b10-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "sink-drain-pop-up-assembly-36b860c-before-after",
       "path": "gallery/sink-drain-pop-up-assembly-36b860c-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/sink-drain-pop-up-assembly-36b860c-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "sky-light-glass-roof-leaking-and-needs-r-3754f17-before-after",
       "path": "gallery/sky-light-glass-roof-leaking-and-needs-r-3754f17-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/sky-light-glass-roof-leaking-and-needs-r-3754f17-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2401,21 +2470,24 @@
       "slug": "toilet-check-89a6c48-before-after",
       "path": "gallery/toilet-check-89a6c48-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/toilet-check-89a6c48-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "toilet-seat-loose-e6ce96f-before-after",
       "path": "gallery/toilet-seat-loose-e6ce96f-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/toilet-seat-loose-e6ce96f-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "toilet-0ff372e-before-after",
       "path": "gallery/toilet-0ff372e-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/toilet-0ff372e-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2443,7 +2515,8 @@
       "slug": "under-sink-drain-leak-repair-403f4d3-before-after",
       "path": "gallery/under-sink-drain-leak-repair-403f4d3-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/under-sink-drain-leak-repair-403f4d3-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2464,21 +2537,24 @@
       "slug": "washer-leak-and-drain-cycle-diagnosis-a476f97-before-after",
       "path": "gallery/washer-leak-and-drain-cycle-diagnosis-a476f97-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/washer-leak-and-drain-cycle-diagnosis-a476f97-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "wasp-nest-79cfa0f-before-after",
       "path": "gallery/wasp-nest-79cfa0f-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/wasp-nest-79cfa0f-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "wasp-bee-nest-removal-request-0f9dd4b-before-after",
       "path": "gallery/wasp-bee-nest-removal-request-0f9dd4b-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/wasp-bee-nest-removal-request-0f9dd4b-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2492,7 +2568,8 @@
       "slug": "water-damaged-drywall-repair-at-shower-d-4603e4f-before-after",
       "path": "gallery/water-damaged-drywall-repair-at-shower-d-4603e4f-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/water-damaged-drywall-repair-at-shower-d-4603e4f-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2520,21 +2597,24 @@
       "slug": "bathtub-drain-stopper-replacement-416c27a-before-after",
       "path": "gallery/bathtub-drain-stopper-replacement-416c27a-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/bathtub-drain-stopper-replacement-416c27a-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "a-wall-outlet-repair-93788a6-before-after",
       "path": "gallery/a-wall-outlet-repair-93788a6-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/a-wall-outlet-repair-93788a6-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "ballast-light-fixture-bbe38e2-before-after",
       "path": "gallery/ballast-light-fixture-bbe38e2-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/ballast-light-fixture-bbe38e2-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2555,7 +2635,8 @@
       "slug": "caulking-on-roof-by-vents-ac2c2af-before-after",
       "path": "gallery/caulking-on-roof-by-vents-ac2c2af-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/caulking-on-roof-by-vents-ac2c2af-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2611,7 +2692,8 @@
       "slug": "noisy-bathroom-ceiling-fan-light-heater-4c3701f-before-after",
       "path": "gallery/noisy-bathroom-ceiling-fan-light-heater-4c3701f-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/noisy-bathroom-ceiling-fan-light-heater-4c3701f-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2625,7 +2707,8 @@
       "slug": "plumbing-504ea7f-before-after",
       "path": "gallery/plumbing-504ea7f-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/plumbing-504ea7f-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2639,7 +2722,8 @@
       "slug": "repair-or-replace-the-nonworking-light-f-b51bc9e-before-after",
       "path": "gallery/repair-or-replace-the-nonworking-light-f-b51bc9e-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/repair-or-replace-the-nonworking-light-f-b51bc9e-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2653,7 +2737,8 @@
       "slug": "replace-the-bathroom-light-fixture-at-th-cd5e010-before-after",
       "path": "gallery/replace-the-bathroom-light-fixture-at-th-cd5e010-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/replace-the-bathroom-light-fixture-at-th-cd5e010-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -2667,7 +2752,8 @@
       "slug": "very-little-hot-water-43b73e4-before-after",
       "path": "gallery/very-little-hot-water-43b73e4-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/very-little-hot-water-43b73e4-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "trust-guide",

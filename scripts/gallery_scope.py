@@ -10,7 +10,8 @@ REGULATED_GALLERY_TERMS = re.compile(
     r"ceiling[- ]fan|light[- ]fixture|ballast|(?:wall |secure )?outlets?|electrical|"
     r"plumb|pipe[- ]repair|drain|faucet|facuet|garbage[- ]disposal|toilets?|"
     r"hot water|water leaks?|\bshower\b|a/?c service|air conditioning|hvac service|airflow service|"
-    r"bathroom remodel|tub surround|mold|wasps?|bee nest|pest control",
+    r"bathroom remodel|tub surround|mold|wasps?|bee nest|pest control|"
+    r"\broof(?:ing|top)?\b|\broof[- ]|flashing|sky[- ]light|fill[- ]valve|dining[- ]fixture|led[- ]light|dishwasher|electric[- ]stove",
     re.I,
 )
 
@@ -31,13 +32,15 @@ def is_dispatch_gallery_group(group_id: str) -> bool:
 
 
 def gallery_should_index(group: dict, curated: set[str]) -> bool:
-    """Index curated proof pages and real Dispatch composites; skip vendor-titled leftovers."""
+    """Index curated proof pages and real Dispatch composites; skip vendor-titled and regulated historical pages."""
     group_id = str(group.get("id") or "")
     blob = " ".join(
         str(group.get(key) or "")
         for key in ("id", "title", "description", "groupTitle")
     )
     if re.search(r"copeland|vendoroo|managebuilding", blob, re.I):
+        return False
+    if is_regulated_gallery_group(group):
         return False
     if group_id in curated:
         return True
