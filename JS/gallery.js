@@ -7,7 +7,7 @@
         }
     };
 
-    var REGULATED_TERMS = /ceiling[- ]fan|light[- ]fixture|ballast|(?:wall |secure )?outlets?|electrical|plumb|pipe[- ]repair|drain|faucet|facuet|garbage[- ]disposal|toilets?|hot water|water leaks?|\bshower\b|a\/?c service|air conditioning|hvac service|airflow service|bathroom remodel|tub surround|mold|wasps?|bee nest|pest control|\broof(?:ing|top)?\b|\broof[- ]|flashing|sky[- ]light|fill[- ]valve|dining[- ]fixture|led[- ]light|dishwasher|electric[- ]stove/i;
+    var REGULATED_TERMS = /ceiling[- ]fan|light[- ]fixture|ballast|(?:wall |secure )?outlets?|electrical|plumb|pipe[- ]repair|drain|faucet|facuet|garbage[- ]disposal|toilets?|hot water|water leaks?|\bshower\b|a\/?c service|air conditioning|hvac service|airflow service|bathroom remodel|tub surround|mold|wasps?|bee nest|pest control|\broof(?:ing|top)?\b|\broof[- ]|flashing|sky[- ]light|fill[- ]valve|dining[- ]fixture|led[- ]light|dishwasher|electric[- ]stove|bathtub[- ]clogged|sink[- ]leak/i;
 
     function isRegulatedGroup(group) {
         if (!group) return false;

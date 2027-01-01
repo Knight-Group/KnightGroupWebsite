@@ -11,7 +11,7 @@ REGULATED_GALLERY_TERMS = re.compile(
     r"plumb|pipe[- ]repair|drain|faucet|facuet|garbage[- ]disposal|toilets?|"
     r"hot water|water leaks?|\bshower\b|a/?c service|air conditioning|hvac service|airflow service|"
     r"bathroom remodel|tub surround|mold|wasps?|bee nest|pest control|"
-    r"\broof(?:ing|top)?\b|\broof[- ]|flashing|sky[- ]light|fill[- ]valve|dining[- ]fixture|led[- ]light|dishwasher|electric[- ]stove",
+    r"\broof(?:ing|top)?\b|\broof[- ]|flashing|sky[- ]light|fill[- ]valve|dining[- ]fixture|led[- ]light|dishwasher|electric[- ]stove|bathtub[- ]clogged|sink[- ]leak",
     re.I,
 )
 

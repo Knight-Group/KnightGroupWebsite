@@ -807,6 +807,14 @@
     },
     {
       "pageType": "gallery-project",
+      "slug": "bathtub-clogged-6c7ffbb-before-after",
+      "path": "gallery/bathtub-clogged-6c7ffbb-before-after.html",
+      "canonical": "https://www.knightgroup.com/gallery/bathtub-clogged-6c7ffbb-before-after",
+      "priority": "0.40",
+      "indexable": false
+    },
+    {
+      "pageType": "gallery-project",
       "slug": "bedroom-bed-frame-assembly-5c0696f-before-after",
       "path": "gallery/bedroom-bed-frame-assembly-5c0696f-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/bedroom-bed-frame-assembly-5c0696f-before-after",
@@ -1375,6 +1383,14 @@
     },
     {
       "pageType": "gallery-project",
+      "slug": "globes-and-bulbs-for-all-fans-facc282-before-after",
+      "path": "gallery/globes-and-bulbs-for-all-fans-facc282-before-after.html",
+      "canonical": "https://www.knightgroup.com/gallery/globes-and-bulbs-for-all-fans-facc282-before-after",
+      "priority": "0.40",
+      "indexable": false
+    },
+    {
+      "pageType": "gallery-project",
       "slug": "guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after",
       "path": "gallery/guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/guest-bathroom-tub-drain-clog-clearing-cf1150d-before-after",
@@ -1663,6 +1679,14 @@
     },
     {
       "pageType": "gallery-project",
+      "slug": "kitchen-sink-leak-296981b-before-after",
+      "path": "gallery/kitchen-sink-leak-296981b-before-after.html",
+      "canonical": "https://www.knightgroup.com/gallery/kitchen-sink-leak-296981b-before-after",
+      "priority": "0.40",
+      "indexable": false
+    },
+    {
+      "pageType": "gallery-project",
       "slug": "kitchen-sink-slow-drain-923620a-before-after",
       "path": "gallery/kitchen-sink-slow-drain-923620a-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-sink-slow-drain-923620a-before-after",
@@ -1674,6 +1698,13 @@
       "slug": "kitchen-window-screen-repair-4410a01-before-after",
       "path": "gallery/kitchen-window-screen-repair-4410a01-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/kitchen-window-screen-repair-4410a01-before-after",
+      "priority": "0.64"
+    },
+    {
+      "pageType": "gallery-project",
+      "slug": "knob-for-drawer-fd2f334-before-after",
+      "path": "gallery/knob-for-drawer-fd2f334-before-after.html",
+      "canonical": "https://www.knightgroup.com/gallery/knob-for-drawer-fd2f334-before-after",
       "priority": "0.64"
     },
     {
@@ -2096,6 +2127,13 @@
     },
     {
       "pageType": "gallery-project",
+      "slug": "repair-remount-all-bifold-c54aceb-before-after",
+      "path": "gallery/repair-remount-all-bifold-c54aceb-before-after.html",
+      "canonical": "https://www.knightgroup.com/gallery/repair-remount-all-bifold-c54aceb-before-after",
+      "priority": "0.64"
+    },
+    {
+      "pageType": "gallery-project",
       "slug": "replace-7-window-screens-c2796ec-before-after",
       "path": "gallery/replace-7-window-screens-c2796ec-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/replace-7-window-screens-c2796ec-before-after",
@@ -2274,6 +2312,13 @@
       "slug": "scrape-prime-paint-fascia-rake-soffit-abbb7e4-before-after",
       "path": "gallery/scrape-prime-paint-fascia-rake-soffit-abbb7e4-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/scrape-prime-paint-fascia-rake-soffit-abbb7e4-before-after",
+      "priority": "0.64"
+    },
+    {
+      "pageType": "gallery-project",
+      "slug": "scratched-up-94afdfa-before-after",
+      "path": "gallery/scratched-up-94afdfa-before-after.html",
+      "canonical": "https://www.knightgroup.com/gallery/scratched-up-94afdfa-before-after",
       "priority": "0.64"
     },
     {
