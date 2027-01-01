@@ -37,7 +37,7 @@
  },
  "https://www.knightgroup.com/Services/drain-unclogging": {
   "lastmod": "2027-01-01",
-  "sha256": "103c7799d05946111d6e0522ede4a7f2ff25334feb749d540193643f5efa4946"
+  "sha256": "2846dfbb6fa50cdc4894b30409d31111323a88f81e67257d160b11f18f89f0b4"
  },
  "https://www.knightgroup.com/Services/drywall-paint-repair": {
   "lastmod": "2027-01-01",
@@ -57,11 +57,11 @@
  },
  "https://www.knightgroup.com/Services/faucet-replacement": {
   "lastmod": "2027-01-01",
-  "sha256": "8b6943d58c9a2124ab7bfe8863eee06fc6bf1d5da8f56cda7969b404747ea499"
+  "sha256": "bbdaf610ad024d0f81a8c2bb9d6ca8637adbb04bc1773f773cd34429c9b7bf48"
  },
  "https://www.knightgroup.com/Services/garbage-disposal-replacement": {
   "lastmod": "2027-01-01",
-  "sha256": "53391ca006bfffef783fa6062b3e7b3fd0f7703a7b2a5ae929b6a523882323e6"
+  "sha256": "09c2a27164b905ae646f0d13a7d23568367ef614065c9e6903863f17cdd35bd8"
  },
  "https://www.knightgroup.com/Services/general-repairs": {
   "lastmod": "2027-01-01",
@@ -69,7 +69,7 @@
  },
  "https://www.knightgroup.com/Services/handyman": {
   "lastmod": "2027-01-01",
-  "sha256": "b62f36ad7668511dbb040cb7dd6fbe61e1087e877d3afc43c7fe91409720b961"
+  "sha256": "9327db21503784597fd63cfd624fba052f009f6e43cd424b8efab37b82921197"
  },
  "https://www.knightgroup.com/Services/hole-in-wall-repair": {
   "lastmod": "2027-01-01",
@@ -105,11 +105,11 @@
  },
  "https://www.knightgroup.com/Services/shutoff-valve-repair": {
   "lastmod": "2027-01-01",
-  "sha256": "a960c524d4cd67b675d8b6c788cafe5131541a5f89835e5488c1ad76b5bca6c2"
+  "sha256": "eb321ee72f0626b684086f980f832103bcb8bd2190ddb3c844b4408c6b472204"
  },
  "https://www.knightgroup.com/Services/sink-faucet-repair": {
   "lastmod": "2027-01-01",
-  "sha256": "7b4ff40172cd5728f002962bf73b623faed85d348cb1cde45c7d6921e80873ca"
+  "sha256": "6434ee566640e69f6028f08faceee069981a2ab7300ebc24a53a6c43c3a856b2"
  },
  "https://www.knightgroup.com/Services/sliding-door-repair": {
   "lastmod": "2027-01-01",
@@ -129,7 +129,7 @@
  },
  "https://www.knightgroup.com/Services/toilet-repair": {
   "lastmod": "2027-01-01",
-  "sha256": "d8eaa36845487f782a0c1801e826408d65b0b46fd10ea248f17c9d2f8c02e79f"
+  "sha256": "69f0f7398ab4073bf67daf29c585be53e63a1a57e4a8d7e1e71964f0887b2fe6"
  },
  "https://www.knightgroup.com/Services/trim-painting": {
   "lastmod": "2027-01-01",
@@ -185,7 +185,7 @@
  },
  "https://www.knightgroup.com/clearwater-sink-repair": {
   "lastmod": "2027-01-01",
-  "sha256": "1e08164617bee95b10e332f4d66022dfc4f1f0f0fb417e1bec6e1b6a804bbde5"
+  "sha256": "323703cb5766d67a76441bba5c7028ab92cfa5d44464cd10dc29585506aeb091"
  },
  "https://www.knightgroup.com/contact": {
   "lastmod": "2027-01-01",
@@ -213,7 +213,7 @@
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2027-01-01",
-  "sha256": "bf5c6509264fb74a738ffb744983e892e7efa688b5d09de0777923ec3ff698c2"
+  "sha256": "18013bd0dc467f46cee129986ce6fbc3906f4187163ae048841a283585ca5d8f"
  },
  "https://www.knightgroup.com/gallery/2-panes-of-glass-8446432-before-after": {
   "lastmod": "2027-01-01",
@@ -1489,7 +1489,7 @@
  },
  "https://www.knightgroup.com/largo-toilet-repair": {
   "lastmod": "2027-01-01",
-  "sha256": "aeea52f003e2689ecc9de0d0c1fb93601a203e32ad1744124a9ab67250705ffe"
+  "sha256": "9adb8175448b91c304dfdf3e330c3b0e37868b9dc0cd3ceaccebef90a54bcc57"
  },
  "https://www.knightgroup.com/new-port-richey-handyman": {
   "lastmod": "2027-01-01",
@@ -1541,7 +1541,7 @@
  },
  "https://www.knightgroup.com/pricing": {
   "lastmod": "2027-01-01",
-  "sha256": "44ee9e98442ae35325cae1ba038d8d6218dcad158a886d393593da99916ae836"
+  "sha256": "5a5a85f4cb38989a5621f2a89252b788b75a409fb0cfb4a7cc2c05a6e5943b8b"
  },
  "https://www.knightgroup.com/pricing-flat-rate-handyman": {
   "lastmod": "2027-01-01",
@@ -1589,7 +1589,7 @@
  },
  "https://www.knightgroup.com/services": {
   "lastmod": "2027-01-01",
-  "sha256": "cd8c159cf96c91808d03ed1fa2845ac54b237534bc21eb7e247a0b51e5308776"
+  "sha256": "bfa94f5fe7a305cbb96dd8a321cf45dc12060c44d32f3e8e47d92f854db358e3"
  },
  "https://www.knightgroup.com/seven-springs-handyman": {
   "lastmod": "2027-01-01",
