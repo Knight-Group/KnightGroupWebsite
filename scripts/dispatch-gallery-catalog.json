@@ -7239,5 +7239,30 @@
     "photoBefore": 1,
     "photoProcess": 0,
     "photoAfter": 1
+  },
+  "before-after-kitchen-sink-leak-296981b.webp": {
+    "group": "kitchen-sink-leak-296981b-before-after",
+    "groupTitle": "Kitchen sink leak \u2014 before & after",
+    "groupDescription": "Before-and-after proof from a kitchen sink leak job completed by Knight Group in St. Petersburg.",
+    "category": "plumbing",
+    "serviceLink": "/Services/plumbing-services",
+    "step": 1,
+    "title": "Kitchen sink leak before and after",
+    "description": "Before-and-after comparison from a kitchen sink leak job completed in a St. Petersburg home.",
+    "beforeAfter": true,
+    "scope_slug": "kitchen-sink-leak-296981b",
+    "source": "dispatch",
+    "cluster": "sink_drain",
+    "workerName": "Vince Knight",
+    "workerRole": "co-owner and Field Operations Lead",
+    "workerKey": "vince",
+    "cityName": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "countyName": "Pinellas County",
+    "completedMonth": "January 2027",
+    "workNotes": "Kitchen sink leak: Right side slip nut was missing a gasket installed proper gasket and tested. Both basket strainers were also leaking was able to take apart clean apply new puddy and reinstall no leaks; Patch hole in bedroom: With hot mud I patched hole in bedroom. Knocked flat then skim coated to blend. Area has been primed and paint has been purchased needs rolled in when primer dries and bid is accepted;\u2026",
+    "photoBefore": 4,
+    "photoProcess": 4,
+    "photoAfter": 1
   }
 }
