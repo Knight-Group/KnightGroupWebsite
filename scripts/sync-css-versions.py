@@ -129,6 +129,22 @@ CANONICAL_REDIRECT_JS_SRC_RE = re.compile(
     r'src=(["\'])(?:\.\./|/)?JS/canonical-redirect\.js(?:\?v=[^"\']*)?\1',
     re.IGNORECASE,
 )
+RELATIVE_IMAGES_ATTR_RE = re.compile(
+    r'(\b(?:href|src|srcset|imagesrcset)\s*=\s*)(["\'])([^"\']*\.\./Images/[^"\']*)\2',
+    re.IGNORECASE,
+)
+RELATIVE_IMAGES_PREFIX_RE = re.compile(r'(?:\.\./)+Images/', re.IGNORECASE)
+INLINE_PARTIAL_CACHE_SCRIPT_RE = re.compile(
+    r"(<script\b[^>]*>)(.*?__kgPartialCache.*?)(</script>)",
+    re.DOTALL | re.IGNORECASE,
+)
+INLINE_PARTIAL_VERSION_RE = re.compile(
+    r"(\b(?:var|const|let)\s+(?:v|version)\s*=\s*)(['\"])([^'\"]+)\2",
+)
+LITERAL_PARTIAL_URL_VERSION_RE = re.compile(
+    r"/(?:header|footer)\.html\?v=([A-Za-z0-9._-]+)",
+    re.IGNORECASE,
+)
 HEADER_PRELOAD_LINK_RE = re.compile(
     r'<link\b[^>]*\bhref=(["\'])[^"\']*header\.html(?:\?[^"\']*)?\1[^>]*>',
     re.IGNORECASE,
@@ -214,6 +230,26 @@ def sync_html_content(text: str) -> str:
         lambda m: f'src={m.group(1)}/JS/canonical-redirect.js{m.group(1)}',
         updated,
     )
+    updated = RELATIVE_IMAGES_ATTR_RE.sub(
+        lambda m: (
+            f"{m.group(1)}{m.group(2)}"
+            f"{RELATIVE_IMAGES_PREFIX_RE.sub('/Images/', m.group(3))}"
+            f"{m.group(2)}"
+        ),
+        updated,
+    )
+
+    def _replace_inline_partial_cache(match: re.Match[str]) -> str:
+        body = match.group(2)
+        if "/header.html?v=" not in body and "/footer.html?v=" not in body:
+            return match.group(0)
+        synced_body = INLINE_PARTIAL_VERSION_RE.sub(
+            lambda vm: f"{vm.group(1)}{vm.group(2)}{PARTIAL_HTML_VERSION}{vm.group(2)}",
+            body,
+        )
+        return f"{match.group(1)}{synced_body}{match.group(3)}"
+
+    updated = INLINE_PARTIAL_CACHE_SCRIPT_RE.sub(_replace_inline_partial_cache, updated)
 
     def _replace_style(match: re.Match[str]) -> str:
         body = match.group(2)
@@ -281,6 +317,44 @@ def check_redirect_stub_and_preload_hygiene(rel_label: str, text: str) -> list[s
             issues.append(
                 f"{rel_label}: redirect stub without #header-include must not preload/load hero-fx stylesheet"
             )
+    return issues
+
+
+def check_relative_image_paths(rel_label: str, text: str) -> list[str]:
+    """Fail closed if any public HTML file references relative ../Images/ paths in href/src/srcset."""
+    if RELATIVE_IMAGES_ATTR_RE.search(text):
+        return [
+            f"{rel_label}: contains relative ../Images/ attribute path (use root-relative /Images/...)"
+        ]
+    return []
+
+
+def check_inline_partial_prefetch_invariants(rel_label: str, text: str) -> list[str]:
+    """Fail closed if an inline __kgPartialCache header/footer prefetch drifts from PARTIAL_HTML_VERSION."""
+    issues: list[str] = []
+    for match in INLINE_PARTIAL_CACHE_SCRIPT_RE.finditer(text):
+        body = match.group(2)
+        if "/header.html?v=" not in body and "/footer.html?v=" not in body:
+            continue
+        ver_matches = list(INLINE_PARTIAL_VERSION_RE.finditer(body))
+        lit_matches = list(LITERAL_PARTIAL_URL_VERSION_RE.finditer(body))
+        if not ver_matches and not lit_matches:
+            issues.append(
+                f"{rel_label}: inline __kgPartialCache prefetch script missing recognizable version matching {PARTIAL_HTML_VERSION}"
+            )
+            continue
+        for vm in ver_matches:
+            if vm.group(3) != PARTIAL_HTML_VERSION:
+                issues.append(
+                    f"{rel_label}: inline __kgPartialCache prefetch version {vm.group(3)!r} "
+                    f"does not match PARTIAL_HTML_VERSION {PARTIAL_HTML_VERSION!r}"
+                )
+        for lm in lit_matches:
+            if lm.group(1) != PARTIAL_HTML_VERSION:
+                issues.append(
+                    f"{rel_label}: inline __kgPartialCache literal partial version {lm.group(1)!r} "
+                    f"does not match PARTIAL_HTML_VERSION {PARTIAL_HTML_VERSION!r}"
+                )
     return issues
 
 
@@ -401,7 +475,7 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
         if updated != original:
             if check_only:
                 drift.append(
-                    f"{rel_label}: out-of-sync CSS/redesign/includes/analytics/turnstile/nav-mega/canonical-redirect asset path or inline critical header CSS"
+                    f"{rel_label}: out-of-sync CSS/JS asset version, inline __kgPartialCache prefetch version, relative ../Images/ path, or inline critical header CSS"
                 )
             else:
                 atomic_write_text(path, updated)
@@ -411,6 +485,8 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
         drift.extend(check_header_include_assets(rel_label, final_text))
         drift.extend(check_turnstile_guard_assets(rel_label, final_text))
         drift.extend(check_redirect_stub_and_preload_hygiene(rel_label, final_text))
+        drift.extend(check_relative_image_paths(rel_label, final_text))
+        drift.extend(check_inline_partial_prefetch_invariants(rel_label, final_text))
 
     header_html = root / "header.html"
     if header_html.is_file():

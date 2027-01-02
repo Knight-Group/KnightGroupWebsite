@@ -45,8 +45,8 @@ SKIP = {
 HERO_CUTOUT_TEMPLATE = """
             <div class="kg-page-hero__cutout-wrap" aria-hidden="true" data-kg-enter="right">
                 <picture>
-                    <source srcset="../Images/knight-hero-cutout.webp?v={version}" type="image/webp">
-                    <img class="kg-page-hero-cutout" src="../Images/knight-hero-cutout.png" alt="" width="1200" height="800" decoding="async" loading="eager">
+                    <source srcset="/Images/knight-hero-cutout.webp?v={version}" type="image/webp">
+                    <img class="kg-page-hero-cutout" src="/Images/knight-hero-cutout.png" alt="" width="1200" height="800" decoding="async" loading="eager">
                 </picture>
             </div>"""
 
@@ -247,9 +247,9 @@ def render_related(links: list[tuple[str, str]]) -> str:
             continue
         image = resolve_card_image(href)
         if image.startswith("cities/"):
-            img_src = f"../Images/{image}"
+            img_src = f"/Images/{image}"
         else:
-            img_src = f"../Images/services/{image}"
+            img_src = f"/Images/services/{image}"
         cards.append(
             f"""                        <a class="kg-service-related-card" href="{href}">
                             <img src="{img_src}?v={VERSION}" alt="{html.escape(label)}" width="400" height="300" loading="lazy" decoding="async">
@@ -288,7 +288,7 @@ def render_page(slug: str, page_html: str) -> str:
     prose = prose_with_inline_gallery(
         prose,
         slug,
-        "../",
+        "/",
         category=SERVICE_PARENT_TO_CATEGORY.get(slug),
         alt_fallback=f"{label} project photo in Pinellas County",
     )
@@ -348,7 +348,7 @@ def render_page(slug: str, page_html: str) -> str:
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/JS/canonical-redirect.js"></script>
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <link rel="icon" type="image/png" sizes="32x32" href="../Images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#9a2f2f">

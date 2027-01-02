@@ -2462,15 +2462,68 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             [],
         )
 
+    def test_inline_partial_prefetch_sync_and_relative_images_guards(self) -> None:
+        stale_inline = (
+            "<!DOCTYPE html><html><head>"
+            "<script>(function(){window.__kgPartialCache=window.__kgPartialCache||{};"
+            "var v='20260101-stale';['/header.html?v='+v,'/footer.html?v='+v].forEach(function(p){});})();</script>"
+            '<link rel="icon" type="image/png" sizes="32x32" href="../Images/favicon-32x32.png">'
+            '<source srcset="../Images/knight-hero-cutout-400w.webp 400w, ../Images/knight-hero-cutout-680w.webp 680w">'
+            '<img src="../Images/services/general-repairs.webp" alt="">'
+            "</head><body></body></html>"
+        )
+        prefetch_issues = self.sync_mod.check_inline_partial_prefetch_invariants("index.html", stale_inline)
+        self.assertEqual(len(prefetch_issues), 1)
+        self.assertIn("20260101-stale", prefetch_issues[0])
+
+        img_issues = self.sync_mod.check_relative_image_paths("Services/general-repairs.html", stale_inline)
+        self.assertEqual(len(img_issues), 1)
+        self.assertIn("../Images/", img_issues[0])
+
+        synced = self.sync_mod.sync_html_content(stale_inline)
+        self.assertIn(f"var v='{self.versions_mod.PARTIAL_HTML_VERSION}'", synced)
+        self.assertNotIn("20260101-stale", synced)
+        self.assertNotIn("../Images/", synced)
+        self.assertIn('href="/Images/favicon-32x32.png"', synced)
+        self.assertIn(
+            'srcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w"',
+            synced,
+        )
+        self.assertIn('src="/Images/services/general-repairs.webp"', synced)
+        self.assertEqual(self.sync_mod.check_inline_partial_prefetch_invariants("index.html", synced), [])
+        self.assertEqual(self.sync_mod.check_relative_image_paths("Services/general-repairs.html", synced), [])
+
+        # Fail closed when __kgPartialCache prefetches header/footer with an unrecognized pattern or stale literal URL.
+        malformed_inline = (
+            "<!DOCTYPE html><html><head>"
+            "<script>(function(){window.__kgPartialCache={};fetch('/header.html?v='+window.foo);})();</script>"
+            "</head><body></body></html>"
+        )
+        malformed_issues = self.sync_mod.check_inline_partial_prefetch_invariants("index.html", malformed_inline)
+        self.assertEqual(len(malformed_issues), 1)
+        self.assertIn("missing recognizable version", malformed_issues[0])
+
+        stale_literal_inline = (
+            "<!DOCTYPE html><html><head>"
+            "<script>(function(){window.__kgPartialCache={};fetch('/header.html?v=20250101-old');})();</script>"
+            "</head><body></body></html>"
+        )
+        literal_issues = self.sync_mod.check_inline_partial_prefetch_invariants("index.html", stale_literal_inline)
+        self.assertEqual(len(literal_issues), 1)
+        self.assertIn("20250101-old", literal_issues[0])
+
     def test_sync_all_check_mode_fails_closed_on_drift_and_passes_after_sync(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "JS").mkdir()
             (root / "admin").mkdir()
+            (root / "Services").mkdir()
             (root / "index.html").write_text(
                 '<!DOCTYPE html><html><head>'
                 '<link rel="stylesheet" href="/CSS/header.min.css?v=20261005-nav">'
                 '<link rel="stylesheet" href="/CSS/kg-redesign.min.css?v=20261205-tier0">'
+                "<script>(function(){window.__kgPartialCache=window.__kgPartialCache||{};"
+                "var v='20260101-stale';['/header.html?v='+v,'/footer.html?v='+v].forEach(function(p){});})();</script>"
                 "<style>"
                 + self.sync_mod.LEGACY_BASE_COMPANY_NAME
                 + "@media (max-width:1200px){"
@@ -2482,6 +2535,12 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 '<script src="/JS/kg-form-guard.js?v=20261219-tier0" defer></script>'
                 '<script src="/JS/includes.min.js?v=20261221-turnstile" defer></script>'
                 '</head><body><form data-kg-guard></form></body></html>',
+                encoding="utf-8",
+            )
+            (root / "Services" / "general-repairs.html").write_text(
+                '<!DOCTYPE html><html><head>'
+                '<link rel="icon" type="image/png" sizes="32x32" href="../Images/favicon-32x32.png">'
+                "</head><body></body></html>",
                 encoding="utf-8",
             )
             (root / "header.html").write_text(
@@ -2524,12 +2583,14 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
 
             changed, drift = self.sync_mod.sync_all(root, check_only=True)
             self.assertEqual(changed, 0)
-            self.assertGreaterEqual(len(drift), 4)
+            self.assertGreaterEqual(len(drift), 6)
             self.assertTrue(any("admin/index.html" in item for item in drift))
             self.assertTrue(any("header.html" in item for item in drift))
+            self.assertTrue(any("Services/general-repairs.html" in item and "../Images/" in item for item in drift))
+            self.assertTrue(any("index.html" in item and "__kgPartialCache" in item for item in drift))
 
             changed, drift = self.sync_mod.sync_all(root, check_only=False)
-            self.assertEqual(changed, 3)
+            self.assertEqual(changed, 4)
             self.assertEqual(drift, [])
             self.assertIn(
                 f'/JS/kg-analytics.min.js?v={self.versions_mod.ANALYTICS_JS_VERSION}',
@@ -2539,9 +2600,18 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
                 f'/JS/kg-nav-mega.js?v={self.versions_mod.NAV_MEGA_JS_VERSION}',
                 (root / "header.html").read_text(encoding="utf-8"),
             )
+            index_synced = (root / "index.html").read_text(encoding="utf-8")
             self.assertIn(
                 f'/JS/kg-form-guard.js?v={self.versions_mod.TURNSTILE_JS_VERSION}',
-                (root / "index.html").read_text(encoding="utf-8"),
+                index_synced,
+            )
+            self.assertIn(
+                f"var v='{self.versions_mod.PARTIAL_HTML_VERSION}'",
+                index_synced,
+            )
+            self.assertIn(
+                'href="/Images/favicon-32x32.png"',
+                (root / "Services" / "general-repairs.html").read_text(encoding="utf-8"),
             )
 
             changed, drift = self.sync_mod.sync_all(root, check_only=True)
@@ -2694,6 +2764,15 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         migrate_src = (SCRIPT_DIR / "migrate-service-pages.py").read_text(encoding="utf-8")
         self.assertIn('src="/JS/canonical-redirect.js"', migrate_src)
         self.assertNotIn("../JS/canonical-redirect.js", migrate_src)
+        self.assertNotIn("../Images/", migrate_src)
+        self.assertIn('href="/Images/favicon-32x32.png"', migrate_src)
+        self.assertIn('srcset="/Images/knight-hero-cutout.webp?v={version}"', migrate_src)
+        self.assertIn('src="/Images/knight-hero-cutout.png"', migrate_src)
+        self.assertIn('img_src = f"/Images/services/{image}"', migrate_src)
+
+        index_src = (self.REPO_ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("__kgPartialCache", index_src)
+        self.assertIn(f"var v='{self.versions_mod.PARTIAL_HTML_VERSION}'", index_src)
 
         bump_inc_src = (SCRIPT_DIR / "bump-includes-version.py").read_text(encoding="utf-8")
         self.assertIn("from asset_versions import INCLUDES_JS_VERSION", bump_inc_src)
