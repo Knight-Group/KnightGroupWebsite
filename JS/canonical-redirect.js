@@ -20,6 +20,14 @@
         return;
     }
 
+    if (host === 'knightgroup.com' || window.location.protocol === 'http:') {
+        var canonicalOrigin = 'https://www.knightgroup.com';
+        var rawPath = window.location.pathname || '/';
+        var cleanHostPath = rawPath.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '') || '/';
+        window.location.replace(canonicalOrigin + cleanHostPath + window.location.search + window.location.hash);
+        return;
+    }
+
     function safeReplace(url) {
         try {
             var resolved = new URL(url, window.location.href);

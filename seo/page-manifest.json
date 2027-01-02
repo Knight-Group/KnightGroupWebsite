@@ -1452,14 +1452,16 @@
       "slug": "handyman-repair-163b4a6-before-after",
       "path": "gallery/handyman-repair-163b4a6-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/handyman-repair-163b4a6-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "handyman-repair-23ebf3d-before-after",
       "path": "gallery/handyman-repair-23ebf3d-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/handyman-repair-23ebf3d-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1473,14 +1475,16 @@
       "slug": "handyman-repair-8ff963a-before-after",
       "path": "gallery/handyman-repair-8ff963a-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/handyman-repair-8ff963a-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
       "slug": "handyman-repair-a741af7-before-after",
       "path": "gallery/handyman-repair-a741af7-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/handyman-repair-a741af7-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
@@ -1508,7 +1512,8 @@
       "slug": "handyman-repair-e8e763c-before-after",
       "path": "gallery/handyman-repair-e8e763c-before-after.html",
       "canonical": "https://www.knightgroup.com/gallery/handyman-repair-e8e763c-before-after",
-      "priority": "0.64"
+      "priority": "0.40",
+      "indexable": false
     },
     {
       "pageType": "gallery-project",
