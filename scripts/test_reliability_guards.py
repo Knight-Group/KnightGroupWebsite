@@ -2728,6 +2728,24 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             workflow,
             "static-site.yml must gate test_ballpark_estimator.mjs",
         )
+        self.assertIn(
+            "node --test scripts/test_form_guard_and_canonical.mjs",
+            workflow,
+            "static-site.yml must gate test_form_guard_and_canonical.mjs",
+        )
+        for test_script in sorted(SCRIPT_DIR.glob("test_*")):
+            if test_script.suffix == ".py":
+                self.assertIn(
+                    f"python -B scripts/{test_script.name}",
+                    workflow,
+                    f"static-site.yml must gate {test_script.name}",
+                )
+            elif test_script.suffix == ".mjs":
+                self.assertIn(
+                    f"node --test scripts/{test_script.name}",
+                    workflow,
+                    f"static-site.yml must gate {test_script.name}",
+                )
 
         for generator in (
             "build-seo-pages.py",
@@ -2867,6 +2885,43 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         hero_fx_css = (self.REPO_ROOT / "CSS" / "hero-fx.min.css").read_text(encoding="utf-8").strip()
         header_min_css = (self.REPO_ROOT / "CSS" / "header.min.css").read_text(encoding="utf-8")
         self.assertIn(hero_fx_css, header_min_css)
+
+    def test_relative_css_asset_urls_and_unused_font_preconnect_guards(self) -> None:
+        bad_css_html = (
+            "<!DOCTYPE html><html><head>"
+            "<style>.area-hero{background:url('Images/KGHero.webp') center/cover no-repeat;}"
+            ".card{background:url(\"../GalleryImages/demo.webp\");}</style>"
+            '<link rel="preconnect" href="https://fonts.googleapis.com">'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            '</head><body><div style="background:url(Images/handyman.jpg)"></div></body></html>'
+        )
+        css_issues = self.sync_mod.check_relative_image_paths("service-areas.html", bad_css_html)
+        self.assertEqual(len(css_issues), 3)
+        self.assertTrue(any("Images/KGHero.webp" in item for item in css_issues))
+        self.assertTrue(any("GalleryImages/demo.webp" in item for item in css_issues))
+        self.assertTrue(any("Images/handyman.jpg" in item for item in css_issues))
+
+        preconnect_issues = self.sync_mod.check_redirect_stub_and_preload_hygiene("service-areas.html", bad_css_html)
+        self.assertEqual(len(preconnect_issues), 2)
+        self.assertTrue(any("fonts.googleapis.com" in item for item in preconnect_issues))
+        self.assertTrue(any("fonts.gstatic.com" in item for item in preconnect_issues))
+
+        synced = self.sync_mod.sync_html_content(bad_css_html)
+        self.assertIn("url('/Images/KGHero.webp')", synced)
+        self.assertIn('url("/GalleryImages/demo.webp")', synced)
+        self.assertIn("url(/Images/handyman.jpg)", synced)
+        self.assertEqual(self.sync_mod.check_relative_image_paths("service-areas.html", synced), [])
+
+        valid_fonts_html = (
+            "<!DOCTYPE html><html><head>"
+            '<link rel="preconnect" href="https://fonts.googleapis.com">'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            "<style>.area-hero{background:url('/Images/KGHero.webp') center/cover no-repeat;}</style>"
+            "<script>var l=document.createElement('link');l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400&display=optional';</script>"
+            "</head><body></body></html>"
+        )
+        self.assertEqual(self.sync_mod.check_relative_image_paths("index.html", valid_fonts_html), [])
+        self.assertEqual(self.sync_mod.check_redirect_stub_and_preload_hygiene("index.html", valid_fonts_html), [])
 
     def test_patch_policy_pages_normalizes_minified_redesign_js_idempotently(self) -> None:
         patch_mod = _load_script("patch-policy-pages.py", "patch_policy_pages_test_mod")

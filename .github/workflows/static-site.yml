@@ -49,6 +49,7 @@ jobs:
           node --test scripts/test_sync_google_reviews.mjs
           node --test scripts/test_analytics_datalayer.mjs
           node --test scripts/test_ballpark_estimator.mjs
+          node --test scripts/test_form_guard_and_canonical.mjs
       - name: Verify gallery hub index sync
         run: python -B scripts/sync-gallery-hub.py --check
       - name: Verify CSS/JS asset cache-busting versions and inline critical header CSS

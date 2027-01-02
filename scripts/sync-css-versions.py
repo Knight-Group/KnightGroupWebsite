@@ -134,6 +134,22 @@ RELATIVE_IMAGES_ATTR_RE = re.compile(
     re.IGNORECASE,
 )
 RELATIVE_IMAGES_PREFIX_RE = re.compile(r'(?:\.\./)+Images/', re.IGNORECASE)
+RELATIVE_CSS_ASSET_URL_RE = re.compile(
+    r"""url\(\s*(?P<quote>['"]?)(?:\.\./)*(?P<dir>(?:Images|GalleryImages)/)(?P<rest>[^)'"]+?)(?P=quote)\s*\)""",
+    re.IGNORECASE,
+)
+INLINE_STYLE_ATTR_RE = re.compile(
+    r'(\bstyle\s*=\s*)(["\'])(.*?)\2',
+    re.DOTALL | re.IGNORECASE,
+)
+PRECONNECT_FONTS_GAPI_RE = re.compile(
+    r"""<link\b[^>]*\brel=(["'])preconnect\1[^>]*\bhref=(["'])https://fonts\.googleapis\.com/?\2[^>]*>|<link\b[^>]*\bhref=(["'])https://fonts\.googleapis\.com/?\3[^>]*\brel=(["'])preconnect\4[^>]*>""",
+    re.IGNORECASE,
+)
+PRECONNECT_FONTS_GSTATIC_RE = re.compile(
+    r"""<link\b[^>]*\brel=(["'])preconnect\1[^>]*\bhref=(["'])https://fonts\.gstatic\.com/?\2[^>]*>|<link\b[^>]*\bhref=(["'])https://fonts\.gstatic\.com/?\3[^>]*\brel=(["'])preconnect\4[^>]*>""",
+    re.IGNORECASE,
+)
 INLINE_PARTIAL_CACHE_SCRIPT_RE = re.compile(
     r"(<script\b[^>]*>)(.*?__kgPartialCache.*?)(</script>)",
     re.DOTALL | re.IGNORECASE,
@@ -258,13 +274,23 @@ def sync_html_content(text: str) -> str:
 
     updated = INLINE_PARTIAL_CACHE_SCRIPT_RE.sub(_replace_inline_partial_cache, updated)
 
+    def _normalize_css_asset_urls(css_text: str) -> str:
+        return RELATIVE_CSS_ASSET_URL_RE.sub(
+            lambda cm: f"url({cm.group('quote')}/{cm.group('dir')}{cm.group('rest')}{cm.group('quote')})",
+            css_text,
+        )
+
     def _replace_style(match: re.Match[str]) -> str:
-        body = match.group(2)
-        if ".company-name" not in body:
-            return match.group(0)
-        return f"{match.group(1)}{sync_inline_critical_style(body)}{match.group(3)}"
+        body = _normalize_css_asset_urls(match.group(2))
+        if ".company-name" in body:
+            body = sync_inline_critical_style(body)
+        return f"{match.group(1)}{body}{match.group(3)}"
 
     updated = STYLE_BLOCK_RE.sub(_replace_style, updated)
+    updated = INLINE_STYLE_ATTR_RE.sub(
+        lambda m: f"{m.group(1)}{m.group(2)}{_normalize_css_asset_urls(m.group(3))}{m.group(2)}",
+        updated,
+    )
     return updated
 
 
@@ -328,6 +354,19 @@ def check_redirect_stub_and_preload_hygiene(rel_label: str, text: str) -> list[s
         issues.append(
             f"{rel_label}: contains empty <noscript></noscript> stub"
         )
+    lowered = text.lower()
+    if PRECONNECT_FONTS_GAPI_RE.search(text) and "fonts.googleapis.com/css" not in lowered:
+        issues.append(
+            f"{rel_label}: unused <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"> without Google Fonts stylesheet"
+        )
+    if (
+        PRECONNECT_FONTS_GSTATIC_RE.search(text)
+        and "fonts.gstatic.com/s/" not in lowered
+        and "fonts.googleapis.com/css" not in lowered
+    ):
+        issues.append(
+            f"{rel_label}: unused <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\"> without Google Fonts usage"
+        )
     return issues
 
 
@@ -355,12 +394,23 @@ def check_unencoded_asset_urls(rel_label: str, text: str) -> list[str]:
 
 
 def check_relative_image_paths(rel_label: str, text: str) -> list[str]:
-    """Fail closed if any public HTML file references relative ../Images/ paths in href/src/srcset."""
+    """Fail closed if any public HTML file references relative ../Images/ paths or relative CSS url(Images/...) paths."""
+    issues: list[str] = []
     if RELATIVE_IMAGES_ATTR_RE.search(text):
-        return [
+        issues.append(
             f"{rel_label}: contains relative ../Images/ attribute path (use root-relative /Images/...)"
-        ]
-    return []
+        )
+    for match in STYLE_BLOCK_RE.finditer(text):
+        for cm in RELATIVE_CSS_ASSET_URL_RE.finditer(match.group(2)):
+            issues.append(
+                f"{rel_label}: contains relative CSS url({cm.group('dir')}{cm.group('rest')}) in <style> (use root-relative /{cm.group('dir')}...)"
+            )
+    for match in INLINE_STYLE_ATTR_RE.finditer(text):
+        for cm in RELATIVE_CSS_ASSET_URL_RE.finditer(match.group(3)):
+            issues.append(
+                f"{rel_label}: contains relative CSS url({cm.group('dir')}{cm.group('rest')}) in style attribute (use root-relative /{cm.group('dir')}...)"
+            )
+    return issues
 
 
 def check_inline_partial_prefetch_invariants(rel_label: str, text: str) -> list[str]:
