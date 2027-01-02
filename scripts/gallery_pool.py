@@ -7,7 +7,7 @@ import html
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 GALLERY_DIR = ROOT / "GalleryImages"
@@ -325,7 +325,7 @@ def render_gallery_html(
         if not filename or not _webp_exists(filename):
             continue
         alt = html.escape(image.get("alt") or alt_fallback, quote=True)
-        src = f"{prefix}GalleryImages/{filename}"
+        src = f"{prefix}GalleryImages/{quote(unquote(filename))}"
         cards.append(
             f"""                        <figure class="kg-service-gallery__item">
                             <img src="{src}" alt="{alt}" width="640" height="480" loading="lazy" decoding="async">

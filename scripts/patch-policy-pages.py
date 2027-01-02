@@ -56,6 +56,18 @@ INLINE_RETURN_STYLE = re.compile(
     r"<style>\*?\{margin:0;padding:0;box-sizing:border-box\}body\{[^<]*return-content[^<]*</style>",
     re.DOTALL,
 )
+HERO_FX_NOSCRIPT_RE = re.compile(
+    r'[ \t]*<noscript>\s*<link\b[^>]*href=(["\'])[^"\']*CSS/hero-fx(?:\.min)?\.css(?:\?[^"\']*)?\1[^>]*>\s*</noscript>[ \t]*\r?\n?',
+    re.IGNORECASE,
+)
+HERO_FX_LINK_RE = re.compile(
+    r'[ \t]*<link\b[^>]*href=(["\'])[^"\']*CSS/hero-fx(?:\.min)?\.css(?:\?[^"\']*)?\1[^>]*>[ \t]*\r?\n?',
+    re.IGNORECASE,
+)
+EMPTY_NOSCRIPT_RE = re.compile(
+    r"[ \t]*<noscript>\s*</noscript>[ \t]*\r?\n?",
+    re.IGNORECASE,
+)
 
 
 def patch_file(path: Path) -> bool:
@@ -86,6 +98,10 @@ def patch_file(path: Path) -> bool:
             "\n    </div>\n    </main>",
             1,
         )
+
+    text = HERO_FX_NOSCRIPT_RE.sub("", text)
+    text = HERO_FX_LINK_RE.sub("", text)
+    text = EMPTY_NOSCRIPT_RE.sub("", text)
 
     text = re.sub(
         r'<script src="/JS/includes\.min\.js\?v=[^"]+" defer></script>',

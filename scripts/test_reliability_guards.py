@@ -1439,6 +1439,14 @@ class SchemaGraphVerificationTests(unittest.TestCase):
                 )
                 self.assertIsNotNone(traversal_err)
 
+                # 4b) Unencoded whitespace in JSON-LD image URL fails closed
+                space_err = mod.validate_schema_image_url(
+                    "https://www.knightgroup.com/GalleryImages/Refinished Bathroom_Window.webp",
+                    root=root,
+                )
+                self.assertIsNotNone(space_err)
+                self.assertIn("unencoded whitespace", space_err)
+
                 # 5) Restore valid HTML, then break seo/service-catalog.json -> fails closed
                 svc_path.write_text(self._sample_html(svc_url, valid_svc_nodes), encoding="utf-8")
                 self.assertEqual(mod.main(["--check", "--quiet"]), 0)
@@ -1467,6 +1475,29 @@ class SchemaGraphVerificationTests(unittest.TestCase):
     def test_live_repo_passes_verify_schema_graph_check(self) -> None:
         mod = _load_script("verify-schema-graph.py", "test_verify_schema_live")
         self.assertEqual(mod.main(["--check", "--quiet"]), 0)
+
+    def test_schema_graph_percent_encodes_gallery_asset_urls_idempotently(self) -> None:
+        sg = _load_script("schema_graph.py", "test_schema_graph_encode_urls")
+        raw = "https://www.knightgroup.com/GalleryImages/Refinished Bathroom_Window.webp"
+        encoded = "https://www.knightgroup.com/GalleryImages/Refinished%20Bathroom_Window.webp"
+        self.assertEqual(sg.encode_asset_url(raw), encoded)
+        self.assertEqual(sg.encode_asset_url(encoded), encoded)
+
+        img_obj = sg.build_image_object(
+            image_id="https://www.knightgroup.com/gallery/test#primary-image",
+            image_url=raw,
+            name="Test",
+            description="Test desc",
+        )
+        self.assertEqual(img_obj["url"], encoded)
+        self.assertEqual(img_obj["contentUrl"], encoded)
+
+        extracted = sg.extract_gallery_project_image(
+            '<div class="kg-gallery-project-images"><figure>'
+            '<img src="/GalleryImages/Refinished Bathroom_Window.webp" alt="Bathroom work">'
+            "</figure></div>"
+        )
+        self.assertEqual(extracted, (encoded, "Bathroom work"))
 
 
 class AuditMetaLengthsTests(unittest.TestCase):
@@ -2778,6 +2809,42 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         self.assertIn("from asset_versions import INCLUDES_JS_VERSION", bump_inc_src)
         self.assertNotIn("20260701-unified-includes", bump_inc_src)
 
+    def test_unencoded_asset_urls_and_policy_hero_fx_guards(self) -> None:
+        bad_html = (
+            "<!DOCTYPE html><html><head>"
+            '<noscript><link rel="stylesheet" href="/CSS/hero-fx.min.css"></noscript>'
+            '<link rel="preload" as="style" href="/CSS/hero-fx.min.css" onload="this.rel=\'stylesheet\'">'
+            "</head><body>"
+            '<img src="/GalleryImages/Refinished Bathroom_Window.webp?v=20261205-tier0" alt="Bath">'
+            '<source srcset="/GalleryImages/Refinished Bathroom_Window.webp 640w, /Images/knight-hero-cutout-400w.webp 400w">'
+            "</body></html>"
+        )
+        url_issues = self.sync_mod.check_unencoded_asset_urls("gallery/test.html", bad_html)
+        self.assertEqual(len(url_issues), 2)
+        self.assertTrue(all("unencoded whitespace" in item for item in url_issues))
+
+        policy_issues = self.sync_mod.check_redirect_stub_and_preload_hygiene(
+            "PolicyPages/privacy-policy.html", bad_html
+        )
+        self.assertEqual(len(policy_issues), 1)
+        self.assertIn("hero-fx.min.css", policy_issues[0])
+
+        clean_html = (
+            "<!DOCTYPE html><html><head>"
+            f'<link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}">'
+            "</head><body>"
+            '<img src="/GalleryImages/Refinished%20Bathroom_Window.webp?v=20261205-tier0" alt="Bath">'
+            '<source srcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w">'
+            "</body></html>"
+        )
+        self.assertEqual(self.sync_mod.check_unencoded_asset_urls("gallery/test.html", clean_html), [])
+        self.assertEqual(
+            self.sync_mod.check_redirect_stub_and_preload_hygiene(
+                "PolicyPages/privacy-policy.html", clean_html
+            ),
+            [],
+        )
+
     def test_patch_policy_pages_normalizes_minified_redesign_js_idempotently(self) -> None:
         patch_mod = _load_script("patch-policy-pages.py", "patch_policy_pages_test_mod")
         expected_redesign = f'/JS/kg-redesign.min.js?v={self.versions_mod.REDESIGN_JS_VERSION}'
@@ -2789,6 +2856,9 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             page = Path(tmp) / "privacy-policy.html"
             page.write_text(
                 "<!DOCTYPE html><html><head>"
+                '<noscript><link rel="stylesheet" href="/CSS/hero-fx.min.css"></noscript>\n'
+                "<noscript>\n</noscript>\n"
+                '<link rel="preload" as="style" href="/CSS/hero-fx.min.css" onload="this.rel=\'stylesheet\';this.onload=null">\n'
                 f'<link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}">'
                 f'<link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}">'
                 '<script src="/JS/kg-redesign.js?v=20260701-unified-includes" defer></script>'
@@ -2805,6 +2875,8 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             self.assertIn(f'<script src="{expected_redesign}" defer></script>', patched)
             self.assertIn(f'<script src="{expected_analytics}"></script>', patched)
             self.assertNotIn("kg-redesign.js", patched)
+            self.assertNotIn("hero-fx", patched)
+            self.assertNotIn("<noscript>", patched)
             # Second pass must be a no-op (idempotent).
             self.assertFalse(patch_mod.patch_file(page))
 

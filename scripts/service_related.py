@@ -6,6 +6,7 @@ import html
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 from seo_page_data import NICHE_SERVICES, PARENT_LABELS
 
@@ -278,7 +279,14 @@ _IMG_SRC_RE = re.compile(r'<img\b[^>]*\bsrc="([^"]+)"', re.I)
 
 
 def src_key(src: str) -> str:
-    return src.split("?", 1)[0].rstrip("/").lower()
+    return unquote(src.split("?", 1)[0]).rstrip("/").lower()
+
+
+def _encode_web_path(web_path: str) -> str:
+    normalized = web_path.replace("\\", "/")
+    leading = "/" if normalized.startswith("/") else ""
+    body = normalized.lstrip("/")
+    return leading + quote(unquote(body), safe="/")
 
 
 def is_face_card_src(src: str) -> bool:
@@ -292,7 +300,8 @@ def reset_gallery_cover_cache() -> None:
 
 
 def _disk_file(web_path: str) -> Path:
-    return ROOT.joinpath(*web_path.lstrip("/").replace("\\", "/").split("/"))
+    decoded = unquote(web_path.split("?", 1)[0])
+    return ROOT.joinpath(*decoded.lstrip("/").replace("\\", "/").split("/"))
 
 
 def _web_path_if_exists(web_path: str) -> str | None:
@@ -325,7 +334,7 @@ def _load_gallery_covers() -> dict[str, str]:
                 if not filename or "-640w." in filename or "-social." in filename:
                     continue
                 src = str(image.get("src") or f"GalleryImages/{filename}").lstrip("/")
-                web = f"/{src.replace('\\', '/')}"
+                web = _encode_web_path(f"/{src.replace('\\', '/')}")
                 if _web_path_if_exists(web):
                     covers[gid] = web
                     break

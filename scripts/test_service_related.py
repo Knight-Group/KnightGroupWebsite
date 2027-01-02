@@ -120,10 +120,21 @@ def test_rewrite_related_grids_replaces_duplicate_handyman_webp():
     assert related.count("/Images/services/handyman.webp") <= 1
 
 
+def test_gallery_cover_percent_encodes_spaces():
+    src = gallery_cover_src("/gallery/bathroom-tub-window-remodel")
+    assert src == "/GalleryImages/Refinished%20Bathroom_Window.webp"
+    assert " " not in src
+    assert related_card_src("/gallery/bathroom-tub-window-remodel") == src
+    assert src_key("/GalleryImages/Refinished%20Bathroom_Window.webp") == src_key(
+        "/GalleryImages/Refinished Bathroom_Window.webp"
+    )
+
+
 if __name__ == "__main__":
     test_after_still_web_path()
     test_gallery_href_uses_job_cover()
     test_related_grid_does_not_repeat_src()
     test_plumbing_cards_keep_plumbing_photos()
     test_rewrite_related_grids_replaces_duplicate_handyman_webp()
+    test_gallery_cover_percent_encodes_spaces()
     print("ok")
