@@ -1029,7 +1029,13 @@ def generate_gallery_project(
         ("/booking", "Book estimate"),
     ]
     meta = {"title": title, "description": description, "canonical": canonical}
-    graph = build_graph_for_page(page_key="gallery-project", meta=meta, faq_entities=faq_entities(faqs))
+    gallery_body_html = facts_html + attribution_html + body_with_images
+    graph = build_graph_for_page(
+        page_key="gallery-project",
+        meta=meta,
+        faq_entities=faq_entities(faqs),
+        html_content=gallery_body_html,
+    )
     html_text = page_shell(
         output=output,
         title=title,
@@ -1039,7 +1045,7 @@ def generate_gallery_project(
         h1=display_title,
         lead=longform["lead"],
         hero_image="home-renovations.webp",
-        body_html=facts_html + attribution_html + body_with_images,
+        body_html=gallery_body_html,
         faq_html=render_faq(faqs, slug, h1=display_title),
         related_html=render_related(related, prefix),
         json_ld=graph,

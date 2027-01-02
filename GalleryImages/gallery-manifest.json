@@ -997,38 +997,6 @@
       "photoAfter": 6
     },
     {
-      "id": "handyman-repair-8ff963a-before-after",
-      "title": "Ceiling fan check, alarms & screens \u2014 before & after",
-      "description": "Historical documentation of installing 10-year smoke detectors, setting window screens, and checking a ceiling fan in St. Petersburg.",
-      "category": "general-repairs",
-      "serviceLink": "/Services/general-repairs",
-      "beforeAfter": true,
-      "progression": false,
-      "images": [
-        {
-          "src": "GalleryImages/before-after-handyman-repair-8ff963a.webp",
-          "filename": "before-after-handyman-repair-8ff963a.webp",
-          "step": 1,
-          "title": "Ceiling fan check, alarms, and screens before and after",
-          "seoAlt": "Ceiling fan check, alarms, and screens before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
-          "description": "Historical before-and-after documentation of smoke detectors, window screens, and ceiling fan check in St. Petersburg.",
-          "beforeAfter": true
-        }
-      ],
-      "cluster": "general",
-      "workerName": "Vince Knight",
-      "workerRole": "co-owner and Field Operations Lead",
-      "workerKey": "vince",
-      "cityName": "St. Petersburg",
-      "citySlug": "st-petersburg",
-      "countyName": "Pinellas County",
-      "completedMonth": "July 2026",
-      "workNotes": "Took fan apart to ensure proper connections everything seemed fine fans are switch is on wall. Install 4 10 year smoke detectors on ceiling on each sleeping area and kitchen. Got screens into place. Removed debris from closet and kitchen Fan is on switch on wall seemed to be when I arrived. Took apart anyway to inspect wiring and fan components did not find any issues. Remounted and tested fan. Installed 2 window\u2026",
-      "photoBefore": 10,
-      "photoProcess": 0,
-      "photoAfter": 8
-    },
-    {
       "id": "ceiling-fan-repair-1e73090-before-after",
       "title": "Ceiling fan repair \u2014 before & after",
       "description": "Before-and-after proof from a ceiling fan repair job completed by Knight Group in St. Petersburg.",
@@ -2567,6 +2535,38 @@
       "photoBefore": 2,
       "photoProcess": 0,
       "photoAfter": 1
+    },
+    {
+      "id": "handyman-repair-8ff963a-before-after",
+      "title": "Fan check, alarms & screens \u2014 before & after",
+      "description": "Historical documentation of installing 10-year smoke detectors, setting window screens, and checking a ceiling fan in St. Petersburg.",
+      "category": "general-repairs",
+      "serviceLink": "/Services/general-repairs",
+      "beforeAfter": true,
+      "progression": false,
+      "images": [
+        {
+          "src": "GalleryImages/before-after-handyman-repair-8ff963a.webp",
+          "filename": "before-after-handyman-repair-8ff963a.webp",
+          "step": 1,
+          "title": "Fan check, alarms, and screens before and after",
+          "seoAlt": "Fan check, alarms, and screens before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+          "description": "Historical before-and-after documentation of smoke detectors, window screens, and ceiling fan check in St. Petersburg.",
+          "beforeAfter": true
+        }
+      ],
+      "cluster": "general",
+      "workerName": "Vince Knight",
+      "workerRole": "co-owner and Field Operations Lead",
+      "workerKey": "vince",
+      "cityName": "St. Petersburg",
+      "citySlug": "st-petersburg",
+      "countyName": "Pinellas County",
+      "completedMonth": "July 2026",
+      "workNotes": "Took fan apart to ensure proper connections everything seemed fine fans are switch is on wall. Install 4 10 year smoke detectors on ceiling on each sleeping area and kitchen. Got screens into place. Removed debris from closet and kitchen Fan is on switch on wall seemed to be when I arrived. Took apart anyway to inspect wiring and fan components did not find any issues. Remounted and tested fan. Installed 2 window\u2026",
+      "photoBefore": 10,
+      "photoProcess": 0,
+      "photoAfter": 8
     },
     {
       "id": "fan-repair-57c8acf-before-after",
@@ -13501,13 +13501,13 @@
       "filename": "before-after-handyman-repair-8ff963a.webp",
       "group": "handyman-repair-8ff963a-before-after",
       "step": 1,
-      "title": "Ceiling fan check, alarms, and screens before and after",
-      "seoAlt": "Ceiling fan check, alarms, and screens before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
+      "title": "Fan check, alarms, and screens before and after",
+      "seoAlt": "Fan check, alarms, and screens before and after \u2014 handyman project photo in St. Petersburg FL by Knight Group",
       "description": "Historical before-and-after documentation of smoke detectors, window screens, and ceiling fan check in St. Petersburg.",
       "category": "general-repairs",
       "serviceLink": "/Services/general-repairs",
       "beforeAfter": true,
-      "groupTitle": "Ceiling fan check, alarms & screens \u2014 before & after",
+      "groupTitle": "Fan check, alarms & screens \u2014 before & after",
       "groupDescription": "Historical documentation of installing 10-year smoke detectors, setting window screens, and checking a ceiling fan in St. Petersburg.",
       "cluster": "general",
       "workerName": "Vince Knight",

@@ -263,7 +263,7 @@
         form.dataset.kgPendingSubmit = '1';
         setFormSubmitState(form, false);
         showGuardNote(form, 'Completing quick security check…', false);
-        if (turnstileActivated) {
+        if (turnstileActivated && turnstileActivatedAt && (Date.now() - turnstileActivatedAt) > 1500) {
           trackGuardError(form, 'turnstile_pending');
         }
         activateTurnstile(form, true);
@@ -336,12 +336,14 @@
   }
 
   var turnstileActivated = false;
+  var turnstileActivatedAt = 0;
 
   function renderTurnstile() {
     if (!siteKey || !window.turnstile) return;
     document.querySelectorAll('.kg-turnstile').forEach(function (el) {
       if (el.dataset.kgRendered === '1') return;
       el.dataset.kgRendered = '1';
+      el.dataset.kgNeedsReset = '0';
       el.style.minHeight = '0';
       var form = el.closest ? el.closest('form') : null;
       var action = inferTurnstileAction(form, el);
@@ -352,6 +354,7 @@
         size: el.getAttribute('data-size') || 'flexible',
         callback: function () {
           el.dataset.kgVerified = '1';
+          el.dataset.kgNeedsReset = '0';
           if (form) {
             clearGuardNote(form);
             setFormSubmitState(form, true);
@@ -363,20 +366,32 @@
         },
         'expired-callback': function () {
           el.dataset.kgVerified = '0';
+          el.dataset.kgNeedsReset = '1';
           if (form) {
             form.dataset.kgPendingSubmit = '0';
             setFormSubmitState(form, true);
           }
           if (window.turnstile && typeof window.turnstile.reset === 'function') {
-            try { window.turnstile.reset(widgetId); } catch (e) {}
+            try {
+              el.dataset.kgNeedsReset = '0';
+              window.turnstile.reset(widgetId);
+            } catch (e) {
+              el.dataset.kgNeedsReset = '1';
+            }
           }
         },
         'error-callback': function () {
           el.dataset.kgVerified = '0';
+          el.dataset.kgNeedsReset = '1';
           if (el.dataset.kgRetried !== '1' && window.turnstile && typeof window.turnstile.reset === 'function') {
             el.dataset.kgRetried = '1';
             setTimeout(function () {
-              try { window.turnstile.reset(widgetId); } catch (e) {}
+              try {
+                el.dataset.kgNeedsReset = '0';
+                window.turnstile.reset(widgetId);
+              } catch (e) {
+                el.dataset.kgNeedsReset = '1';
+              }
             }, 1200);
             return;
           }
@@ -396,13 +411,27 @@
 
   function activateTurnstile(form, resetOnRetry) {
     if (!siteKey) return;
-    turnstileActivated = true;
+    if (!turnstileActivated) {
+      turnstileActivated = true;
+      turnstileActivatedAt = Date.now();
+    }
     if (window.turnstile) {
       renderTurnstile();
       if (resetOnRetry && form) {
         var el = form.querySelector('.kg-turnstile');
-        if (el && el.dataset.kgVerified !== '1' && el.dataset.kgWidgetId && typeof window.turnstile.reset === 'function') {
-          try { window.turnstile.reset(el.dataset.kgWidgetId); } catch (e) {}
+        if (
+          el &&
+          el.dataset.kgVerified !== '1' &&
+          el.dataset.kgNeedsReset === '1' &&
+          el.dataset.kgWidgetId &&
+          typeof window.turnstile.reset === 'function'
+        ) {
+          try {
+            el.dataset.kgNeedsReset = '0';
+            window.turnstile.reset(el.dataset.kgWidgetId);
+          } catch (e) {
+            el.dataset.kgNeedsReset = '1';
+          }
         }
       }
       return;
@@ -440,8 +469,26 @@
       });
     } else if (window.turnstile) {
       turnstileActivated = true;
+      turnstileActivatedAt = Date.now();
       renderTurnstile();
     }
+  }
+
+  function handleTurnstileScriptFailure(scriptEl) {
+    turnstileActivated = false;
+    turnstileActivatedAt = 0;
+    if (scriptEl) {
+      if (scriptEl.dataset) scriptEl.dataset.kgFailed = '1';
+      if (scriptEl.parentNode && typeof scriptEl.parentNode.removeChild === 'function') {
+        try { scriptEl.parentNode.removeChild(scriptEl); } catch (e) {}
+      }
+    }
+    document.querySelectorAll('form[data-kg-guard]').forEach(function (form) {
+      form.dataset.kgPendingSubmit = '0';
+      setFormSubmitState(form, true);
+      showGuardNote(form, 'Security check could not load. Please refresh the page, or call or text (813) 649-3341.');
+      trackGuardError(form, 'turnstile_load_error');
+    });
   }
 
   function ensureTurnstileScript(cb) {
@@ -452,21 +499,31 @@
     }
     var existing = document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]');
     if (existing) {
-      existing.addEventListener('load', cb, { once: true });
-      return;
+      if (existing.dataset && existing.dataset.kgFailed === '1') {
+        if (existing.parentNode && typeof existing.parentNode.removeChild === 'function') {
+          try { existing.parentNode.removeChild(existing); } catch (e) {}
+        }
+      } else {
+        existing.addEventListener('load', function () {
+          if (window.turnstile) cb();
+          else handleTurnstileScriptFailure(existing);
+        }, { once: true });
+        return;
+      }
     }
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     s.async = true;
     s.defer = true;
-    s.onload = cb;
+    s.onload = function () {
+      if (window.turnstile) {
+        cb();
+      } else {
+        handleTurnstileScriptFailure(s);
+      }
+    };
     s.onerror = function () {
-      document.querySelectorAll('form[data-kg-guard]').forEach(function (form) {
-        form.dataset.kgPendingSubmit = '0';
-        setFormSubmitState(form, true);
-        showGuardNote(form, 'Security check could not load. Please refresh the page, or call or text (813) 649-3341.');
-        trackGuardError(form, 'turnstile_load_error');
-      });
+      handleTurnstileScriptFailure(s);
     };
     document.head.appendChild(s);
   }

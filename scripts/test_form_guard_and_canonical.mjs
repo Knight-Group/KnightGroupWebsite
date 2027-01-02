@@ -125,7 +125,14 @@ function bootFormGuard({ existingTurnstileWithoutRole = false } = {}) {
     referrer: '',
     head: {
       appendChild(el) {
+        el.parentNode = this;
         appendedHead.push(el);
+        return el;
+      },
+      removeChild(el) {
+        const idx = appendedHead.indexOf(el);
+        if (idx >= 0) appendedHead.splice(idx, 1);
+        el.parentNode = null;
         return el;
       }
     },
@@ -151,8 +158,10 @@ function bootFormGuard({ existingTurnstileWithoutRole = false } = {}) {
   };
 
   const storage = { getItem: () => null, setItem: () => {} };
+  const trackedEvents = [];
   const win = {
     KG_FORMS: { turnstileSiteKey: '0x4TEST_SITEKEY' },
+    kgTrackLeadEvent(ev, data) { trackedEvents.push({ ev, data }); },
     location: { hostname: 'www.knightgroup.com', pathname: '/booking', search: '', hash: '' },
     sessionStorage: storage,
     localStorage: storage,
@@ -173,7 +182,7 @@ function bootFormGuard({ existingTurnstileWithoutRole = false } = {}) {
   vm.runInContext(FORM_GUARD_SRC, ctx);
   for (const fn of (docListeners.get('DOMContentLoaded') || [])) fn();
 
-  return { form, submitBtn, appendedHead, win, getSubmittedCount: () => submittedCount };
+  return { form, submitBtn, appendedHead, win, trackedEvents, getSubmittedCount: () => submittedCount };
 }
 
 test('kg-form-guard sets role=region on injected and static .kg-turnstile containers', () => {
@@ -229,6 +238,69 @@ test('kg-form-guard loads Turnstile on focusin before user clicks submit', () =>
   form.dispatch('focusin', {});
   assert.equal(appendedHead.length, 1);
   assert.match(appendedHead[0].src, /challenges\.cloudflare\.com\/turnstile\/v0\/api\.js\?render=explicit/);
+});
+
+test('kg-form-guard removes dead Turnstile script on onerror so retry succeeds cleanly', () => {
+  const { form, submitBtn, appendedHead, win, getSubmittedCount } = bootFormGuard();
+
+  // First submit injects Turnstile script and disables button while loading.
+  const ev1 = { defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+  form.dispatch('submit', ev1);
+  assert.equal(ev1.defaultPrevented, true);
+  assert.equal(submitBtn.disabled, true);
+  assert.equal(appendedHead.length, 1);
+
+  // Script load fails -> must remove dead <script>, re-enable submit, and clear pending state.
+  appendedHead[0].onerror();
+  assert.equal(appendedHead.length, 0);
+  assert.equal(submitBtn.disabled, false);
+  assert.equal(form.dataset.kgPendingSubmit, '0');
+
+  // Second submit injects a fresh <script> tag and succeeds once verified.
+  const ev2 = { defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+  form.dispatch('submit', ev2);
+  assert.equal(ev2.defaultPrevented, true);
+  assert.equal(appendedHead.length, 1);
+
+  let renderedCb = null;
+  win.turnstile = {
+    render(_el, opts) { renderedCb = opts.callback; return 'w-retry'; },
+    reset() {}
+  };
+  appendedHead[0].onload();
+  assert.equal(typeof renderedCb, 'function');
+  renderedCb();
+  assert.equal(getSubmittedCount(), 1);
+});
+
+test('kg-form-guard does not reset healthy in-flight Turnstile challenge or spam turnstile_pending on Enter keydown', () => {
+  const { form, appendedHead, win, trackedEvents } = bootFormGuard();
+  let resetCalls = 0;
+  let errorCb = null;
+
+  // Enter keydown triggers lazy Turnstile right before submit.
+  form.dispatch('keydown', {});
+  assert.equal(appendedHead.length, 1);
+  win.turnstile = {
+    render(_el, opts) { errorCb = opts['error-callback']; return 'w-inflight'; },
+    reset() { resetCalls += 1; }
+  };
+  appendedHead[0].onload();
+
+  // Submit while challenge is healthy and in-flight: must NOT cancel/reset widget or emit turnstile_pending.
+  const ev1 = { defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+  form.dispatch('submit', ev1);
+  assert.equal(ev1.defaultPrevented, true);
+  assert.equal(resetCalls, 0);
+  assert.equal(trackedEvents.filter((e) => e.data && e.data.error_reason === 'turnstile_pending').length, 0);
+
+  // After error-callback (exhausting automatic retry), subsequent submit DOES trigger reset.
+  errorCb(); // auto-retry #1 (calls reset via mocked setTimeout)
+  const afterAuto = resetCalls;
+  errorCb(); // sets kgNeedsReset = '1'
+  const ev2 = { defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+  form.dispatch('submit', ev2);
+  assert.equal(resetCalls, afterAuto + 1);
 });
 
 test('canonical-redirect enforces https://www.knightgroup.com while preserving query params', () => {
