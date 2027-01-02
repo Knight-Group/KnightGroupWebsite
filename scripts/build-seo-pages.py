@@ -332,8 +332,9 @@ def gallery_worker_attribution_html(group: dict, *, hero: bool = False) -> str:
         return ""
     role = str(group.get("workerRole") or "Knight Group technician").strip()
     modifier = " kg-gallery-attribution--hero" if hero else ""
+    aria_label = "Project technician summary" if hero else "Field technician"
     return (
-        f'<aside class="kg-gallery-attribution{modifier}" aria-label="Field technician">'
+        f'<aside class="kg-gallery-attribution{modifier}" aria-label="{aria_label}">'
         f'<span class="kg-gallery-attribution__label">Completed by</span>'
         f'<strong class="kg-gallery-attribution__name">{esc(name)}</strong>'
         f'<span class="kg-gallery-attribution__role">{esc(role)}</span>'
@@ -850,12 +851,120 @@ def generate_combo(city_slug: str, service_slug: str, city_name: str, service_la
     manifest.append(manifest_entry("city-service", slug, f"{slug}.html", canonical, "0.77"))
 
 
+def _short_city_for_title(city_name: str) -> str:
+    city = (city_name or "").strip()
+    if city == "St. Petersburg":
+        return "St. Pete"
+    return city
+
+
+def _fit_title_with_brand(base: str, brand: str = " | Knight Group", max_len: int = 60) -> str:
+    clean = " ".join((base or "").split()).strip(" -—|:")
+    budget = max_len - len(brand)
+    if len(clean) <= budget:
+        return f"{clean}{brand}"
+    clipped = clean[:budget].rsplit(" ", 1)[0].rstrip(" ,;:-—&")
+    if not clipped:
+        clipped = clean[:budget].rstrip(" ,;:-—&")
+    return f"{clipped}{brand}"
+
+
+def build_gallery_page_title(
+    group: dict,
+    *,
+    licensed: bool,
+    siblings: list[dict] | None = None,
+    used_titles: set[str] | None = None,
+) -> str:
+    """Build a concise, non-truncated (<=60 chars), globally unique <title> for a gallery page."""
+    brand = " | Knight Group"
+    max_len = 60
+    slug = str(group.get("id") or "")
+    raw_title = str(group.get("title") or "Handyman project").strip()
+    base_no_ba = re.sub(r"\s*[—–-]\s*before\s*&\s*after\s*$", "", raw_title, flags=re.I).strip()
+    if not base_no_ba:
+        base_no_ba = "Handyman project"
+    prefix = "Historical: " if licensed else ""
+    city = _short_city_for_title(str(group.get("cityName") or ""))
+    county = str(group.get("countyName") or "").strip()
+    place = city or ("Pinellas" if "Pinellas" in county else county.replace(" County", "").strip())
+    month_raw = str(group.get("completedMonth") or "").strip()
+    month_short = ""
+    if month_raw:
+        parts = month_raw.split()
+        month_short = f"{parts[0][:3]} {parts[1]}" if len(parts) > 1 else parts[0][:3]
+    hash_match = re.search(r"-([0-9a-f]{7})-before-after$", slug)
+    short_ref = hash_match.group(1)[:4] if hash_match else slug[-4:]
+
+    # Prefer full "title — before & after | Knight Group" only when concise & unique.
+    full_display = f"{prefix}{raw_title}"
+    candidates: list[str] = []
+    if len(full_display) + len(brand) <= max_len:
+        candidates.append(f"{full_display}{brand}")
+    if place:
+        with_place = f"{prefix}{base_no_ba}, {place}"
+        if len(with_place) + len(brand) <= max_len:
+            candidates.append(f"{with_place}{brand}")
+    base_only = f"{prefix}{base_no_ba}"
+    if len(base_only) + len(brand) <= max_len:
+        candidates.append(f"{base_only}{brand}")
+    else:
+        candidates.append(_fit_title_with_brand(base_only, brand, max_len))
+    if place:
+        candidates.append(_fit_title_with_brand(f"{prefix}{base_no_ba}, {place}", brand, max_len))
+    if place and month_short:
+        tag = f", {place} ({month_short})"
+        budget = max_len - len(brand) - len(tag)
+        if budget >= 12:
+            head = base_only[:budget].rsplit(" ", 1)[0].rstrip(" ,;:-—&") or base_only[:budget]
+            candidates.append(f"{head}{tag}{brand}")
+    if month_short:
+        tag = f" ({month_short})"
+        budget = max_len - len(brand) - len(tag)
+        if budget >= 12:
+            head = base_only[:budget].rsplit(" ", 1)[0].rstrip(" ,;:-—&") or base_only[:budget]
+            candidates.append(f"{head}{tag}{brand}")
+    ref_tag = f" ({short_ref})"
+    ref_budget = max_len - len(brand) - len(ref_tag)
+    ref_head = base_only[:ref_budget].rsplit(" ", 1)[0].rstrip(" ,;:-—&") or base_only[:ref_budget]
+    candidates.append(f"{ref_head}{ref_tag}{brand}")
+
+    # When multiple siblings share the exact raw title, prefer candidates that include place/month first.
+    same_raw = [g for g in (siblings or []) if str(g.get("title") or "").strip().lower() == raw_title.lower()]
+    if len(same_raw) > 1 and place:
+        place_first = [c for c in candidates if place in c]
+        others = [c for c in candidates if place not in c]
+        candidates = place_first + others
+
+    seen = used_titles if used_titles is not None else set()
+    chosen = ""
+    for cand in candidates:
+        key = cand.lower()
+        if key not in seen:
+            chosen = cand
+            break
+    if not chosen:
+        idx = 2
+        while True:
+            tag = f" ({short_ref}-{idx})"
+            budget = max_len - len(brand) - len(tag)
+            head = base_only[:budget].rsplit(" ", 1)[0].rstrip(" ,;:-—&") or base_only[:budget]
+            cand = f"{head}{tag}{brand}"
+            if cand.lower() not in seen:
+                chosen = cand
+                break
+            idx += 1
+    seen.add(chosen.lower())
+    return chosen
+
+
 def generate_gallery_project(
     group: dict,
     manifest: list,
     *,
     indexable: bool = True,
     siblings: list[dict] | None = None,
+    used_titles: set[str] | None = None,
 ) -> None:
     slug = group["id"]
     output = ROOT / "gallery" / f"{slug}.html"
@@ -863,33 +972,12 @@ def generate_gallery_project(
     service_link = group.get("serviceLink", "/services")
     licensed_trade_gallery = is_regulated_gallery_group(group)
     display_title = f"Historical project: {group['title']}" if licensed_trade_gallery else group["title"]
-    page_title_base = display_title
-    same_title_siblings = [
-        g for g in (siblings or [])
-        if (
-            f"Historical project: {g['title']}" if is_regulated_gallery_group(g) else g["title"]
-        ) == display_title
-    ]
-    if len(same_title_siblings) > 1:
-        sibling_idx = next((i for i, g in enumerate(same_title_siblings) if g.get("id") == slug), 0)
-        city_name = str(group.get("cityName") or "").strip()
-        month_raw = str(group.get("completedMonth") or "").strip()
-        suffix = ""
-        if city_name and (sibling_idx > 0 or not all(str(g.get("cityName") or "").strip() == city_name for g in same_title_siblings)):
-            suffix = f" in {city_name}"
-        elif sibling_idx > 0 and month_raw:
-            parts = month_raw.split()
-            mon_short = parts[0][:3] if parts else month_raw
-            year_part = f" {parts[1]}" if len(parts) > 1 else ""
-            suffix = f" ({mon_short}{year_part})"
-        elif sibling_idx > 0:
-            suffix = f" #{sibling_idx + 1}"
-        if suffix:
-            if " — before & after" in page_title_base:
-                page_title_base = page_title_base.replace(" — before & after", f"{suffix} — before & after", 1)
-            else:
-                page_title_base = f"{page_title_base}{suffix}"
-    title = clip_title(f"{page_title_base} | Knight Group")
+    title = build_gallery_page_title(
+        group,
+        licensed=licensed_trade_gallery,
+        siblings=siblings,
+        used_titles=used_titles,
+    )
     longform = build_gallery_longform(
         group,
         siblings=siblings or [],
@@ -945,7 +1033,13 @@ def generate_gallery_project(
         ("/booking", "Book estimate"),
     ]
     meta = {"title": title, "description": description, "canonical": canonical}
-    graph = build_graph_for_page(page_key="gallery-project", meta=meta, faq_entities=faq_entities(faqs))
+    gallery_body_html = facts_html + attribution_html + body_with_images
+    graph = build_graph_for_page(
+        page_key="gallery-project",
+        meta=meta,
+        faq_entities=faq_entities(faqs),
+        html_content=gallery_body_html,
+    )
     html_text = page_shell(
         output=output,
         title=title,
@@ -955,7 +1049,7 @@ def generate_gallery_project(
         h1=display_title,
         lead=longform["lead"],
         hero_image="home-renovations.webp",
-        body_html=facts_html + attribution_html + body_with_images,
+        body_html=gallery_body_html,
         faq_html=render_faq(faqs, slug, h1=display_title),
         related_html=render_related(related, prefix),
         json_ld=graph,
@@ -1039,6 +1133,7 @@ def build_manifest() -> list[dict]:
     ]
     curated_picks = set(GALLERY_PICKS)
     all_groups = [groups_by_id[pick] for pick in dict.fromkeys([*GALLERY_PICKS, *dispatch_picks]) if pick in groups_by_id]
+    used_gallery_titles: set[str] = set()
     for pick in dict.fromkeys([*GALLERY_PICKS, *dispatch_picks]):
         group = groups_by_id.get(pick)
         if group:
@@ -1047,6 +1142,7 @@ def build_manifest() -> list[dict]:
                 manifest,
                 indexable=gallery_should_index(group, curated_picks),
                 siblings=all_groups,
+                used_titles=used_gallery_titles,
             )
     # Hand-maintained pages that must stay in the sitemap when this script
     # rewrites page-manifest.json. Do not run generate_trust on these.
@@ -1063,7 +1159,71 @@ def build_manifest() -> list[dict]:
     return manifest
 
 
+def rebuild_gallery_ids(target_ids: set[str]) -> int:
+    """Regenerate only specific gallery/<id>.html pages and update their seo/page-manifest.json entries."""
+    gallery_manifest_path = ROOT / "GalleryImages" / "gallery-manifest.json"
+    manifest_data = json.loads(gallery_manifest_path.read_text(encoding="utf-8"))
+    groups_by_id = {g["id"]: g for g in manifest_data["groups"]}
+    dispatch_picks = [
+        group_id
+        for group_id in groups_by_id
+        if re.search(r"-[0-9a-f]{7}-before-after$", group_id)
+    ]
+    curated_picks = set(GALLERY_PICKS)
+    all_groups = [
+        groups_by_id[pick]
+        for pick in dict.fromkeys([*GALLERY_PICKS, *dispatch_picks])
+        if pick in groups_by_id
+    ]
+    page_manifest_path = SEO / "page-manifest.json"
+    page_manifest = json.loads(page_manifest_path.read_text(encoding="utf-8"))
+    pages_list = page_manifest.get("pages") or []
+    by_slug = {
+        entry.get("slug"): idx
+        for idx, entry in enumerate(pages_list)
+        if entry.get("pageType") == "gallery-project"
+    }
+    # Pre-seed used_titles with existing titles from untouched gallery pages so collisions never occur.
+    used_gallery_titles: set[str] = set()
+    for p in (ROOT / "gallery").glob("*.html"):
+        if p.stem in target_ids:
+            continue
+        m = re.search(r"<title>(.*?)</title>", p.read_text(encoding="utf-8", errors="ignore"), flags=re.I | re.S)
+        if m:
+            used_gallery_titles.add(html.unescape(" ".join(m.group(1).split())).lower())
+
+    rebuilt_entries: list[dict] = []
+    for pick in dict.fromkeys([*GALLERY_PICKS, *dispatch_picks]):
+        if pick not in target_ids:
+            continue
+        group = groups_by_id.get(pick)
+        if not group:
+            raise SystemExit(f"Gallery group not found in gallery-manifest.json: {pick}")
+        generate_gallery_project(
+            group,
+            rebuilt_entries,
+            indexable=gallery_should_index(group, curated_picks),
+            siblings=all_groups,
+            used_titles=used_gallery_titles,
+        )
+    for entry in rebuilt_entries:
+        slug = entry["slug"]
+        if slug in by_slug:
+            pages_list[by_slug[slug]] = entry
+        else:
+            pages_list.append(entry)
+    page_manifest["pages"] = pages_list
+    atomic_write_json(page_manifest_path, page_manifest, indent=2)
+    print(f"Surgically rebuilt {len(rebuilt_entries)} gallery page(s) and updated page-manifest.json.")
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) >= 3 and sys.argv[1] == "--gallery-ids":
+        ids = {s.strip() for s in sys.argv[2].split(",") if s.strip()}
+        if not ids:
+            raise SystemExit("--gallery-ids requires at least one gallery slug")
+        return rebuild_gallery_ids(ids)
     manifest = build_manifest()
     if not manifest:
         raise SystemExit("Refusing to write empty seo/page-manifest.json")

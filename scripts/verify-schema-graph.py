@@ -314,7 +314,7 @@ def requirements_for(rel_path: str) -> set[str]:
     elif rel_path.startswith("pricing-"):
         base = BASE_REQUIREMENTS | {"OfferCatalog"}
     elif rel_path.startswith("gallery/"):
-        base = BASE_REQUIREMENTS | {"CreativeWork"}
+        base = BASE_REQUIREMENTS | {"CreativeWork", "ImageObject"}
     elif (
         rel_path.endswith("-handyman.html")
         or "-repair" in rel_path
@@ -360,7 +360,7 @@ def collect_targets() -> list[tuple[str, set[str]]]:
         elif page_type == "pricing-niche":
             targets.append((rel_path, with_faq_requirement(rel_path, BASE_REQUIREMENTS | {"OfferCatalog"})))
         elif page_type == "gallery-project":
-            targets.append((rel_path, with_faq_requirement(rel_path, BASE_REQUIREMENTS | {"CreativeWork"})))
+            targets.append((rel_path, with_faq_requirement(rel_path, BASE_REQUIREMENTS | {"CreativeWork", "ImageObject"})))
         elif page_type == "trust-guide":
             targets.append((rel_path, with_faq_requirement(rel_path, TRUST_REQUIREMENTS)))
     return targets

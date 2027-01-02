@@ -157,7 +157,7 @@
  },
  "https://www.knightgroup.com/ballpark-estimator": {
   "lastmod": "2027-01-01",
-  "sha256": "4384cb441aa9bcdedd46b96fe364a701fbe17d4e2a3c2f27b7babe924d51904c"
+  "sha256": "fda24f24993f3999eb25e4e6dd1fc4224b3ceaa83c0f9079531c088b94521214"
  },
  "https://www.knightgroup.com/beacon-square-handyman": {
   "lastmod": "2027-01-01",
@@ -165,7 +165,7 @@
  },
  "https://www.knightgroup.com/booking": {
   "lastmod": "2027-01-01",
-  "sha256": "607ef7f0a9fc6d1115b1789dcb8f7a4e4559d288026577d3c8d01aebb01fdfbe"
+  "sha256": "f1098ebea9d59fe1154682d77a80a2aa4e8a42ebc31a0f4ba3480f8a73e21e56"
  },
  "https://www.knightgroup.com/carrollwood-handyman": {
   "lastmod": "2027-01-01",
@@ -189,7 +189,7 @@
  },
  "https://www.knightgroup.com/contact": {
   "lastmod": "2027-01-01",
-  "sha256": "7408c5c1aa0f9e758fc3a9cf248a6d5294b8ecaa8afaa3b7886999bf7bac75ef"
+  "sha256": "055cfe698c4aba3a30596ca6f4b470255cdbabbe751e0a047f4844eabfb90918"
  },
  "https://www.knightgroup.com/dunedin-handyman": {
   "lastmod": "2027-01-01",
@@ -213,7 +213,7 @@
  },
  "https://www.knightgroup.com/galleries": {
   "lastmod": "2027-01-01",
-  "sha256": "8e68a720bc605d7f8219039fbd437649db0eb7b5698ac8f7e03635ffba80c751"
+  "sha256": "64b3b2c7249f77c3956f69961d45ef27899b8b992a0f8c42d63a6419a19803fc"
  },
  "https://www.knightgroup.com/gallery/2-panes-of-glass-8446432-before-after": {
   "lastmod": "2027-01-01",
@@ -617,27 +617,11 @@
  },
  "https://www.knightgroup.com/gallery/handyman-repair-034bf41-before-after": {
   "lastmod": "2027-01-01",
-  "sha256": "c72c74c389a87ba140a0707ac6ef6633903e21cda52fbf2910943ebb3b689d34"
- },
- "https://www.knightgroup.com/gallery/handyman-repair-163b4a6-before-after": {
-  "lastmod": "2027-01-01",
-  "sha256": "6b4264e3f2604866764b8fba122a41d5950f4052aad480807177e638efc176d2"
- },
- "https://www.knightgroup.com/gallery/handyman-repair-23ebf3d-before-after": {
-  "lastmod": "2027-01-01",
-  "sha256": "c469cf5ce553b239dc4e9362db62724e4955e2487e6d43db7610ceb07da5a184"
+  "sha256": "e969c204a88ae9a66ba1b87b1e65a41f28360e59698f41ef5953b70ef85b3c9f"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-2ef83e1-before-after": {
   "lastmod": "2027-01-01",
-  "sha256": "37b3a6371aea415a1977fcc172729a21073aea1c80fee81050239a915d62a43a"
- },
- "https://www.knightgroup.com/gallery/handyman-repair-8ff963a-before-after": {
-  "lastmod": "2027-01-01",
-  "sha256": "596c8b0c49ea5e440601460ba5503e389d34026fa60469c36bace4c463769e87"
- },
- "https://www.knightgroup.com/gallery/handyman-repair-a741af7-before-after": {
-  "lastmod": "2027-01-01",
-  "sha256": "ccb47ed587dc7a1a571755e61b5288b3e6e335616c90cd4e96fb90b9f76a84d5"
+  "sha256": "1b76b744114b08bb7087184618c71ca439014da75450f735a2511b98298134d1"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-dbeaf48-before-after": {
   "lastmod": "2027-01-01",
@@ -645,15 +629,11 @@
  },
  "https://www.knightgroup.com/gallery/handyman-repair-e0c331a-before-after": {
   "lastmod": "2027-01-01",
-  "sha256": "c79be9a7094ddc42349f711df4d01975cf1500482b5716e5b66b1bb419186a7f"
+  "sha256": "54f661c3f51a983fef3b670bd0b61d554373e729cdd619898f5b1705b7989d50"
  },
  "https://www.knightgroup.com/gallery/handyman-repair-e328474-before-after": {
   "lastmod": "2027-01-01",
-  "sha256": "778c139eb551053f804ae19e6f6b31452b95d209fa9c624ef1a8d6523ce46203"
- },
- "https://www.knightgroup.com/gallery/handyman-repair-e8e763c-before-after": {
-  "lastmod": "2027-01-01",
-  "sha256": "073fe815e9a96323d496c36bb541611a246060c1e89109aaa8a02d4f5848e591"
+  "sha256": "5fb38429d3173696cde74f15b46c60fbbc58744177f440c0453b37ccf4c2cb29"
  },
  "https://www.knightgroup.com/gallery/hardwired-ceiling-smoke-detector-replace-7904cb7-before-after": {
   "lastmod": "2027-01-01",
@@ -1073,11 +1053,11 @@
  },
  "https://www.knightgroup.com/gallery/transitions-356c7ea-before-after": {
   "lastmod": "2027-01-01",
-  "sha256": "a325abfd9352564c6b6439d997f6c871c3df1f669fab8bc6e3ddba061878b46a"
+  "sha256": "d110d114c5062f05879bbcbe3971bceb7df91c13e37ec3e162c57947826abb08"
  },
  "https://www.knightgroup.com/gallery/transitions-f975ab3-before-after": {
   "lastmod": "2027-01-01",
-  "sha256": "b173c2c5bda8759e1d380b3e66dd91f5db848a21d7f89dee4127137e537bfe41"
+  "sha256": "a02c58138285cef244511e669721c26eef7a312c51e08b8314d3675b589b8c8a"
  },
  "https://www.knightgroup.com/gallery/two-kitchen-sconces-owner-supplied-c205fcf-before-after": {
   "lastmod": "2027-01-01",
@@ -1105,7 +1085,7 @@
  },
  "https://www.knightgroup.com/gallery/work-scope-1893a20-before-after": {
   "lastmod": "2027-01-01",
-  "sha256": "5a9a3cee3bc86f7d2ebc1355c81e8dbc274431a05af85d4e572d5a342c0283ca"
+  "sha256": "64b5d00d4cf89e0bda32958cbdeff275ce2249fe1af70ba80736f8a9204b3ed6"
  },
  "https://www.knightgroup.com/handyman-scope-florida": {
   "lastmod": "2027-01-01",
@@ -1145,7 +1125,7 @@
  },
  "https://www.knightgroup.com/join": {
   "lastmod": "2027-01-01",
-  "sha256": "a013f25c53c5bcd0d27fa6046edbc6f6f112be10d53ae532b5e495e780bcf660"
+  "sha256": "66c99c849a795cae57531e07995fba312ff166fe34127fd73818071242cd3fdf"
  },
  "https://www.knightgroup.com/land-o-lakes-handyman": {
   "lastmod": "2027-01-01",

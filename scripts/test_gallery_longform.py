@@ -217,11 +217,47 @@ def test_dispatch_pages_are_indexable_except_vendor_titles():
     assert gallery_should_index({"id": "fence-repair-before-after", "title": "Fence"}, curated)
 
 
+def test_gallery_titles_are_unique_and_non_truncated():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("build_seo_pages", SCRIPT_DIR / "build-seo-pages.py")
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    # Identical raw titles in the same city must still produce distinct <=60-char titles without '...'
+    dups = [
+        {"id": "handyman-repair-1111111-before-after", "title": "Handyman repair — before & after", "cityName": "Clearwater", "countyName": "Pinellas County", "completedMonth": "July 2026"},
+        {"id": "handyman-repair-2222222-before-after", "title": "Handyman repair — before & after", "cityName": "Clearwater", "countyName": "Pinellas County", "completedMonth": "August 2026"},
+        {"id": "handyman-repair-3333333-before-after", "title": "Handyman repair — before & after", "cityName": "Clearwater", "countyName": "Pinellas County", "completedMonth": "August 2026"},
+    ]
+    used: set[str] = set()
+    out = [mod.build_gallery_page_title(g, licensed=False, siblings=dups, used_titles=used) for g in dups]
+    assert len(set(t.lower() for t in out)) == 3, out
+    for t in out:
+        assert len(t) <= 60, t
+        assert "..." not in t, t
+        assert t.endswith("| Knight Group"), t
+
+    # Every gallery/*.html on disk must have a distinct <title>.
+    seen: dict[str, str] = {}
+    for html_file in sorted((ROOT / "gallery").glob("*.html")):
+        raw = html_file.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r"<title>(.*?)</title>", raw, re.I | re.S)
+        assert m, f"Missing <title> in {html_file.name}"
+        import html as html_mod
+        title = html_mod.unescape(" ".join(m.group(1).split())).strip()
+        key = title.lower()
+        assert key not in seen, f"Duplicate gallery title {title!r} in {html_file.name} and {seen[key]}"
+        seen[key] = html_file.name
+
+
 if __name__ == "__main__":
     test_longform_is_unique_and_not_padded_for_search()
     test_longform_strips_ticket_pii()
     test_sanitize_page_text_preserves_html_and_rates()
     test_dispatch_pages_are_indexable_except_vendor_titles()
+    test_gallery_titles_are_unique_and_non_truncated()
     test_alt_place_prefers_city()
     test_gallery_location_created_expansion_cities()
     test_live_gallery_manifest_uniqueness_and_pii_guards()
