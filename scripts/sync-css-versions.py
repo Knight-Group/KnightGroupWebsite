@@ -178,6 +178,18 @@ ASSET_URL_ATTR_RE = re.compile(
 ASSET_DIR_RE = re.compile(r'(?:^|/)((?:GalleryImages|Images)/)', re.IGNORECASE)
 SRCSET_DESCRIPTOR_RE = re.compile(r'\s+\d+(?:\.\d+)?[wx]$', re.IGNORECASE)
 HEADER_INCLUDE_DIV_RE = re.compile(r'<div\b[^>]*\bid=(["\'])header-include\1', re.IGNORECASE)
+HEADER_INCLUDE_NONEMPTY_RE = re.compile(
+    r'<div\b[^>]*\bid=(["\'])header-include\1[^>]*>(?P<inner>.*?)</div>',
+    re.IGNORECASE | re.DOTALL,
+)
+LEGACY_STYLE_CSS_HREF_RE = re.compile(
+    r'href=(["\'])(?:\.\./|/)?CSS/style\.css(?:\?[^"\']*)?\1',
+    re.IGNORECASE,
+)
+LEGACY_X_HANDLE_RE = re.compile(
+    r'(?:https?://(?:www\.)?(?:x|twitter)\.com/|@)KnightGroupSvcs\b',
+    re.IGNORECASE,
+)
 TURNSTILE_FORM_RE = re.compile(r'(?:data-kg-guard\b|kg-contact-turnstile)', re.IGNORECASE)
 REDESIGN_JS_SRC_RE = re.compile(
     r'src=(["\'])(?:\.\./|/)?JS/kg-redesign(?:\.min)?\.js(?:\?v=[^"\']*)?\1',
@@ -307,6 +319,11 @@ def check_header_include_assets(rel_label: str, text: str) -> list[str]:
         issues.append(f"{rel_label}: #header-include page missing canonical /JS/kg-redesign.min.js script (required for desktop kgFitHeaderNav)")
     if not INCLUDES_JS_SRC_RE.search(text):
         issues.append(f"{rel_label}: #header-include page missing /JS/includes.min.js script")
+    nonempty = HEADER_INCLUDE_NONEMPTY_RE.search(text)
+    if nonempty and nonempty.group("inner").strip():
+        issues.append(
+            f"{rel_label}: #header-include must be an empty container (no stale baked header markup)"
+        )
     return issues
 
 
@@ -353,6 +370,14 @@ def check_redirect_stub_and_preload_hygiene(rel_label: str, text: str) -> list[s
     if EMPTY_NOSCRIPT_RE.search(text):
         issues.append(
             f"{rel_label}: contains empty <noscript></noscript> stub"
+        )
+    if LEGACY_STYLE_CSS_HREF_RE.search(text):
+        issues.append(
+            f"{rel_label}: references legacy unversioned /CSS/style.css (use /CSS/header.min.css and /CSS/kg-redesign.min.css)"
+        )
+    if LEGACY_X_HANDLE_RE.search(text):
+        issues.append(
+            f"{rel_label}: contains legacy X handle KnightGroupSvcs (canonical handle is @_Knight_Group)"
         )
     lowered = text.lower()
     if PRECONNECT_FONTS_GAPI_RE.search(text) and "fonts.googleapis.com/css" not in lowered:

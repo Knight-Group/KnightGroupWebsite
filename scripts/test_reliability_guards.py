@@ -2923,6 +2923,41 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         self.assertEqual(self.sync_mod.check_relative_image_paths("index.html", valid_fonts_html), [])
         self.assertEqual(self.sync_mod.check_redirect_stub_and_preload_hygiene("index.html", valid_fonts_html), [])
 
+    def test_baked_header_legacy_style_css_and_legacy_x_handle_guards(self) -> None:
+        legacy_template_html = (
+            "<!DOCTYPE html><html><head>"
+            '<link rel="stylesheet" href="/CSS/style.css">'
+            f'<link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}">'
+            f'<link rel="stylesheet" href="/CSS/kg-redesign.min.css?v={self.versions_mod.REDESIGN_CSS_VERSION}">'
+            f'<script src="/JS/kg-redesign.min.js?v={self.versions_mod.REDESIGN_JS_VERSION}" defer></script>'
+            "</head><body>"
+            '<div id="header-include"><header><a href="https://x.com/KnightGroupSvcs">X</a></header></div>'
+            f'<script src="/JS/includes.min.js?v={self.versions_mod.INCLUDES_JS_VERSION}" defer></script>'
+            "</body></html>"
+        )
+        header_issues = self.sync_mod.check_header_include_assets("page-template.html", legacy_template_html)
+        self.assertEqual(len(header_issues), 1)
+        self.assertIn("empty container", header_issues[0])
+
+        hygiene_issues = self.sync_mod.check_redirect_stub_and_preload_hygiene(
+            "page-template.html", legacy_template_html
+        )
+        self.assertEqual(len(hygiene_issues), 2)
+        self.assertTrue(any("/CSS/style.css" in item for item in hygiene_issues))
+        self.assertTrue(any("KnightGroupSvcs" in item for item in hygiene_issues))
+
+        template_html = (self.REPO_ROOT / "page-template.html").read_text(encoding="utf-8")
+        self.assertIn('<div id="header-include"></div>', template_html)
+        self.assertIn('<main id="main-content">', template_html)
+        self.assertIn('<meta name="robots" content="noindex, nofollow">', template_html)
+        self.assertNotIn("KnightGroupSvcs", template_html)
+        self.assertNotIn("/CSS/style.css", template_html)
+        self.assertEqual(self.sync_mod.check_header_include_assets("page-template.html", template_html), [])
+        self.assertEqual(
+            self.sync_mod.check_redirect_stub_and_preload_hygiene("page-template.html", template_html),
+            [],
+        )
+
     def test_patch_policy_pages_normalizes_minified_redesign_js_idempotently(self) -> None:
         patch_mod = _load_script("patch-policy-pages.py", "patch_policy_pages_test_mod")
         expected_redesign = f'/JS/kg-redesign.min.js?v={self.versions_mod.REDESIGN_JS_VERSION}'
