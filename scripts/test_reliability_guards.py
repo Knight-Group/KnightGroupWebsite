@@ -2829,9 +2829,23 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
         self.assertEqual(len(policy_issues), 1)
         self.assertIn("hero-fx.min.css", policy_issues[0])
 
+        # Redundant hero-fx and empty <noscript> stubs must fail closed on ALL public pages (not only PolicyPages).
+        core_bad_html = (
+            "<!DOCTYPE html><html><head>"
+            '<link rel="preload" as="style" href="/CSS/hero-fx.min.css?v=20260720-carousel640" onload="this.rel=\'stylesheet\'">'
+            "<noscript>\n</noscript>"
+            "</head><body></body></html>"
+        )
+        for sample_page in ("index.html", "galleries.html", "service-areas.html", "thank-you.html"):
+            core_issues = self.sync_mod.check_redirect_stub_and_preload_hygiene(sample_page, core_bad_html)
+            self.assertEqual(len(core_issues), 2)
+            self.assertTrue(any("hero-fx.min.css" in item for item in core_issues))
+            self.assertTrue(any("empty <noscript>" in item for item in core_issues))
+
         clean_html = (
             "<!DOCTYPE html><html><head>"
             f'<link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}">'
+            f'<noscript><link rel="stylesheet" href="/CSS/header.min.css?v={self.versions_mod.HEADER_CSS_VERSION}"></noscript>'
             "</head><body>"
             '<img src="/GalleryImages/Refinished%20Bathroom_Window.webp?v=20261205-tier0" alt="Bath">'
             '<source srcset="/Images/knight-hero-cutout-400w.webp 400w, /Images/knight-hero-cutout-680w.webp 680w">'
@@ -2844,6 +2858,15 @@ class CssVersionsAndInlineCriticalHeaderTests(unittest.TestCase):
             ),
             [],
         )
+        self.assertEqual(
+            self.sync_mod.check_redirect_stub_and_preload_hygiene("index.html", clean_html),
+            [],
+        )
+
+        # Invariant: CSS/header.min.css must continue embedding CSS/hero-fx.min.css verbatim.
+        hero_fx_css = (self.REPO_ROOT / "CSS" / "hero-fx.min.css").read_text(encoding="utf-8").strip()
+        header_min_css = (self.REPO_ROOT / "CSS" / "header.min.css").read_text(encoding="utf-8")
+        self.assertIn(hero_fx_css, header_min_css)
 
     def test_patch_policy_pages_normalizes_minified_redesign_js_idempotently(self) -> None:
         patch_mod = _load_script("patch-policy-pages.py", "patch_policy_pages_test_mod")

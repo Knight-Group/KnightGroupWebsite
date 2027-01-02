@@ -154,6 +154,7 @@ META_REFRESH_RE = re.compile(
     re.IGNORECASE,
 )
 HERO_FX_REF_RE = re.compile(r'CSS/hero-fx(?:\.min)?\.css', re.IGNORECASE)
+EMPTY_NOSCRIPT_RE = re.compile(r'<noscript\b[^>]*>\s*</noscript>', re.IGNORECASE | re.DOTALL)
 ASSET_URL_ATTR_RE = re.compile(
     r'\b(?P<attr>href|src|srcset|imagesrcset)\s*=\s*(["\'])(?P<val>[^"\']*)\2',
     re.IGNORECASE,
@@ -308,7 +309,7 @@ def check_turnstile_guard_assets(rel_label: str, text: str) -> list[str]:
 
 
 def check_redirect_stub_and_preload_hygiene(rel_label: str, text: str) -> list[str]:
-    """Fail closed on stale static header.html preloads and bloated legacy redirect stubs."""
+    """Fail closed on stale static header.html preloads, bloated legacy redirect stubs, redundant hero-fx preloads, and empty noscript stubs."""
     issues: list[str] = []
     if HEADER_PRELOAD_LINK_RE.search(text):
         issues.append(
@@ -319,13 +320,13 @@ def check_redirect_stub_and_preload_hygiene(rel_label: str, text: str) -> list[s
             issues.append(
                 f"{rel_label}: redirect stub without #header-include must not embed unused header critical CSS"
             )
-        if HERO_FX_REF_RE.search(text):
-            issues.append(
-                f"{rel_label}: redirect stub without #header-include must not preload/load hero-fx stylesheet"
-            )
-    if rel_label.startswith("PolicyPages/") and HERO_FX_REF_RE.search(text):
+    if HERO_FX_REF_RE.search(text):
         issues.append(
-            f"{rel_label}: PolicyPages page must not preload/load unused /CSS/hero-fx.min.css (already covered by header.min.css)"
+            f"{rel_label}: public HTML must not preload/load redundant /CSS/hero-fx.min.css (already embedded in header.min.css)"
+        )
+    if EMPTY_NOSCRIPT_RE.search(text):
+        issues.append(
+            f"{rel_label}: contains empty <noscript></noscript> stub"
         )
     return issues
 
