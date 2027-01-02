@@ -167,6 +167,8 @@ def validate_schema_image_url(
     check_root = root if root is not None else ROOT
     hosts = site_hosts if site_hosts is not None else _site_hosts(check_root)
     raw = raw_url.strip()
+    if any(ch.isspace() for ch in raw):
+        return f"unencoded whitespace in JSON-LD image URL: {raw}"
     parsed = urlparse(raw)
 
     if parsed.scheme in {"http", "https"}:

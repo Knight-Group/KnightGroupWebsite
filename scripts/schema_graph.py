@@ -10,6 +10,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 if str(_SCRIPT_DIR) not in sys.path:
@@ -246,6 +247,16 @@ def extract_howto(html_content: str) -> dict[str, Any] | None:
     }
 
 
+def encode_asset_url(url: str) -> str:
+    """Percent-encode path segments in an asset URL idempotently without double-encoding."""
+    raw = str(url or "").strip()
+    if not raw:
+        return raw
+    parsed = urlsplit(raw)
+    encoded_path = quote(unquote(parsed.path), safe="/")
+    return urlunsplit((parsed.scheme, parsed.netloc, encoded_path, parsed.query, parsed.fragment))
+
+
 def extract_gallery_project_image(html_content: str) -> tuple[str, str] | None:
     match = re.search(
         r'<div class="kg-gallery-project-images">.*?<img src="([^"]+)"[^>]*alt="([^"]*)"',
@@ -260,7 +271,7 @@ def extract_gallery_project_image(html_content: str) -> tuple[str, str] | None:
         src = f"{BASE}{src}"
     elif not src.startswith("http"):
         src = f"{BASE}/{src.lstrip('/')}"
-    return src, alt
+    return encode_asset_url(src), alt
 
 
 def extract_gallery_facts(html_content: str) -> dict[str, str]:
@@ -322,11 +333,12 @@ def build_image_object(
     name: str,
     description: str,
 ) -> dict[str, Any]:
+    encoded_url = encode_asset_url(image_url)
     node = {
         "@type": "ImageObject",
         "@id": image_id,
-        "url": image_url,
-        "contentUrl": image_url,
+        "url": encoded_url,
+        "contentUrl": encoded_url,
         "name": name,
         "description": description,
     }
@@ -637,7 +649,7 @@ def gallery_entities(manifest: dict[str, Any], meta: dict[str, str]) -> list[dic
         regulated = is_regulated_gallery_group(group)
         image = group["images"][0]
         src = image["src"].replace("\\", "/")
-        image_url = f"{BASE}/{src}"
+        image_url = encode_asset_url(f"{BASE}/{src}")
         image_id = f"{url}#image-{group['id']}"
         project_id = f"{url}#project-{group['id']}"
         display_name = f"Historical project: {group['title']}" if regulated else group["title"]

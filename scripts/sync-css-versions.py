@@ -154,6 +154,12 @@ META_REFRESH_RE = re.compile(
     re.IGNORECASE,
 )
 HERO_FX_REF_RE = re.compile(r'CSS/hero-fx(?:\.min)?\.css', re.IGNORECASE)
+ASSET_URL_ATTR_RE = re.compile(
+    r'\b(?P<attr>href|src|srcset|imagesrcset)\s*=\s*(["\'])(?P<val>[^"\']*)\2',
+    re.IGNORECASE,
+)
+ASSET_DIR_RE = re.compile(r'(?:^|/)((?:GalleryImages|Images)/)', re.IGNORECASE)
+SRCSET_DESCRIPTOR_RE = re.compile(r'\s+\d+(?:\.\d+)?[wx]$', re.IGNORECASE)
 HEADER_INCLUDE_DIV_RE = re.compile(r'<div\b[^>]*\bid=(["\'])header-include\1', re.IGNORECASE)
 TURNSTILE_FORM_RE = re.compile(r'(?:data-kg-guard\b|kg-contact-turnstile)', re.IGNORECASE)
 REDESIGN_JS_SRC_RE = re.compile(
@@ -317,6 +323,33 @@ def check_redirect_stub_and_preload_hygiene(rel_label: str, text: str) -> list[s
             issues.append(
                 f"{rel_label}: redirect stub without #header-include must not preload/load hero-fx stylesheet"
             )
+    if rel_label.startswith("PolicyPages/") and HERO_FX_REF_RE.search(text):
+        issues.append(
+            f"{rel_label}: PolicyPages page must not preload/load unused /CSS/hero-fx.min.css (already covered by header.min.css)"
+        )
+    return issues
+
+
+def check_unencoded_asset_urls(rel_label: str, text: str) -> list[str]:
+    """Fail closed if any public HTML file emits unencoded whitespace in GalleryImages/Images asset URLs."""
+    issues: list[str] = []
+    for match in ASSET_URL_ATTR_RE.finditer(text):
+        attr = match.group("attr").lower()
+        val = match.group("val")
+        if attr in {"srcset", "imagesrcset"}:
+            candidates = [
+                SRCSET_DESCRIPTOR_RE.sub("", chunk.strip())
+                for chunk in val.split(",")
+                if chunk.strip()
+            ]
+        else:
+            candidates = [val.strip()]
+        for url in candidates:
+            path_part = url.split("?", 1)[0].split("#", 1)[0]
+            if ASSET_DIR_RE.search(path_part) and any(ch.isspace() for ch in path_part):
+                issues.append(
+                    f"{rel_label}: unencoded whitespace in {attr} asset URL {url!r} (percent-encode spaces as %20)"
+                )
     return issues
 
 
@@ -485,6 +518,7 @@ def sync_all(root: Path = ROOT, *, check_only: bool = False) -> tuple[int, list[
         drift.extend(check_header_include_assets(rel_label, final_text))
         drift.extend(check_turnstile_guard_assets(rel_label, final_text))
         drift.extend(check_redirect_stub_and_preload_hygiene(rel_label, final_text))
+        drift.extend(check_unencoded_asset_urls(rel_label, final_text))
         drift.extend(check_relative_image_paths(rel_label, final_text))
         drift.extend(check_inline_partial_prefetch_invariants(rel_label, final_text))
 

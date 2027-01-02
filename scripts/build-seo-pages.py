@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -910,7 +911,10 @@ def generate_gallery_project(
         filename = src.rsplit("/", 1)[-1]
         if not filename.endswith(".webp") or not (ROOT / "GalleryImages" / filename).is_file():
             continue
-        img_src = src if src.startswith("/") else f"/{src.lstrip('/')}"
+        raw_path = src.replace("\\", "/").lstrip("/")
+        if not raw_path.lower().startswith("galleryimages/"):
+            raw_path = f"GalleryImages/{filename}"
+        img_src = "/" + quote(unquote(raw_path), safe="/")
         image_alt = (
             f"Historical project photo: {group['title']}"
             if licensed_trade_gallery
